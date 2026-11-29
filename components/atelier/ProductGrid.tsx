@@ -11,9 +11,9 @@ interface ProductGridProps {
 
 // Exactly 3 authentic video pieces from the Hayes atelier vault
 const CURATED_VIDEO_IDS = [
-  "piece-01-waterfall-collar",
-  "piece-03-solid-cuban-curb-chains",
-  "piece-04-scalloped-festoon-collar",
+  "piece-01",
+  "piece-02",
+  "piece-03",
 ];
 
 export function ProductGrid({ onSelectPiece }: ProductGridProps) {

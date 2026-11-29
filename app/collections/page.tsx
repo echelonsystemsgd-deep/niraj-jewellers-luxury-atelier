@@ -7,31 +7,31 @@ import { COLLECTIONS_DATA } from "@/data/collections-data";
 import { getCollections } from "@/lib/db";
 
 export const metadata: Metadata = {
-  title: "Atelier Collections & 54-Piece Vault | Niraj Jewellers Ltd London",
+  title: "Certified Atelier Collections Vault | Niraj Jewellers Ltd London",
   description:
-    "Explore our complete 54-piece vault of handcrafted 22ct bridal suites, certified solitaire diamond engagement rings, heavy solid gold kadas, and antique Polki heirlooms by Niraj Jewellers Ltd.",
+    "Explore our complete vault of handcrafted 22ct bridal suites, certified solitaire diamond engagement rings, heavy solid gold kadas, and antique Polki heirlooms by Niraj Jewellers Ltd.",
   alternates: {
     canonical: "https://www.niraj-jewellers.co.uk/collections",
   },
   openGraph: {
-    title: "Atelier Collections & 54-Piece Vault | Niraj Jewellers Ltd London",
+    title: "Certified Atelier Collections Vault | Niraj Jewellers Ltd London",
     description:
-      "Complete 54-piece masterpiece vault: handcrafted 22ct bridal jewellery, certified diamond rings, solid gold kadas, and antique Polki heirlooms. In-house Hayes workshop pricing.",
+      "Complete certified masterpiece vault: handcrafted 22ct bridal jewellery, certified diamond rings, solid gold kadas, and antique Polki heirlooms. In-house Hayes workshop pricing.",
     url: "https://www.niraj-jewellers.co.uk/collections",
     images: [
       {
         url: "/og-image.jpg",
         width: 1200,
         height: 630,
-        alt: "Niraj Jewellers Ltd London - 54-Piece Atelier Collection Vault",
+        alt: "Niraj Jewellers Ltd London - Atelier Collection Vault",
       },
     ],
   },
   twitter: {
     card: "summary_large_image",
-    title: "Atelier Collections & 54-Piece Vault | Niraj Jewellers Ltd London",
+    title: "Certified Atelier Collections Vault | Niraj Jewellers Ltd London",
     description:
-      "Explore 54 handcrafted 22ct bridal suites, certified diamond rings, and antique Polki heirlooms.",
+      "Explore handcrafted 22ct bridal suites, certified diamond rings, and antique Polki heirlooms.",
     images: ["/og-image.jpg"],
   },
 };
@@ -55,7 +55,7 @@ export default async function CollectionsPage() {
           {
             "@type": "ListItem",
             position: 2,
-            name: "Atelier Collections & 54-Piece Vault",
+            name: "Atelier Collections Vault",
             item: "https://www.niraj-jewellers.co.uk/collections",
           },
         ],
@@ -63,7 +63,7 @@ export default async function CollectionsPage() {
       {
         "@type": "ItemList",
         "@id": "https://www.niraj-jewellers.co.uk/collections#itemlist",
-        name: "Niraj Jewellers Ltd Master Goldsmith 54-Piece Vault",
+        name: "Niraj Jewellers Ltd Master Goldsmith Atelier Vault",
         numberOfItems: allVaultItems.length,
         itemListElement: allVaultItems.map((item, idx) => ({
           "@type": "Product",
@@ -110,7 +110,7 @@ export default async function CollectionsPage() {
             <div className="max-w-4xl mx-auto text-center space-y-5">
               <div className="inline-flex items-center gap-2 font-mono text-[9.5px] sm:text-[11px] tracking-[0.16em] sm:tracking-[0.24em] uppercase text-[#7A705E]">
                 <span className="w-2 h-2 rounded-full bg-[#C6A75E]"></span>
-                <span>[ 01 / THE COMPLETE 54-PIECE ATELIER VAULT ]</span>
+                <span>[ 01 / THE COMPLETE ATELIER VAULT ]</span>
               </div>
 
               <h1 className="font-serif text-3xl sm:text-5xl lg:text-6xl font-normal text-[#141416] tracking-tight leading-[1.15]">
