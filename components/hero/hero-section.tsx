@@ -166,8 +166,8 @@ export function HeroSection() {
           <div className="relative w-full max-w-xl sm:max-w-2xl mx-auto pt-2 pb-1">
             <div className="relative aspect-[16/10] sm:aspect-[16/9] w-full rounded-2xl sm:rounded-3xl overflow-hidden border-2 border-[#C6A75E] shadow-2xl bg-[#0F0F12] group">
               <video
-                src="/images/collections/0bda9709-3486-4146-b08c-9f05cc25ee4d.mp4"
-                poster="/images/collections/posters/0bda9709-3486-4146-b08c-9f05cc25ee4d.jpg"
+                src="/images/collections/piece-01-waterfall-collar.mp4"
+                poster="/images/collections/piece-01-waterfall-collar.jpeg"
                 autoPlay
                 loop
                 muted

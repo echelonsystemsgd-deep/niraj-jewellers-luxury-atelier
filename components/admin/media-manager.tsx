@@ -13,22 +13,22 @@ export function MediaManager() {
 
   const sampleLibrary = [
     {
-      url: "/images/collections/09f3084c-9c0e-49e0-a1dd-3d4c512907b1.jpeg",
-      title: "Basra Pearl & Polki Suite",
+      url: "/images/collections/piece-01-waterfall-collar.jpeg",
+      title: "Royal 22ct Waterfall Bridal Collar",
       type: "image",
-      size: "142 KB (WebP)",
+      size: "378 KB (JPEG)",
     },
     {
-      url: "/images/workshop/22ct-gold-filigree-bridal-suite.jpg",
-      title: "Filigree Bridal Necklace",
+      url: "/images/collections/piece-02-emerald-solitaire-halo.jpeg",
+      title: "Imperial Emerald-Cut Solitaire (14LR108)",
       type: "image",
-      size: "186 KB (WebP)",
+      size: "122 KB (JPEG)",
     },
     {
-      url: "/images/collections/0bda9709-3486-4146-b08c-9f05cc25ee4d.mp4",
-      title: "Hero Choker Video Loop",
+      url: "/images/collections/piece-01-waterfall-collar.mp4",
+      title: "Royal Waterfall Collar Video Loop",
       type: "video",
-      size: "3.8 MB (Optimized MP4)",
+      size: "4.5 MB (MP4)",
     },
   ];
 

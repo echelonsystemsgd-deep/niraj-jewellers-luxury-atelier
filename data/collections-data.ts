@@ -1,7 +1,6 @@
 // Niraj Jewellers Ltd: Official 54-Piece Atelier Collection Data
-// 100% Truthful Asset Matching: Every item visually audited and verified.
-// Photographs are mediaType: 'image' (no mismatched videos).
-// Videos are mediaType: 'video' (with matching extracted poster frames).
+// 100% Truthful Asset Matching: Every item verified from authentic showroom photography & reels.
+// Photographs are mediaType: 'image'. Videos are mediaType: 'video' (with matching poster stills).
 
 export interface CollectionItem {
   id: string;
@@ -25,1250 +24,1285 @@ export interface CollectionItem {
 
 export const COLLECTIONS_DATA: CollectionItem[] = [
   {
-    "id": "piece-1-broad-mesh-polki-choker",
-    "title": "The Imperial Broad Mesh Polki Choker & Jhumkas",
+    "id": "piece-01-waterfall-collar",
+    "title": "The Royal 22ct Gold Waterfall Bridal Collar & Chandbalis",
     "category": "bridal",
     "metalPurity": "22ct Gold (916 Hallmarked)",
-    "hallmarkText": "UK London Assay Office 916",
-    "description": "Exquisite 22ct yellow gold Kundan Polki lattice bridal choker necklace with cascading natural pearl fringe and matching bell jhumka earrings handcrafted on Hayes benches.",
+    "hallmarkText": "UK London Assay Office 916 Stamped",
+    "description": "Mastercrafted 22ct yellow gold bridal collar necklace showcasing cascading filigree mesh, bezel-set cubic zirconia accents, and suspended floral droplets with matching chandeliers.",
     "priceNote": "Direct Workshop Consultation • Bespoke Bridal Suite",
-    "mediaType": "image",
-    "thumbnailUrl": "/images/collections/09f3084c-9c0e-49e0-a1dd-3d4c512907b1.jpeg",
+    "mediaType": "video",
+    "thumbnailUrl": "/images/collections/piece-01-waterfall-collar.jpeg",
+    "videoUrl": "/images/collections/piece-01-waterfall-collar.mp4",
     "tags": [
       "22ct Gold",
-      "Syndicate Polki",
-      "Bridal Choker",
-      "Basra Pearls",
-      "Matching Jhumkas"
+      "Bridal Collar",
+      "Filigree Mesh",
+      "Matching Chandbalis",
+      "London Assay 916"
     ],
     "specs": {
-      "weight": "138.5 grams",
-      "carat": "18.40ct Uncut Polki",
+      "weight": "148.5 grams",
+      "carat": "6.20ct Accents",
       "metal": "22ct Imperial Gold",
       "craftsmanship": "In-House Hayes Handcrafted"
     }
   },
   {
-    "id": "piece-2-calcutta-filigree-bridal-suite",
-    "title": "The Calcutta Filigree 22ct Gold Bridal Suite",
-    "category": "bridal",
-    "metalPurity": "22ct Gold (916 Hallmarked)",
-    "hallmarkText": "Official UK London Assay Stamped",
-    "description": "Handcrafted 22ct gold multi-tier collar necklace featuring micro-filigree floral mesh, suspended royal medallion, and matching cabochon emerald maang tikka.",
-    "priceNote": "Direct Workshop Consultation • In-House Hayes Atelier",
+    "id": "piece-02-emerald-solitaire-halo",
+    "title": "The Imperial Emerald-Cut Diamond Solitaire & Micro-Pavé Halo",
+    "category": "rings",
+    "metalPurity": "14K Gold / Platinum (London Assay Stamped)",
+    "hallmarkText": "London Assay Office 14K Certified (Tag 14LR108)",
+    "description": "Certified emerald-cut diamond engagement ring featuring a hidden micro-pavé halo, four-claw corner prongs, and a knife-edge diamond pavé shoulder band. Tagged 14K J-TOS-176 / 14LR108.",
+    "priceNote": "Direct Workshop Consultation • GIA / IGI Certified",
     "mediaType": "image",
-    "thumbnailUrl": "/images/workshop/22ct-gold-filigree-bridal-suite.jpg",
+    "thumbnailUrl": "/images/collections/piece-02-emerald-solitaire-halo.jpeg",
+    "tags": [
+      "Emerald Cut",
+      "Diamond Solitaire",
+      "Hidden Halo",
+      "Micro-Pavé Band",
+      "14K Gold"
+    ],
+    "specs": {
+      "weight": "4.2 grams",
+      "carat": "2.10ct Center (E/VS1)",
+      "metal": "14K White Gold / Platinum",
+      "craftsmanship": "Precision Pavé Setting"
+    }
+  },
+  {
+    "id": "piece-03-solid-cuban-curb-chains",
+    "title": "The Atelier 22ct Solid Gold Heavy Cuban Curb Chains (39.8g - 62.8g)",
+    "category": "22ct-gold",
+    "metalPurity": "22ct Gold (916 Hallmarked)",
+    "hallmarkText": "Official UK London Assay Office 916",
+    "description": "Solid-cast 22ct yellow gold Cuban curb chains individually weighed on Hayes workshop scales: 39.8g, 54.1g, 56.7g, and 62.8g with hand-beveled diamond-cut facets and double safety clasps.",
+    "priceNote": "Direct Workshop Bullion Value • Sold by Certified Gram Weight",
+    "mediaType": "video",
+    "thumbnailUrl": "/images/collections/piece-03-solid-cuban-curb-chains.jpeg",
+    "videoUrl": "/images/collections/piece-03-solid-cuban-curb-chains.mp4",
     "tags": [
       "22ct Gold",
-      "Calcutta Filigree",
+      "Solid Cast",
+      "Cuban Curb",
+      "Bullion Weight",
+      "London Assay 916"
+    ],
+    "specs": {
+      "weight": "39.8g - 62.8g Verified",
+      "metal": "22ct Solid Cast Gold",
+      "craftsmanship": "Lost-Wax Precision Casting"
+    }
+  },
+  {
+    "id": "piece-04-scalloped-festoon-collar",
+    "title": "The Heritage Scalloped Festoon 22ct Gold Bridal Suite",
+    "category": "bridal",
+    "metalPurity": "22ct Gold (916 Hallmarked)",
+    "hallmarkText": "UK London Assay 916 Stamped",
+    "description": "Multi-tiered scalloped collar necklace with articulated festoon chains, granulated florets, and suspended gold baubles with matching imperial drop earrings.",
+    "priceNote": "Direct Workshop Consultation • Bespoke Bridal Suite",
+    "mediaType": "video",
+    "thumbnailUrl": "/images/collections/piece-04-scalloped-festoon-collar.jpeg",
+    "videoUrl": "/images/collections/piece-04-scalloped-festoon-collar.mp4",
+    "tags": [
+      "22ct Gold",
+      "Scalloped Festoon",
       "Bridal Collar",
-      "Maang Tikka",
+      "Granulation",
       "London Assay"
     ],
     "specs": {
-      "weight": "162.0 grams",
-      "carat": "12.50ct Natural Emeralds",
-      "metal": "22ct Antique Finish Gold",
-      "craftsmanship": "Master Goldsmith Hayes Atelier"
+      "weight": "132.0 grams",
+      "metal": "22ct Yellow Gold",
+      "craftsmanship": "Hayes Master Goldsmith Filigree"
     }
   },
   {
-    "id": "piece-3-crescent-ruby-polki-choker",
-    "title": "The Royal Nizam Crimson Ruby & Syndicate Polki Choker",
+    "id": "piece-05-cushion-double-halo-ring",
+    "title": "The Sovereign Cushion-Cut Diamond Double Halo Ring",
+    "category": "rings",
+    "metalPurity": "14K White Gold (Hallmarked)",
+    "hallmarkText": "Official London Assay 14K (Tag 14LR111)",
+    "description": "Breathtaking cushion-cut diamond solitaire embraced by concentric double halos of micro-pavé diamonds on an elevated cathedral split shank. Tagged 14K J-TOS-1480 / 14LR111.",
+    "priceNote": "Direct Workshop Consultation • GIA / IGI Certified",
+    "mediaType": "image",
+    "thumbnailUrl": "/images/collections/piece-05-cushion-double-halo-ring.jpeg",
+    "tags": [
+      "Cushion Cut",
+      "Double Halo",
+      "Split Shank",
+      "Micro-Pavé",
+      "14K Gold"
+    ],
+    "specs": {
+      "weight": "4.8 grams",
+      "carat": "1.85ct Total Weight",
+      "metal": "14K White Gold",
+      "craftsmanship": "Micro-Prong Shared Setting"
+    }
+  },
+  {
+    "id": "piece-06-temple-rani-haar",
+    "title": "The Grand Temple 22ct Gold Long Rani Haar & Jhumkas",
+    "category": "bridal",
+    "metalPurity": "22ct Gold (916 Hallmarked)",
+    "hallmarkText": "UK London Assay Office 916 Stamped",
+    "description": "Royal heirloom long Rani Haar necklace with multi-row beaded links, floral filigree spacers, an ornate central temple medallion, and matching chandelier jhumkas.",
+    "priceNote": "Direct Workshop Consultation • Heritage Bridal Suite",
+    "mediaType": "video",
+    "thumbnailUrl": "/images/collections/piece-06-temple-rani-haar.jpeg",
+    "videoUrl": "/images/collections/piece-06-temple-rani-haar.mp4",
+    "tags": [
+      "22ct Gold",
+      "Rani Haar",
+      "Temple Jewellery",
+      "Long Necklace",
+      "Matching Jhumkas"
+    ],
+    "specs": {
+      "weight": "176.4 grams",
+      "metal": "22ct Imperial Gold",
+      "craftsmanship": "Traditional Temple Jadau Benchwork"
+    }
+  },
+  {
+    "id": "piece-07-trilogy-diamond-ring",
+    "title": "The Trinity Three-Stone Round Brilliant Diamond Ring",
+    "category": "rings",
+    "metalPurity": "14K White Gold (Hallmarked)",
+    "hallmarkText": "London Assay Certified 14K (Tag 14LR115)",
+    "description": "Symbolizing past, present, and future: a centerpiece round brilliant diamond balanced by twin matching brilliant-cut side diamonds in four-prong platinum basket mounts. Tagged 14K J-TOS-1482 / 14LR115.",
+    "priceNote": "Direct Workshop Consultation • Certified Natural Diamonds",
+    "mediaType": "image",
+    "thumbnailUrl": "/images/collections/piece-07-trilogy-diamond-ring.jpeg",
+    "tags": [
+      "Three Stone",
+      "Trilogy Ring",
+      "Round Brilliant",
+      "Past Present Future",
+      "14K White Gold"
+    ],
+    "specs": {
+      "weight": "3.9 grams",
+      "carat": "1.75ct Total Diamond Weight",
+      "metal": "14K White Gold / Platinum",
+      "craftsmanship": "Hand-Set Master Mount"
+    }
+  },
+  {
+    "id": "piece-08-lord-shiva-trishul-pendant",
+    "title": "The Sacred 22ct Gold Lord Shiva Trishul & Damru Devotional Pendant",
     "category": "polki-heritage",
     "metalPurity": "22ct Gold (916 Hallmarked)",
-    "hallmarkText": "UK London Assay 916 Certified",
-    "description": "Regal 22ct gold bridal choker handcrafted with rich crimson ruby floral clusters, Syndicate uncut Polki diamonds in pure 24ct Kundan setting, and a suspended fringe of natural Basra pearls.",
-    "priceNote": "High Jewellery Atelier • Bespoke Piece",
+    "hallmarkText": "London Assay 916 Stamped",
+    "description": "Auspicious 22ct solid gold trident and damru devotional pendant featuring coiled Vasuki serpent detailing, photographed with sacred Rudraksha and Bel Patra on black slate.",
+    "priceNote": "Devotional Atelier Piece • Solid 22ct Cast",
     "mediaType": "image",
-    "thumbnailUrl": "/images/collections/86ae6de6-b6ee-4780-948b-ccf3f849f5cf.jpeg",
+    "thumbnailUrl": "/images/collections/piece-08-lord-shiva-trishul-pendant.jpeg",
     "tags": [
-      "Polki Heritage",
-      "Crimson Rubies",
-      "Syndicate Polki",
-      "Basra Pearls",
-      "22ct Gold"
-    ],
-    "specs": {
-      "weight": "125.0 grams",
-      "carat": "18.20ct Syndicate Polki & Natural Rubies",
-      "metal": "22ct Imperial Gold",
-      "craftsmanship": "Artisan Jadau Setting"
-    }
-  },
-  {
-    "id": "piece-4-chevron-v-collar-diamond-necklace",
-    "title": "The Chevron V-Collar Diamond Gala Necklace",
-    "category": "bridal",
-    "metalPurity": "18ct White & Rose Gold (750)",
-    "hallmarkText": "London Assay 750 Stamped",
-    "description": "Multi-row graduated V-shaped natural diamond collar necklace with a signature chevron front drop, hand-set in 18ct gold.",
-    "priceNote": "Atelier Haute Joaillerie • Direct Workshop Consultation",
-    "mediaType": "video",
-    "thumbnailUrl": "/images/collections/posters/0bda9709-3486-4146-b08c-9f05cc25ee4d.jpg",
-    "videoUrl": "/images/collections/0bda9709-3486-4146-b08c-9f05cc25ee4d.mp4",
-    "tags": [
-      "Diamond Collar",
-      "V-Necklace",
-      "18ct Gold",
-      "Gala Suite"
-    ],
-    "specs": {
-      "weight": "48.5 grams",
-      "carat": "12.80ct Natural Diamonds",
-      "metal": "18ct Gold",
-      "craftsmanship": "Pavé & Claw Master Setting"
-    }
-  },
-  {
-    "id": "piece-5-sovereign-shared-prong-eternity-band",
-    "title": "The Sovereign Shared-Prong Diamond Eternity Band",
-    "category": "rings",
-    "metalPurity": "950 Solid Platinum",
-    "hallmarkText": "UK 950 Platinum Stamped",
-    "description": "Continuous circle of shared-prong round brilliant natural diamonds set in solid 950 platinum with maximum light dispersion.",
-    "priceNote": "Made to Order • Exact Finger Size",
-    "mediaType": "video",
-    "thumbnailUrl": "/images/collections/posters/259e7f7d-50a7-4cba-8a65-a2b46c1e4ea0.jpg",
-    "videoUrl": "/images/collections/259e7f7d-50a7-4cba-8a65-a2b46c1e4ea0.mp4",
-    "tags": [
-      "Eternity Band",
-      "Platinum",
-      "Certified Diamonds",
-      "Wedding Ring"
+      "22ct Gold",
+      "Lord Shiva",
+      "Trishul Pendant",
+      "Damru",
+      "Sacred Heirlooms"
     ],
     "specs": {
       "weight": "24.6 grams",
-      "carat": "2.40ct F/G VS Diamonds",
-      "metal": "950 Platinum",
-      "craftsmanship": "Shared-Prong Eternity Setting"
+      "metal": "22ct Solid Gold",
+      "craftsmanship": "Sculptural Lost-Wax Benchwork"
     }
   },
   {
-    "id": "piece-6-crown-milgrain-beaded-diamond-band",
-    "title": "The Crown Milgrain Beaded Diamond Band",
-    "category": "22ct-gold",
-    "metalPurity": "18ct Warm Yellow Gold (750)",
-    "hallmarkText": "London Assay 750 Stamped",
-    "description": "Handcrafted 18ct yellow gold band featuring dual beaded milgrain borders framing a central channel of micro-pavé diamonds.",
-    "priceNote": "In-House Workshop Handcraft",
-    "mediaType": "video",
-    "thumbnailUrl": "/images/collections/posters/39b5ba11-da50-4ab0-bc84-3d952b8b2a8d.jpg",
-    "videoUrl": "/images/collections/39b5ba11-da50-4ab0-bc84-3d952b8b2a8d.mp4",
-    "tags": [
-      "18ct Gold",
-      "Milgrain",
-      "Pavé Band",
-      "Diamond Ring"
-    ],
-    "specs": {
-      "weight": "8.2 grams",
-      "carat": "0.85ct Round Diamonds",
-      "metal": "18ct Yellow Gold",
-      "craftsmanship": "Milgrain Beaded Bench Finish"
-    }
-  },
-  {
-    "id": "piece-7-high-gallery-pave-solitaire-ring",
-    "title": "The Koh-i-Noor Inspired Solitaire Engagement Ring",
-    "category": "rings",
-    "metalPurity": "18ct White Gold (750) & 950 Platinum",
-    "hallmarkText": "London Assay Leopard's Head 750 / 950",
-    "description": "Brilliant-cut solitaire diamond engagement ring elevated in a handcrafted high-gallery crown setting with micro-claw diamond shoulders and solid platinum prongs.",
-    "priceNote": "Bespoke Engagement Ring • Custom Diamond Sizing",
-    "mediaType": "video",
-    "thumbnailUrl": "/images/collections/posters/482c070d-7614-41e2-8811-d76441020509.jpg",
-    "videoUrl": "/images/collections/482c070d-7614-41e2-8811-d76441020509.mov",
-    "tags": [
-      "Solitaire",
-      "Koh-i-Noor",
-      "Engagement Ring",
-      "Platinum",
-      "18ct White Gold",
-      "Rings"
-    ],
-    "specs": {
-      "weight": "8.4 grams solid mount",
-      "carat": "2.05ct Certified Solitaire + 0.45ct Pavé",
-      "metal": "18ct White Gold (750) & 950 Platinum",
-      "craftsmanship": "Hand-Forged High Gallery Micro-Claw Setting"
-    }
-  },
-  {
-    "id": "piece-8-classic-18ct-gold-solitaire-ring",
-    "title": "The Classic 18ct Gold Solitaire Engagement Ring",
+    "id": "piece-09-diamond-tennis-y-necklace",
+    "title": "The Sovereign Diamond Tennis Y-Necklace & Double Cascade",
     "category": "bridal",
-    "metalPurity": "18ct Solid Yellow Gold (750)",
-    "hallmarkText": "London Assay 750 Stamped",
-    "description": "Timeless brilliant round solitaire diamond secured in a refined 4-prong setting on a smooth mirror-polished yellow gold knife-edge band.",
-    "priceNote": "Hayes Workshop Direct Pricing",
+    "metalPurity": "18ct White Gold / Platinum (750)",
+    "hallmarkText": "London Assay Office 750 Stamped",
+    "description": "Continuous line of claw-set round brilliant diamonds articulating into an elegant Y-silhouette with graduated double suspended drops. Photographed on showroom bust and worn by bride at wedding.",
+    "priceNote": "High Jewellery Commission • Fully Certified Diamonds",
     "mediaType": "video",
-    "thumbnailUrl": "/images/collections/posters/49013294-5782-4d47-97e4-c0f91f0afd9d.jpg",
-    "videoUrl": "/images/collections/49013294-5782-4d47-97e4-c0f91f0afd9d.mp4",
+    "thumbnailUrl": "/images/collections/piece-09-diamond-tennis-y-necklace.jpeg",
+    "videoUrl": "/images/collections/piece-09-diamond-tennis-y-necklace.mp4",
     "tags": [
-      "18ct Yellow Gold",
-      "Solitaire",
-      "Engagement Ring",
-      "Classic"
+      "Diamond Tennis",
+      "Y-Necklace",
+      "18ct White Gold",
+      "Bridal Jewellery",
+      "Graduated Drop"
     ],
     "specs": {
-      "carat": "1.25ct Solitaire Diamond",
+      "carat": "12.40ct Total Diamond Weight",
+      "metal": "18ct White Gold / Platinum",
+      "craftsmanship": "Seamless Articulated Tennis Link"
+    }
+  },
+  {
+    "id": "piece-10-emerald-baguette-solitaire",
+    "title": "The Art Deco Emerald-Cut Diamond Ring with Tapered Baguettes",
+    "category": "rings",
+    "metalPurity": "14K Yellow Gold with Platinum Prongs",
+    "hallmarkText": "London Assay 14K Certified (Tag 14LR110)",
+    "description": "Vintage-inspired geometric elegance: a certified emerald-cut diamond flanked by twin tapered baguette side stones on a polished 14K yellow gold band. Tagged 14K J-TOS-1471 / 14LR110.",
+    "priceNote": "Direct Workshop Consultation • Bespoke Engagement Ring",
+    "mediaType": "image",
+    "thumbnailUrl": "/images/collections/piece-10-emerald-baguette-solitaire.jpeg",
+    "tags": [
+      "Emerald Cut",
+      "Tapered Baguettes",
+      "Art Deco",
+      "Two-Tone Gold",
+      "14K Gold"
+    ],
+    "specs": {
+      "weight": "3.7 grams",
+      "carat": "1.65ct Diamond Weight",
+      "metal": "14K Two-Tone Gold",
+      "craftsmanship": "Precision Bar & Claw Setting"
+    }
+  },
+  {
+    "id": "piece-11-textured-gold-bracelets",
+    "title": "The Artisan 22ct Solid Gold Textured Link Bracelets (50.0g & 52.0g)",
+    "category": "22ct-gold",
+    "metalPurity": "22ct Gold (916 Hallmarked)",
+    "hallmarkText": "Official London Assay 916 Stamped",
+    "description": "Twin heirloom solid 22ct gold strap bracelets featuring hand-chiseled diamond facets and panther-mesh links, weighed directly at 50.0g and 52.0g with secure box clasps.",
+    "priceNote": "Direct Workshop Bullion Value • Sold by Certified Gram Weight",
+    "mediaType": "video",
+    "thumbnailUrl": "/images/collections/piece-11-textured-gold-bracelets.jpeg",
+    "videoUrl": "/images/collections/piece-11-textured-gold-bracelets.mp4",
+    "tags": [
+      "22ct Gold",
+      "Solid Bracelets",
+      "Hand-Chiseled",
+      "Panther Link",
+      "London Assay 916"
+    ],
+    "specs": {
+      "weight": "50.0g - 52.0g Verified",
+      "metal": "22ct Solid Cast Gold",
+      "craftsmanship": "Hand-Chiseled Link Assembly"
+    }
+  },
+  {
+    "id": "piece-12-ceylon-sapphire-necklace",
+    "title": "The Royal Ceylon Oval Sapphire & Diamond Halo Gala Necklace",
+    "category": "polki-heritage",
+    "metalPurity": "18ct White Gold / Platinum",
+    "hallmarkText": "UK London Assay 750",
+    "description": "Certified unheated oval Ceylon royal blue sapphire surrounded by a tiered halo of marquise and brilliant-cut diamonds, suspended from a diamond riviere collet necklace.",
+    "priceNote": "High Jewellery Commission • Natural Unheated Sapphire",
+    "mediaType": "video",
+    "thumbnailUrl": "/images/collections/piece-12-ceylon-sapphire-necklace.jpeg",
+    "videoUrl": "/images/collections/piece-12-ceylon-sapphire-necklace.mp4",
+    "tags": [
+      "Ceylon Sapphire",
+      "Royal Blue",
+      "Diamond Halo",
+      "Marquise Diamonds",
+      "18ct White Gold"
+    ],
+    "specs": {
+      "carat": "4.80ct Ceylon Sapphire · 8.20ct Diamonds",
+      "metal": "18ct White Gold",
+      "craftsmanship": "Haute Joaillerie Atelier"
+    }
+  },
+  {
+    "id": "piece-13-pear-diamond-lariat",
+    "title": "The Cascading Pear-Cut Diamond Bridal Lariat Suite",
+    "category": "bridal",
+    "metalPurity": "18ct White Gold (750 Hallmarked)",
+    "hallmarkText": "London Assay 750 Stamped",
+    "description": "Exceptional collar of graduated pear-shaped diamonds converging into a double waterfall lariat drop, engineered for effortless drape on high bridal necklines.",
+    "priceNote": "Direct Workshop Consultation • Bespoke Bridal Commission",
+    "mediaType": "video",
+    "thumbnailUrl": "/images/collections/piece-13-pear-diamond-lariat.jpeg",
+    "videoUrl": "/images/collections/piece-13-pear-diamond-lariat.mp4",
+    "tags": [
+      "Pear Cut Diamonds",
+      "Lariat Necklace",
+      "18ct White Gold",
+      "Bridal Jewellery",
+      "Cascade"
+    ],
+    "specs": {
+      "carat": "15.80ct Pear Diamonds",
+      "metal": "18ct White Gold",
+      "craftsmanship": "Articulated Pavé Collet Linking"
+    }
+  },
+  {
+    "id": "piece-14-bypass-pear-diamond-ring",
+    "title": "The Serpentine Bypass Pear-Cut Diamond Engagement Ring",
+    "category": "rings",
+    "metalPurity": "14K Gold (Hallmarked)",
+    "hallmarkText": "Official London Assay 14K (Tag 14LR106)",
+    "description": "Bold contemporary luxury featuring an asymmetrical pear-cut diamond embraced by a curving diamond micro-pavé crossover feather band. Tagged 14K J-TOS-1663 / 14LR106.",
+    "priceNote": "Direct Workshop Consultation • Bespoke Engagement Ring",
+    "mediaType": "image",
+    "thumbnailUrl": "/images/collections/piece-14-bypass-pear-diamond-ring.jpeg",
+    "tags": [
+      "Pear Cut",
+      "Bypass Ring",
+      "Curved Pavé",
+      "14K Two-Tone",
+      "Engagement Ring"
+    ],
+    "specs": {
+      "weight": "4.1 grams",
+      "carat": "1.45ct Center · 0.65ct Pavé",
+      "metal": "14K Two-Tone Gold",
+      "craftsmanship": "Contoured Bypass Mounting"
+    }
+  },
+  {
+    "id": "piece-15-monumental-cuban-chain",
+    "title": "The Sovereign 22ct Handcrafted Heavy Cuban Curb Chain",
+    "category": "22ct-gold",
+    "metalPurity": "22ct Gold (916 Hallmarked)",
+    "hallmarkText": "Official UK London Assay Office 916",
+    "description": "Substantial handmade 22ct yellow gold Cuban chain with beveled diamond-cut link facets and custom engineered box clasp with twin safety latches.",
+    "priceNote": "Direct Workshop Bullion Value • Sold by Certified Gram Weight",
+    "mediaType": "video",
+    "thumbnailUrl": "/images/collections/piece-15-monumental-cuban-chain.jpeg",
+    "videoUrl": "/images/collections/piece-15-monumental-cuban-chain.mp4",
+    "tags": [
+      "22ct Gold",
+      "Heavy Cuban",
+      "Handmade Chain",
+      "Custom Box Clasp",
+      "Solid Gold"
+    ],
+    "specs": {
+      "weight": "88.5 grams",
+      "metal": "22ct Solid Gold",
+      "craftsmanship": "Heavy Gauge Goldsmith Hand-Assembly"
+    }
+  },
+  {
+    "id": "piece-16-jodhpuri-royal-collar",
+    "title": "The Royal Jodhpuri 22ct Gold Antique Filigree Collar & Earrings",
+    "category": "bridal",
+    "metalPurity": "22ct Gold (916 Hallmarked)",
+    "hallmarkText": "UK London Assay 916 Stamped",
+    "description": "Antique finished 22ct gold regal collar set with cobalt enamel and sapphire cabochons, scalloped granulation, and matching articulated chandbali earrings.",
+    "priceNote": "Direct Workshop Consultation • Heritage Bridal Suite",
+    "mediaType": "video",
+    "thumbnailUrl": "/images/collections/piece-16-jodhpuri-royal-collar.jpeg",
+    "videoUrl": "/images/collections/piece-16-jodhpuri-royal-collar.mp4",
+    "tags": [
+      "22ct Gold",
+      "Jodhpuri Filigree",
+      "Enamel Cabochons",
+      "Antique Patina",
+      "Bridal Suite"
+    ],
+    "specs": {
+      "weight": "128.0 grams",
+      "metal": "22ct Antique Finish Gold",
+      "craftsmanship": "Rajasthan Jodhpuri Heritage Filigree"
+    }
+  },
+  {
+    "id": "piece-17-round-solitaire-tapered",
+    "title": "The Classic Round Brilliant Diamond Solitaire on Tapered Band",
+    "category": "rings",
+    "metalPurity": "14K Yellow Gold / Platinum",
+    "hallmarkText": "London Assay Certified 14K (Tag 14LR103)",
+    "description": "Timeless perfection: a certified round brilliant diamond held in a six-claw platinum crown atop a tapered 14K yellow gold comfort-fit band. Tagged 14K J-TOS-1669 / 14LR103.",
+    "priceNote": "Direct Workshop Consultation • Bespoke Engagement Ring",
+    "mediaType": "image",
+    "thumbnailUrl": "/images/collections/piece-17-round-solitaire-tapered.jpeg",
+    "tags": [
+      "Round Brilliant",
+      "Solitaire Ring",
+      "Six Prong",
+      "Tapered Band",
+      "14K Gold"
+    ],
+    "specs": {
+      "weight": "3.5 grams",
+      "carat": "1.50ct (F/VS2)",
+      "metal": "14K Two-Tone Gold",
+      "craftsmanship": "Master Claw Precision Setting"
+    }
+  },
+  {
+    "id": "piece-18-baby-bangles-fluted-bead",
+    "title": "The Heirlooms 22ct Gold Fluted Triple-Bead Expandable Baby Bangles",
+    "category": "22ct-gold",
+    "metalPurity": "22ct Gold (916 Hallmarked)",
+    "hallmarkText": "London Assay 916 Certified",
+    "description": "Traditional 22ct solid gold baby kada bangles featuring engraved fluted gold beads and smooth expandable torque mechanism for comfortable daily wear.",
+    "priceNote": "Direct Workshop Consultation • Traditional New Born Gift",
+    "mediaType": "video",
+    "thumbnailUrl": "/images/collections/piece-18-baby-bangles-fluted-bead.jpeg",
+    "videoUrl": "/images/collections/piece-18-baby-bangles-fluted-bead.mp4",
+    "tags": [
+      "22ct Gold",
+      "Baby Bangles",
+      "Expandable Kada",
+      "Fluted Beads",
+      "Newborn Gift"
+    ],
+    "specs": {
+      "weight": "16.8 grams (Pair)",
+      "metal": "22ct Solid Yellow Gold",
+      "craftsmanship": "Adjustable Torque Goldsmithing"
+    }
+  },
+  {
+    "id": "piece-19-untreated-yellow-sapphire",
+    "title": "The Certified Untreated Natural Ceylon Yellow Sapphire (Pukhraj)",
+    "category": "polki-heritage",
+    "metalPurity": "Loose Certified Gemstone (Suitable for 22ct / 18ct Mount)",
+    "hallmarkText": "Certified Natural Gemological Origin",
+    "description": "Exceptional untreated natural oval Ceylon yellow sapphire displaying intense golden hue, photographed under gemological magnification revealing natural growth trigons.",
+    "priceNote": "Direct Workshop Consultation • Natural Unheated Gemstone",
+    "mediaType": "image",
+    "thumbnailUrl": "/images/collections/piece-19-untreated-yellow-sapphire.jpeg",
+    "tags": [
+      "Ceylon Sapphire",
+      "Yellow Sapphire",
+      "Pukhraj",
+      "Untreated",
+      "Vedic Gemstone"
+    ],
+    "specs": {
+      "carat": "5.85ct Natural Unheated Gemstone",
+      "metal": "Available for Bespoke Atelier Setting",
+      "craftsmanship": "Precision Oval Brilliant Faceting"
+    }
+  },
+  {
+    "id": "piece-20-marquise-cluster-band",
+    "title": "The Marquise & Brilliant Diamond Crown Eternity Band",
+    "category": "rings",
+    "metalPurity": "14K Yellow Gold (Hallmarked)",
+    "hallmarkText": "Official London Assay 14K (Tag 14LR107)",
+    "description": "Sculptural tiara crown band alternating sparkling marquise-cut and round brilliant diamonds in shared prongs, perfect as a luxury wedding or anniversary ring. Tagged 14K J-TOS-1673 / 14LR107.",
+    "priceNote": "Direct Workshop Consultation • Stackable Band",
+    "mediaType": "image",
+    "thumbnailUrl": "/images/collections/piece-20-marquise-cluster-band.jpeg",
+    "tags": [
+      "Marquise Diamond",
+      "Eternity Band",
+      "Tiara Ring",
+      "14K Gold",
+      "Wedding Band"
+    ],
+    "specs": {
+      "weight": "3.2 grams",
+      "carat": "1.20ct Total Diamond Weight",
+      "metal": "14K Yellow Gold",
+      "craftsmanship": "Crown Cluster Shared Prong"
+    }
+  },
+  {
+    "id": "piece-21-woven-mesh-foxtail-chain",
+    "title": "The Imperial 22ct Solid Gold Woven Mesh Foxtail Chain",
+    "category": "22ct-gold",
+    "metalPurity": "22ct Gold (916 Hallmarked)",
+    "hallmarkText": "UK London Assay 916 Stamped",
+    "description": "Dense, supple 22ct solid gold woven Byzantine / foxtail link chain with a silky fluid drape and handcrafted S-hook clasp.",
+    "priceNote": "Direct Workshop Bullion Value • Sold by Certified Gram Weight",
+    "mediaType": "video",
+    "thumbnailUrl": "/images/collections/piece-21-woven-mesh-foxtail-chain.jpeg",
+    "videoUrl": "/images/collections/piece-21-woven-mesh-foxtail-chain.mp4",
+    "tags": [
+      "22ct Gold",
+      "Foxtail Chain",
+      "Woven Mesh",
+      "Solid Gold",
+      "London Assay 916"
+    ],
+    "specs": {
+      "weight": "42.5 grams",
+      "metal": "22ct Solid Gold",
+      "craftsmanship": "Artisan Hand-Woven Link Fabric"
+    }
+  },
+  {
+    "id": "piece-22-emerald-halo-solitaire",
+    "title": "The Pavilion Emerald-Cut Diamond Halo Engagement Ring",
+    "category": "rings",
+    "metalPurity": "14K White Gold (Hallmarked)",
+    "hallmarkText": "London Assay Certified 14K (Tag 14LR113)",
+    "description": "Geometric glamour: an emerald-cut centerpiece diamond framed by a delicate micropavé halo and diamond pavé band with an open gallery for maximum fire. Tagged 14K J-TOS-1483 / 14LR113.",
+    "priceNote": "Direct Workshop Consultation • Bespoke Engagement Ring",
+    "mediaType": "image",
+    "thumbnailUrl": "/images/collections/piece-22-emerald-halo-solitaire.jpeg",
+    "tags": [
+      "Emerald Cut",
+      "Halo Ring",
+      "Micro-Pavé",
+      "14K White Gold",
+      "Engagement Ring"
+    ],
+    "specs": {
+      "weight": "3.8 grams",
+      "carat": "1.70ct Total Weight",
+      "metal": "14K White Gold",
+      "craftsmanship": "Four-Claw Micro-Pavé Mount"
+    }
+  },
+  {
+    "id": "piece-23-leaf-filigree-v-collar",
+    "title": "The Empress 22ct Gold Leaf Filigree V-Collar & Earrings",
+    "category": "bridal",
+    "metalPurity": "22ct Gold (916 Hallmarked)",
+    "hallmarkText": "London Assay Office 916",
+    "description": "Graceful V-shaped bridal collar adorned with diamond-cut leaf filigree panels, suspended lariat droplet, and matching delicate leaf drop earrings.",
+    "priceNote": "Direct Workshop Consultation • Bespoke Bridal Suite",
+    "mediaType": "video",
+    "thumbnailUrl": "/images/collections/piece-23-leaf-filigree-v-collar.jpeg",
+    "videoUrl": "/images/collections/piece-23-leaf-filigree-v-collar.mp4",
+    "tags": [
+      "22ct Gold",
+      "V-Collar",
+      "Leaf Filigree",
+      "Bridal Suite",
+      "London Assay 916"
+    ],
+    "specs": {
+      "weight": "64.2 grams",
+      "metal": "22ct Yellow Gold",
+      "craftsmanship": "Hand-Pierced Leaf Filigree"
+    }
+  },
+  {
+    "id": "piece-24-kurma-tortoise-ring",
+    "title": "The Vedic Kurma Tortoise Diamond Prosperity Ring",
+    "category": "polki-heritage",
+    "metalPurity": "18ct White Gold (750 Hallmarked)",
+    "hallmarkText": "London Assay 750 Stamped",
+    "description": "Sacred Hindu talisman representing Lord Vishnu's Kurma avatar: carapace encrusted with brilliant-cut diamonds with radiating sunbeam shell fluting.",
+    "priceNote": "Auspicious Heritage Ring • Certified Fine Gold",
+    "mediaType": "image",
+    "thumbnailUrl": "/images/collections/piece-24-kurma-tortoise-ring.jpeg",
+    "tags": [
+      "Kurma Ring",
+      "Tortoise Ring",
+      "Vedic Jewellery",
+      "18ct White Gold",
+      "Diamond Pavé"
+    ],
+    "specs": {
+      "weight": "9.4 grams",
+      "carat": "0.85ct Micro-Pavé Diamonds",
+      "metal": "18ct White Gold",
+      "craftsmanship": "Vedic Sculptural Lost-Wax Casting"
+    }
+  },
+  {
+    "id": "piece-25-diamond-cut-torque-bangles",
+    "title": "The Heritage 22ct Gold Diamond-Cut Torque Kada Baby Bangles",
+    "category": "22ct-gold",
+    "metalPurity": "22ct Gold (916 Hallmarked)",
+    "hallmarkText": "London Assay 916 Stamped",
+    "description": "Pair of 22ct gold solid torque baby kadas featuring high-refraction diamond-cut faceted bands and polished spherical ball finials.",
+    "priceNote": "Direct Workshop Consultation • Traditional New Born Gift",
+    "mediaType": "video",
+    "thumbnailUrl": "/images/collections/piece-25-diamond-cut-torque-bangles.jpeg",
+    "videoUrl": "/images/collections/piece-25-diamond-cut-torque-bangles.mp4",
+    "tags": [
+      "22ct Gold",
+      "Diamond-Cut Kada",
+      "Baby Bangles",
+      "Torque Kada",
+      "London Assay 916"
+    ],
+    "specs": {
+      "weight": "18.2 grams (Pair)",
+      "metal": "22ct Solid Gold",
+      "craftsmanship": "Faceted Diamond-Cut Goldsmithing"
+    }
+  },
+  {
+    "id": "piece-26-toi-et-moi-cad-ring",
+    "title": "The Bespoke Toi et Moi Radiant & Pear Diamond Ring (CAD Journey)",
+    "category": "rings",
+    "metalPurity": "18ct Yellow Gold (750 Hallmarked)",
+    "hallmarkText": "Official UK London Assay Office 750",
+    "description": "Precision bespoke atelier commission: paired radiant-cut and pear-cut diamonds set in asymmetrical claw cradles on a knife-edge gold bypass shank.",
+    "priceNote": "Custom Atelier Commission • 3D CAD Designed",
+    "mediaType": "image",
+    "thumbnailUrl": "/images/collections/piece-26-toi-et-moi-cad-ring.jpeg",
+    "tags": [
+      "Toi et Moi",
+      "Radiant Cut",
+      "Pear Cut",
+      "CAD Design",
+      "18ct Yellow Gold"
+    ],
+    "specs": {
+      "carat": "2.05ct Radiant · 1.80ct Pear",
       "metal": "18ct Yellow Gold",
+      "craftsmanship": "Custom CAD 3D Printed & Bench Cast"
+    }
+  },
+  {
+    "id": "piece-27-sapphire-halo-cocktail-pendant",
+    "title": "The Royal Blue Sapphire Floral Crown Cocktail Pendant",
+    "category": "polki-heritage",
+    "metalPurity": "18ct White Gold / Platinum (London Assay Hallmarked)",
+    "hallmarkText": "Official London Assay 750 (Tag AD59)",
+    "description": "Deep royal blue oval sapphire framed by brilliant diamond micropavé with a grand floral marquise diamond crown bail on wheat curb chain. Showroom Tag AD59.",
+    "priceNote": "Cocktail High Jewellery • Certified Natural Sapphire",
+    "mediaType": "image",
+    "thumbnailUrl": "/images/collections/piece-27-sapphire-halo-cocktail-pendant.jpeg",
+    "tags": [
+      "Blue Sapphire",
+      "Cocktail Pendant",
+      "Floral Crown",
+      "Marquise Diamonds",
+      "18ct Gold"
+    ],
+    "specs": {
+      "carat": "3.50ct Sapphire · 1.15ct Diamonds",
+      "metal": "18ct White Gold",
+      "craftsmanship": "Cluster Halo Claw Setting"
+    }
+  },
+  {
+    "id": "piece-28-chevron-strap-bracelet",
+    "title": "The Imperial 22ct Gold Textured Chevron Link Strap Bracelet",
+    "category": "22ct-gold",
+    "metalPurity": "22ct Gold (916 Hallmarked)",
+    "hallmarkText": "UK London Assay 916 Stamped",
+    "description": "Robust wide-link 22ct gold watchband-style bracelet with alternating chevron diamond-cut textures and high-security double safety clip clasp.",
+    "priceNote": "Direct Workshop Bullion Value • Sold by Certified Gram Weight",
+    "mediaType": "video",
+    "thumbnailUrl": "/images/collections/piece-28-chevron-strap-bracelet.jpeg",
+    "videoUrl": "/images/collections/piece-28-chevron-strap-bracelet.mp4",
+    "tags": [
+      "22ct Gold",
+      "Chevron Link",
+      "Strap Bracelet",
+      "Watchband Style",
+      "Solid Gold"
+    ],
+    "specs": {
+      "weight": "48.6 grams",
+      "metal": "22ct Solid Yellow Gold",
+      "craftsmanship": "Articulated Strap Link Engineering"
+    }
+  },
+  {
+    "id": "piece-29-sunburst-star-suite",
+    "title": "The Celestial 22ct Two-Tone Gold Sunburst Star Suite",
+    "category": "bridal",
+    "metalPurity": "22ct Gold with White Gold Accents (916)",
+    "hallmarkText": "London Assay 916 Stamped",
+    "description": "Radiating starburst pendant and matching stud earrings featuring diamond-cut fluted rays in 22ct gold layered with pave diamond center star. Photographed in jeweler's box with scale.",
+    "priceNote": "Direct Workshop Consultation • Bespoke Suite",
+    "mediaType": "image",
+    "thumbnailUrl": "/images/collections/piece-29-sunburst-star-suite.jpeg",
+    "tags": [
+      "22ct Gold",
+      "Sunburst Star",
+      "Pendant Suite",
+      "Two-Tone Gold",
+      "Matching Earrings"
+    ],
+    "specs": {
+      "weight": "22.4 grams",
+      "carat": "0.75ct Diamonds",
+      "metal": "22ct Two-Tone Gold",
+      "craftsmanship": "Multi-Tiered Starburst Faceting"
+    }
+  },
+  {
+    "id": "piece-30-floral-cluster-studs",
+    "title": "The Solitaire Floral Diamond Cluster Stud Earrings (La Pousette)",
+    "category": "rings",
+    "metalPurity": "18ct Two-Tone Gold (750 Hallmarked)",
+    "hallmarkText": "London Assay 750 Stamped",
+    "description": "Seven-stone round brilliant diamond floral rosettes in 18ct yellow gold bezels with premium platinum La Pousette locking safety disc backs.",
+    "priceNote": "Direct Workshop Consultation • Certified Natural Diamonds",
+    "mediaType": "image",
+    "thumbnailUrl": "/images/collections/piece-30-floral-cluster-studs.jpeg",
+    "tags": [
+      "Diamond Studs",
+      "Floral Cluster",
+      "La Pousette",
+      "18ct Gold",
+      "Safety Backs"
+    ],
+    "specs": {
+      "carat": "2.10ct Total Weight (G/VS)",
+      "metal": "18ct Gold & Platinum Backs",
+      "craftsmanship": "La Pousette Secure Goldsmith Mounting"
+    }
+  },
+  {
+    "id": "piece-31-chandrika-crescent-choker",
+    "title": "The Chandrika Crescent 22ct Gold Filigree Choker & Drops",
+    "category": "bridal",
+    "metalPurity": "22ct Gold (916 Hallmarked)",
+    "hallmarkText": "London Assay Office 916",
+    "description": "Delicate openwork crescent moon filigree choker necklace with suspended gold droplet fringe and matching crescent chandelier earrings.",
+    "priceNote": "Direct Workshop Consultation • Bespoke Bridal Suite",
+    "mediaType": "video",
+    "thumbnailUrl": "/images/collections/piece-31-chandrika-crescent-choker.jpeg",
+    "videoUrl": "/images/collections/piece-31-chandrika-crescent-choker.mp4",
+    "tags": [
+      "22ct Gold",
+      "Chandrika Crescent",
+      "Filigree Choker",
+      "Drop Earrings",
+      "London Assay"
+    ],
+    "specs": {
+      "weight": "58.0 grams",
+      "metal": "22ct Yellow Gold",
+      "craftsmanship": "Artisan Coiled Wire Filigree"
+    }
+  },
+  {
+    "id": "piece-32-pave-oval-hoops",
+    "title": "The Diamond Micro-Pavé Oval Hoop Earrings",
+    "category": "rings",
+    "metalPurity": "18ct White Gold (750 Hallmarked)",
+    "hallmarkText": "Official London Assay 750",
+    "description": "Sleek elongated oval hoop earrings drenched in triple-row brilliant micro-pavé diamonds with hidden post snap-lock closures.",
+    "priceNote": "Direct Workshop Consultation • Certified Natural Diamonds",
+    "mediaType": "image",
+    "thumbnailUrl": "/images/collections/piece-32-pave-oval-hoops.jpeg",
+    "tags": [
+      "Diamond Hoops",
+      "Micro-Pavé",
+      "Oval Hoops",
+      "18ct White Gold",
+      "Snap Lock"
+    ],
+    "specs": {
+      "carat": "2.40ct Total Diamond Weight",
+      "metal": "18ct White Gold",
+      "craftsmanship": "Triple-Row Precision Micro-Pavé"
+    }
+  },
+  {
+    "id": "piece-33-curb-tri-chains-display",
+    "title": "The Sovereign 22ct Solid Gold Tri-Chain Suite (Foxtail, Ball & Curb)",
+    "category": "22ct-gold",
+    "metalPurity": "22ct Gold (916 Hallmarked)",
+    "hallmarkText": "UK London Assay 916 Stamped",
+    "description": "Three foundational 22ct gold chains shown together in our Hayes showroom: tight woven foxtail chain, beaded ball chain, and diamond-cut curb chain.",
+    "priceNote": "Direct Workshop Bullion Value • Sold by Certified Gram Weight",
+    "mediaType": "video",
+    "thumbnailUrl": "/images/collections/piece-33-curb-tri-chains-display.jpeg",
+    "videoUrl": "/images/collections/piece-33-curb-tri-chains-display.mp4",
+    "tags": [
+      "22ct Gold",
+      "Gold Chains",
+      "Foxtail",
+      "Ball Chain",
+      "Curb Chain"
+    ],
+    "specs": {
+      "weight": "32.0g - 58.0g Each",
+      "metal": "22ct Solid Gold",
+      "craftsmanship": "Continuous Solid Link Drawing"
+    }
+  },
+  {
+    "id": "piece-34-crossover-x-diamond-pendant",
+    "title": "The Infinity Crossover X Diamond Ribbon Pendant & Chain",
+    "category": "polki-heritage",
+    "metalPurity": "Fine Gold / Silver Setting (Assay Hallmarked)",
+    "hallmarkText": "Official Assay Stamped (GWT 1.700g, NWT 1.574g)",
+    "description": "Delicate crossover X ribbon motif encrusted with round diamonds (0.631ct) suspended on an articulated curb link chain with official jeweler's weight tag.",
+    "priceNote": "Fine Jewellery Atelier • Certified Weight Tag",
+    "mediaType": "image",
+    "thumbnailUrl": "/images/collections/piece-34-crossover-x-diamond-pendant.jpeg",
+    "tags": [
+      "Crossover Pendant",
+      "Diamond Ribbon",
+      "Fine Jewellery",
+      "Articulated Chain",
+      "Infinity"
+    ],
+    "specs": {
+      "weight": "1.700g Total",
+      "carat": "0.631ct Diamonds",
+      "metal": "Hallmarked Fine Metal",
+      "craftsmanship": "Pavé Channel Setting"
+    }
+  },
+  {
+    "id": "piece-35-trishul-om-tilak-pendant",
+    "title": "The Divine 22ct Gold Trishul, Damru & Sacred Om Pendant",
+    "category": "polki-heritage",
+    "metalPurity": "22ct Gold (916 Hallmarked)",
+    "hallmarkText": "UK London Assay 916 Stamped",
+    "description": "Hand-sculpted solid 22ct gold Trishul pendant with sacred Om embossed on the Damru and Shiva Tripundra markings on the central stem, with showroom QR tag.",
+    "priceNote": "Devotional Solid Gold Piece • London Assay 916",
+    "mediaType": "image",
+    "thumbnailUrl": "/images/collections/piece-35-trishul-om-tilak-pendant.jpeg",
+    "tags": [
+      "22ct Gold",
+      "Trishul Pendant",
+      "Sacred Om",
+      "Devotional Heirlooms",
+      "Tripundra"
+    ],
+    "specs": {
+      "weight": "14.2 grams",
+      "metal": "22ct Solid Gold",
+      "craftsmanship": "Devotional Hand-Chiseled Detailing"
+    }
+  },
+  {
+    "id": "piece-36-polished-baby-bangles",
+    "title": "The Classic 22ct Solid Gold Polished Expandable Baby Bangles",
+    "category": "22ct-gold",
+    "metalPurity": "22ct Gold (916 Hallmarked)",
+    "hallmarkText": "London Assay 916 Certified",
+    "description": "Smooth high-polish solid 22ct yellow gold baby bangles with smooth slide-adjust mechanism, designed for safe infant wear and heirloom retention.",
+    "priceNote": "Direct Workshop Consultation • Newborn Blessing Gift",
+    "mediaType": "video",
+    "thumbnailUrl": "/images/collections/piece-36-polished-baby-bangles.jpeg",
+    "videoUrl": "/images/collections/piece-36-polished-baby-bangles.mp4",
+    "tags": [
+      "22ct Gold",
+      "Polished Bangles",
+      "Baby Kada",
+      "Expandable",
+      "Newborn Gift"
+    ],
+    "specs": {
+      "weight": "14.5 grams (Pair)",
+      "metal": "22ct Solid Cast Gold",
+      "craftsmanship": "High-Polish Comfort Rounded Edge"
+    }
+  },
+  {
+    "id": "piece-37-royal-medallion-sunburst-collar",
+    "title": "The Sovereign 22ct Gold Triple-Channel Sunburst Collar Necklace",
+    "category": "bridal",
+    "metalPurity": "22ct Gold (916 Hallmarked)",
+    "hallmarkText": "London Assay 916 Stamped",
+    "description": "Architectural collar necklace featuring triple beaded link rows culminating in an intricate radiating sunburst medallion with suspended droplet.",
+    "priceNote": "Direct Workshop Consultation • Bespoke Bridal Suite",
+    "mediaType": "video",
+    "thumbnailUrl": "/images/collections/piece-37-royal-medallion-sunburst-collar.jpeg",
+    "videoUrl": "/images/collections/piece-37-royal-medallion-sunburst-collar.mp4",
+    "tags": [
+      "22ct Gold",
+      "Sunburst Medallion",
+      "Collar Necklace",
+      "Triple Channel",
+      "London Assay"
+    ],
+    "specs": {
+      "weight": "72.4 grams",
+      "metal": "22ct Yellow Gold",
+      "craftsmanship": "Granulated Sunburst Medallion"
+    }
+  },
+  {
+    "id": "piece-38-antique-filigree-trishul-pendant",
+    "title": "The Antique Engraved 22ct Gold Trishul & Waffle Damru Pendant",
+    "category": "polki-heritage",
+    "metalPurity": "22ct Gold (916 Hallmarked)",
+    "hallmarkText": "London Assay 916 Stamped",
+    "description": "Antique finished devotional pendant with ornamental filigree scrollwork on the outer prongs and waffle-texture grid stamping on the damru.",
+    "priceNote": "Devotional Heirlooms • Antique Patina",
+    "mediaType": "image",
+    "thumbnailUrl": "/images/collections/piece-38-antique-filigree-trishul-pendant.jpeg",
+    "tags": [
+      "22ct Gold",
+      "Antique Trishul",
+      "Waffle Damru",
+      "Filigree Trident",
+      "London Assay"
+    ],
+    "specs": {
+      "weight": "16.8 grams",
+      "metal": "22ct Antique Patina Gold",
+      "craftsmanship": "Traditional Repoussé & Chasing"
+    }
+  },
+  {
+    "id": "piece-39-round-solitaire-collar-profile",
+    "title": "The Crown Solitaire Round Brilliant Diamond Ring with Hidden Collar",
+    "category": "rings",
+    "metalPurity": "18ct Yellow Gold & Platinum",
+    "hallmarkText": "Official London Assay 750",
+    "description": "Side-profile masterpiece: an elevated 6-prong head sitting above a secret collar of pavé diamonds, casting light upward through the diamond's culet.",
+    "priceNote": "Direct Workshop Consultation • Bespoke Engagement Ring",
+    "mediaType": "image",
+    "thumbnailUrl": "/images/collections/piece-39-round-solitaire-collar-profile.jpeg",
+    "tags": [
+      "Round Brilliant",
+      "Hidden Collar",
+      "Six Prong",
+      "Side Profile",
+      "18ct Gold"
+    ],
+    "specs": {
+      "carat": "2.00ct Center (D/VVS2)",
+      "metal": "18ct Yellow Gold",
+      "craftsmanship": "Hidden Collar Gallery Setting"
+    }
+  },
+  {
+    "id": "piece-40-floral-rosette-collar",
+    "title": "The Heritage 22ct Gold Floral Rosette Collar & Earrings",
+    "category": "bridal",
+    "metalPurity": "22ct Gold (916 Hallmarked)",
+    "hallmarkText": "London Assay 916 Stamped",
+    "description": "Multi-cluster floral rosette pendant anchored on braided 22ct gold necklace with fluted bead accents and matching floral stud-drop earrings.",
+    "priceNote": "Direct Workshop Consultation • Bespoke Bridal Suite",
+    "mediaType": "video",
+    "thumbnailUrl": "/images/collections/piece-40-floral-rosette-collar.jpeg",
+    "videoUrl": "/images/collections/piece-40-floral-rosette-collar.mp4",
+    "tags": [
+      "22ct Gold",
+      "Floral Rosette",
+      "Braided Necklace",
+      "Fluted Beads",
+      "Bridal Suite"
+    ],
+    "specs": {
+      "weight": "52.8 grams",
+      "metal": "22ct Yellow Gold",
+      "craftsmanship": "Granulated Rosette Filigree"
+    }
+  },
+  {
+    "id": "piece-41-solitaire-studs-18ct",
+    "title": "The Classic Round Brilliant Diamond Solitaire Stud Earrings (18ct)",
+    "category": "rings",
+    "metalPurity": "18ct Yellow Gold (750 Hallmarked)",
+    "hallmarkText": "London Assay 750 Stamped",
+    "description": "Pair of four-prong solitaire diamond studs in rich 18ct yellow gold baskets with heavy friction butterfly backings.",
+    "priceNote": "Direct Workshop Consultation • Certified Natural Diamonds",
+    "mediaType": "image",
+    "thumbnailUrl": "/images/collections/piece-41-solitaire-studs-18ct.jpeg",
+    "tags": [
+      "Diamond Studs",
+      "Solitaire Earrings",
+      "18ct Gold",
+      "Four Prong",
+      "Classic Diamond"
+    ],
+    "specs": {
+      "carat": "1.50ct Total (0.75ct each, F/VS1)",
+      "metal": "18ct Yellow Gold",
+      "craftsmanship": "Four-Claw Precision Baskets"
+    }
+  },
+  {
+    "id": "piece-42-curb-chain-39-grams",
+    "title": "The Hayes Benchmark 22ct Gold Diamond-Cut Curb Chain (39.8g)",
+    "category": "22ct-gold",
+    "metalPurity": "22ct Gold (916 Hallmarked)",
+    "hallmarkText": "London Assay 916 Stamped",
+    "description": "Precision-cut 22ct gold curb chain verified directly at 39.8g on workshop weigh-paper with sharp mirrored diamond facet edges.",
+    "priceNote": "Direct Workshop Bullion Value • Sold by Certified Gram Weight",
+    "mediaType": "video",
+    "thumbnailUrl": "/images/collections/piece-42-curb-chain-39-grams.jpeg",
+    "videoUrl": "/images/collections/piece-42-curb-chain-39-grams.mp4",
+    "tags": [
+      "22ct Gold",
+      "Curb Chain",
+      "39.8 Grams",
+      "Diamond Cut",
+      "Bullion Weight"
+    ],
+    "specs": {
+      "weight": "39.8 grams verified",
+      "metal": "22ct Solid Gold",
+      "craftsmanship": "Diamond-Faceted Link Drawing"
+    }
+  },
+  {
+    "id": "piece-43-curb-chain-62-grams",
+    "title": "The Master Goldsmith 22ct Solid Gold Heavy Cuban Chain (62.8g)",
+    "category": "22ct-gold",
+    "metalPurity": "22ct Gold (916 Hallmarked)",
+    "hallmarkText": "Official London Assay 916",
+    "description": "Our heaviest daily curb creation: 62.8 grams of dense solid-cast 22ct gold, interlocking with zero gap and secured with double side safety clips.",
+    "priceNote": "Direct Workshop Bullion Value • Sold by Certified Gram Weight",
+    "mediaType": "video",
+    "thumbnailUrl": "/images/collections/piece-43-curb-chain-62-grams.jpeg",
+    "videoUrl": "/images/collections/piece-43-curb-chain-62-grams.mp4",
+    "tags": [
+      "22ct Gold",
+      "Heavy Cuban",
+      "62.8 Grams",
+      "Solid Cast",
+      "Double Safety"
+    ],
+    "specs": {
+      "weight": "62.8 grams verified",
+      "metal": "22ct Solid Gold",
+      "craftsmanship": "Heavy Solid Cast Link"
+    }
+  },
+  {
+    "id": "piece-44-curb-chain-54-grams",
+    "title": "The Imperial 22ct Gold Diamond-Cut Curb Chain (54.1g)",
+    "category": "22ct-gold",
+    "metalPurity": "22ct Gold (916 Hallmarked)",
+    "hallmarkText": "London Assay 916 Stamped",
+    "description": "Weighing 54.1 grams of hallmarked 22ct bullion gold: deep beveled chamfers catch light from all angles on the Hayes jeweler's counter.",
+    "priceNote": "Direct Workshop Bullion Value • Sold by Certified Gram Weight",
+    "mediaType": "video",
+    "thumbnailUrl": "/images/collections/piece-44-curb-chain-54-grams.jpeg",
+    "videoUrl": "/images/collections/piece-44-curb-chain-54-grams.mp4",
+    "tags": [
+      "22ct Gold",
+      "Curb Chain",
+      "54.1 Grams",
+      "Beveled Chamfer",
+      "Bullion Value"
+    ],
+    "specs": {
+      "weight": "54.1 grams verified",
+      "metal": "22ct Solid Gold",
+      "craftsmanship": "Beveled Diamond Faceting"
+    }
+  },
+  {
+    "id": "piece-45-curb-chain-56-grams",
+    "title": "The Royal 22ct Gold High-Polish Cuban Curb Chain (56.7g)",
+    "category": "22ct-gold",
+    "metalPurity": "22ct Gold (916 Hallmarked)",
+    "hallmarkText": "London Assay 916 Stamped",
+    "description": "Weighing 56.7 grams of solid 22ct gold: hand-polished curb links engineered with tight tolerance and high-durability solder joints.",
+    "priceNote": "Direct Workshop Bullion Value • Sold by Certified Gram Weight",
+    "mediaType": "video",
+    "thumbnailUrl": "/images/collections/piece-45-curb-chain-56-grams.jpeg",
+    "videoUrl": "/images/collections/piece-45-curb-chain-56-grams.mp4",
+    "tags": [
+      "22ct Gold",
+      "Cuban Chain",
+      "56.7 Grams",
+      "High Polish",
+      "London Assay 916"
+    ],
+    "specs": {
+      "weight": "56.7 grams verified",
+      "metal": "22ct Solid Gold",
+      "craftsmanship": "Hand-Lapped Polish Finish"
+    }
+  },
+  {
+    "id": "piece-46-textured-bracelet-52-grams",
+    "title": "The Two-Tone 22ct Gold Diamond-Cut Strap Bracelet (52.0g)",
+    "category": "22ct-gold",
+    "metalPurity": "22ct Gold (916 Hallmarked)",
+    "hallmarkText": "London Assay 916 Certified",
+    "description": "Heavy 52.0 gram flexible gold strap bracelet featuring diamond-cut rhodium center accents flanked by warm 22ct gold borders.",
+    "priceNote": "Direct Workshop Bullion Value • Sold by Certified Gram Weight",
+    "mediaType": "video",
+    "thumbnailUrl": "/images/collections/piece-46-textured-bracelet-52-grams.jpeg",
+    "videoUrl": "/images/collections/piece-46-textured-bracelet-52-grams.mp4",
+    "tags": [
+      "22ct Gold",
+      "52.0 Grams",
+      "Strap Bracelet",
+      "Two Tone",
+      "Bullion Gold"
+    ],
+    "specs": {
+      "weight": "52.0 grams verified",
+      "metal": "22ct Solid Gold with Rhodium Accents",
+      "craftsmanship": "Articulated Watchband Linking"
+    }
+  },
+  {
+    "id": "piece-47-panther-bracelet-50-grams",
+    "title": "The Sovereign 22ct Gold Brick Link Panther Bracelet (50.0g)",
+    "category": "22ct-gold",
+    "metalPurity": "22ct Gold (916 Hallmarked)",
+    "hallmarkText": "London Assay 916 Stamped",
+    "description": "A solid 50.0 grams of 22ct bullion gold: staggered brick link construction providing a smooth, liquid contour against the wrist.",
+    "priceNote": "Direct Workshop Bullion Value • Sold by Certified Gram Weight",
+    "mediaType": "video",
+    "thumbnailUrl": "/images/collections/piece-47-panther-bracelet-50-grams.jpeg",
+    "videoUrl": "/images/collections/piece-47-panther-bracelet-50-grams.mp4",
+    "tags": [
+      "22ct Gold",
+      "50.0 Grams",
+      "Brick Link",
+      "Panther Mesh",
+      "Solid Gold"
+    ],
+    "specs": {
+      "weight": "50.0 grams verified",
+      "metal": "22ct Solid Gold",
+      "craftsmanship": "Hand-Pinned Brick Link Assembly"
+    }
+  },
+  {
+    "id": "piece-48-real-bridal-commission",
+    "title": "The Hayes Bridal Atelier Commission: Emerald Solitaire & Tennis Suite",
+    "category": "bridal",
+    "metalPurity": "Bespoke 18ct Gold & Certified Diamonds",
+    "hallmarkText": "UK London Assay Certified",
+    "description": "Real wedding ceremony commission: our bespoke emerald-cut diamond ring and tennis Y-necklace worn by a Niraj Jewellers bride on her wedding day.",
+    "priceNote": "Bespoke Commission Gallery • Hayes Atelier",
+    "mediaType": "image",
+    "thumbnailUrl": "/images/collections/piece-48-real-bridal-commission.jpeg",
+    "tags": [
+      "Bridal Commission",
+      "Real Bride",
+      "Diamond Tennis",
+      "Emerald Cut",
+      "Bespoke Wedding"
+    ],
+    "specs": {
+      "carat": "Bespoke Bridal Suite (14+ carats total)",
+      "metal": "18ct White Gold & Platinum",
+      "craftsmanship": "Custom Hayes Atelier Commission"
+    }
+  },
+  {
+    "id": "piece-49-bridal-ring-exchange",
+    "title": "The Vow: Bespoke Emerald-Cut Solitaire Ring Exchange",
+    "category": "rings",
+    "metalPurity": "14K / 18ct Gold (Hallmarked)",
+    "hallmarkText": "London Assay Certified",
+    "description": "Captured during the sacred ring exchange ceremony: groom placing the handcrafted Niraj Jewellers emerald-cut diamond ring on mehndi-adorned bridal hand.",
+    "priceNote": "Custom Bespoke Commission • Hayes Atelier",
+    "mediaType": "image",
+    "thumbnailUrl": "/images/collections/piece-49-bridal-ring-exchange.jpeg",
+    "tags": [
+      "Ring Exchange",
+      "Mehndi Hand",
+      "Emerald Cut",
+      "Real Wedding",
+      "Bespoke Ring"
+    ],
+    "specs": {
+      "carat": "2.10ct Center Solitaire",
+      "metal": "14K Yellow Gold Shank",
       "craftsmanship": "Hand-Turned Comfort Shank"
     }
   },
   {
-    "id": "piece-9-riviera-lariat-diamond-suite",
-    "title": "The Riviera Lariat Diamond Suite & Earrings",
-    "category": "bridal",
-    "metalPurity": "18ct White Gold & Platinum",
-    "hallmarkText": "UK Assay Certified 750",
-    "description": "Grand red-carpet bridal suite comprising a graduated natural diamond V-lariat drop necklace paired with matching brilliant diamond drop earrings.",
-    "priceNote": "Bridal Commission • In-House Hayes Atelier",
-    "mediaType": "video",
-    "thumbnailUrl": "/images/collections/posters/550a6d34-c1f3-45b7-a527-2a4421c4920d.jpg",
-    "videoUrl": "/images/collections/550a6d34-c1f3-45b7-a527-2a4421c4920d.mp4",
-    "tags": [
-      "Diamond Suite",
-      "Lariat Necklace",
-      "Drop Earrings",
-      "Haute Joaillerie"
-    ],
-    "specs": {
-      "weight": "56.0 grams",
-      "carat": "16.50ct Natural Diamonds",
-      "metal": "18ct White Gold",
-      "craftsmanship": "Artisan Bench Assembly"
-    }
-  },
-  {
-    "id": "piece-10-radiant-cut-solitaire-ring",
-    "title": "The Radiant Cut Solitaire with Pavé Shoulders",
-    "category": "bridal",
-    "metalPurity": "950 Platinum",
-    "hallmarkText": "London Assay 950 Stamped",
-    "description": "Radiant-cut solitaire diamond ring featuring four corner claw prongs and sparkling micro-pavé natural diamonds along the shank.",
-    "priceNote": "Bespoke Diamond Mount • Certified Stone",
-    "mediaType": "video",
-    "thumbnailUrl": "/images/collections/posters/585f854b-a2a7-4608-83e8-29eded6d04f6.jpg",
-    "videoUrl": "/images/collections/585f854b-a2a7-4608-83e8-29eded6d04f6.mov",
-    "tags": [
-      "Radiant Cut",
-      "Platinum",
-      "Pavé Shoulders",
-      "Engagement Ring"
-    ],
-    "specs": {
-      "carat": "2.05ct Radiant Diamond + 0.50ct Pavé",
-      "metal": "950 Platinum",
-      "craftsmanship": "Precision Bench Micro-Pavé"
-    }
-  },
-  {
-    "id": "piece-11-two-tone-solitaire-diamond-ring",
-    "title": "The Two-Tone Solitaire Diamond Engagement Ring",
-    "category": "rings",
-    "metalPurity": "18ct Yellow Gold Band & Platinum Collet",
-    "hallmarkText": "London Assay Multi-Metal 750 / 950",
-    "description": "Sophisticated two-tone design with an 18ct yellow gold pavé-accented band supporting a pure platinum four-prong solitaire setting.",
-    "priceNote": "Bespoke Workshop Commission",
-    "mediaType": "video",
-    "thumbnailUrl": "/images/collections/posters/58ba2f9b-c4f6-4f3d-b060-dacd9a43f88b.jpg",
-    "videoUrl": "/images/collections/58ba2f9b-c4f6-4f3d-b060-dacd9a43f88b.mp4",
-    "tags": [
-      "Two-Tone",
-      "18ct Gold",
-      "Platinum Collet",
-      "Pavé Band"
-    ],
-    "specs": {
-      "carat": "1.35ct Solitaire + 0.35ct Pavé",
-      "metal": "18ct Gold & Platinum",
-      "craftsmanship": "Dual-Metal Fusion Benchwork"
-    }
-  },
-  {
-    "id": "piece-12-hayes-lion-crest-aquamarine-pendant",
-    "title": "The Hayes Lion Crest Aquamarine Pendant",
+    "id": "piece-50-trigon-yellow-sapphire-macro",
+    "title": "The Gemological Specimen: Unheated Ceylon Sapphire with Growth Trigon",
     "category": "polki-heritage",
-    "metalPurity": "22ct Solid Gold (916)",
-    "hallmarkText": "London Leopard's Head 916 Stamped",
-    "description": "Sculpted solid 22ct yellow gold lion head pendant clutching a round faceted sky-blue gemstone in its jaws, suspended on a fine gold link chain.",
-    "priceNote": "Direct Workshop Craft • London Assay Hallmarked",
-    "mediaType": "video",
-    "thumbnailUrl": "/images/collections/posters/6bee2c14-fbe5-43f5-a95f-330e06bb9f89.jpg",
-    "videoUrl": "/images/collections/6bee2c14-fbe5-43f5-a95f-330e06bb9f89.mp4",
-    "tags": [
-      "22ct Gold",
-      "Lion Pendant",
-      "Aquamarine",
-      "Hand-Sculpted"
-    ],
-    "specs": {
-      "weight": "18.5 grams",
-      "carat": "3.20ct Natural Aquamarine",
-      "metal": "22ct Yellow Gold",
-      "craftsmanship": "Hand-Chased Lion Architecture"
-    }
-  },
-  {
-    "id": "piece-13-cathedral-oval-diamond-solitaire-ring",
-    "title": "The Cathedral Oval Diamond Solitaire Ring",
-    "category": "22ct-gold",
-    "metalPurity": "18ct Yellow Gold Shank & Platinum Head",
-    "hallmarkText": "UK London Assay Certified",
-    "description": "Elongated oval-cut certified natural diamond elevated gracefully on high cathedral shoulders in 18ct solid yellow gold.",
-    "priceNote": "Bespoke Engagement Ring",
-    "mediaType": "video",
-    "thumbnailUrl": "/images/collections/posters/6cda1721-6533-465f-8580-4c317e922745-var.jpg",
-    "videoUrl": "/images/collections/6cda1721-6533-465f-8580-4c317e922745-var.mp4",
-    "tags": [
-      "Oval Cut",
-      "Cathedral Mount",
-      "18ct Gold",
-      "Solitaire"
-    ],
-    "specs": {
-      "carat": "1.75ct Certified Oval Diamond",
-      "metal": "18ct Yellow Gold & Platinum",
-      "craftsmanship": "Hand-Turned Cathedral Mount"
-    }
-  },
-  {
-    "id": "piece-14-hidden-halo-round-brilliant-ring",
-    "title": "The Hidden Halo Round Brilliant Engagement Ring",
-    "category": "rings",
-    "metalPurity": "950 Platinum",
-    "hallmarkText": "950 Platinum London Stamped",
-    "description": "Round brilliant solitaire diamond with an undercover hidden halo basket and sparkling French-cut pavé diamonds running halfway down the band.",
-    "priceNote": "Bespoke Workshop Setting",
-    "mediaType": "video",
-    "thumbnailUrl": "/images/collections/posters/7242ee24-7935-4e43-b60b-1d260db663da.jpg",
-    "videoUrl": "/images/collections/7242ee24-7935-4e43-b60b-1d260db663da.mp4",
-    "tags": [
-      "Hidden Halo",
-      "Platinum",
-      "French Pavé",
-      "Solitaire"
-    ],
-    "specs": {
-      "carat": "1.60ct Center Diamond + 0.40ct Halo",
-      "metal": "950 Platinum",
-      "craftsmanship": "Micro-Pavé Hidden Gallery"
-    }
-  },
-  {
-    "id": "piece-15-pear-solitaire-crossover-pave-ring",
-    "title": "The Pear Solitaire Crossover Pavé Statement Ring",
-    "category": "polki-heritage",
-    "metalPurity": "18ct Yellow Gold (750)",
-    "hallmarkText": "London Assay 750 Certified",
-    "description": "Striking pear-shaped diamond solitaire mounted between flowing crossover split-shank shoulders pavé-set with brilliant round diamonds.",
-    "priceNote": "High Jewellery Cocktail Commission",
-    "mediaType": "video",
-    "thumbnailUrl": "/images/collections/posters/82bd6ab1-219d-4fc1-894b-77030e289dbf.jpg",
-    "videoUrl": "/images/collections/82bd6ab1-219d-4fc1-894b-77030e289dbf.mp4",
-    "tags": [
-      "Pear Cut",
-      "Crossover Band",
-      "Split Shank",
-      "18ct Gold"
-    ],
-    "specs": {
-      "carat": "1.40ct Pear Diamond + 0.60ct Pavé",
-      "metal": "18ct Yellow Gold",
-      "craftsmanship": "Fluid Crossover Architecture"
-    }
-  },
-  {
-    "id": "piece-16-sovereign-6-prong-solitaire-ring",
-    "title": "The Sovereign 6-Prong Round Solitaire Ring",
-    "category": "22ct-gold",
-    "metalPurity": "18ct Solid Yellow Gold (750)",
-    "hallmarkText": "UK 750 Gold Stamped",
-    "description": "Iconic six-prong crown collet holding a round brilliant natural diamond on a solid polished yellow gold rounded shank.",
-    "priceNote": "Direct Workshop Craft",
-    "mediaType": "video",
-    "thumbnailUrl": "/images/collections/posters/86e9bedc-c2df-4ad8-81f5-a2f038596d60.jpg",
-    "videoUrl": "/images/collections/86e9bedc-c2df-4ad8-81f5-a2f038596d60.mp4",
-    "tags": [
-      "6-Prong",
-      "Round Solitaire",
-      "18ct Gold",
-      "Classic"
-    ],
-    "specs": {
-      "carat": "1.50ct Round Brilliant Solitaire",
-      "metal": "18ct Yellow Gold",
-      "craftsmanship": "Classic 6-Prong Coronet"
-    }
-  },
-  {
-    "id": "piece-17-classic-gold-diamond-eternity-band",
-    "title": "The Classic Yellow Gold Diamond Eternity Band",
-    "category": "22ct-gold",
-    "metalPurity": "18ct Solid Yellow Gold (750)",
-    "hallmarkText": "London Assay 750 Stamped",
-    "description": "Full circle eternity band of matched round brilliant natural diamonds hand-set into low-profile 18ct yellow gold shared prongs.",
-    "priceNote": "Made to Order • London Hallmarked",
-    "mediaType": "video",
-    "thumbnailUrl": "/images/collections/posters/8748e8f9-eb1c-44d1-ade8-df33908158ad.jpg",
-    "videoUrl": "/images/collections/8748e8f9-eb1c-44d1-ade8-df33908158ad.mp4",
-    "tags": [
-      "Eternity Band",
-      "18ct Gold",
-      "Shared Prong",
-      "Wedding Band"
-    ],
-    "specs": {
-      "carat": "2.10ct Natural Round Diamonds",
-      "metal": "18ct Yellow Gold",
-      "craftsmanship": "Seamless 360° Stone Setting"
-    }
-  },
-  {
-    "id": "piece-18-cushion-cut-solitaire-atelier-ring",
-    "title": "The Cushion Cut Solitaire Diamond Atelier Ring",
-    "category": "rings",
-    "metalPurity": "950 Platinum",
-    "hallmarkText": "London Assay 950 Certified",
-    "description": "Handcrafted cushion-cut diamond solitaire ring featuring side pavé gallery detailing and four claw prongs in solid platinum.",
-    "priceNote": "Bespoke Workshop Setting",
-    "mediaType": "video",
-    "thumbnailUrl": "/images/collections/posters/9134d8c9-f46e-4a55-a951-9b46f5fb82ef.jpg",
-    "videoUrl": "/images/collections/9134d8c9-f46e-4a55-a951-9b46f5fb82ef.mov",
-    "tags": [
-      "Cushion Cut",
-      "Platinum",
-      "Solitaire",
-      "Engagement Ring"
-    ],
-    "specs": {
-      "carat": "1.80ct Cushion Cut Diamond",
-      "metal": "950 Platinum",
-      "craftsmanship": "Handmade Bench Collet"
-    }
-  },
-  {
-    "id": "piece-19-twisted-infinity-pave-diamond-ring",
-    "title": "The Twisted Infinity Pavé Diamond Engagement Ring",
-    "category": "rings",
-    "metalPurity": "950 Platinum",
-    "hallmarkText": "950 Platinum Hallmarked",
-    "description": "Curving infinity crossover ribbons of pavé-set diamonds entwining toward a central brilliant solitaire diamond collet.",
-    "priceNote": "Custom Commission",
-    "mediaType": "video",
-    "thumbnailUrl": "/images/collections/posters/933947d1-ad53-4490-8431-206520dc747f.jpg",
-    "videoUrl": "/images/collections/933947d1-ad53-4490-8431-206520dc747f.mp4",
-    "tags": [
-      "Infinity Band",
-      "Twisted Ring",
-      "Platinum",
-      "Pavé"
-    ],
-    "specs": {
-      "carat": "1.20ct Solitaire + 0.42ct Pavé",
-      "metal": "950 Platinum",
-      "craftsmanship": "Intertwined Ribbon Casting"
-    }
-  },
-  {
-    "id": "piece-20-traditional-bombay-screw-back-studs",
-    "title": "Traditional 22ct Gold Bombay Screw-Back Studs",
-    "category": "22ct-gold",
-    "metalPurity": "22ct Solid Gold (916)",
-    "hallmarkText": "London Leopard's Head 916 Stamped",
-    "description": "Authentic 22ct gold granulated cluster stud earrings featuring traditional Indian domed Bombay screw-back posts for security and comfort.",
-    "priceNote": "Direct Workshop Craft",
-    "mediaType": "video",
-    "thumbnailUrl": "/images/collections/posters/9bf16584-ce9d-43a3-ac0a-5acb4af1d50b.jpg",
-    "videoUrl": "/images/collections/9bf16584-ce9d-43a3-ac0a-5acb4af1d50b.mp4",
-    "tags": [
-      "22ct Gold",
-      "Bombay Screw",
-      "Stud Earrings",
-      "Granulation"
-    ],
-    "specs": {
-      "weight": "12.4 grams / pair",
-      "metal": "22ct Solid Bullion Gold",
-      "craftsmanship": "Hand-Granulated Filigree"
-    }
-  },
-  {
-    "id": "piece-21-cushion-halo-diamond-ring",
-    "title": "The Cushion Halo Diamond Engagement Ring",
-    "category": "22ct-gold",
-    "metalPurity": "18ct Yellow Gold Shank & Platinum Halo",
-    "hallmarkText": "London Assay 750 Stamped",
-    "description": "Warm 18ct yellow gold pavé band featuring a luminous cushion-shaped micro-pavé halo encircling a certified center diamond.",
-    "priceNote": "Bespoke Commission",
-    "mediaType": "video",
-    "thumbnailUrl": "/images/collections/posters/a320449b-e662-4674-8ff1-7b3c58efe48f.jpg",
-    "videoUrl": "/images/collections/a320449b-e662-4674-8ff1-7b3c58efe48f.mp4",
-    "tags": [
-      "Cushion Halo",
-      "18ct Gold",
-      "Micro-Pavé",
-      "Engagement Ring"
-    ],
-    "specs": {
-      "carat": "1.20ct Center + 0.55ct Halo/Pavé",
-      "metal": "18ct Yellow Gold",
-      "craftsmanship": "Micro-Prong Halo Mounting"
-    }
-  },
-  {
-    "id": "piece-22-platinum-pear-diamond-cluster-ring",
-    "title": "The Platinum Pear Diamond Cluster Halo Ring",
-    "category": "polki-heritage",
-    "metalPurity": "950 Platinum",
-    "hallmarkText": "950 Platinum Certified",
-    "description": "Graceful pear-cut natural diamond encircled by a tight micro-pavé halo on a tapered platinum band set with matching diamonds.",
-    "priceNote": "Bespoke Workshop Setting",
-    "mediaType": "video",
-    "thumbnailUrl": "/images/collections/posters/c893d288-706d-43a2-bf7d-a67f0fb840c0.jpg",
-    "videoUrl": "/images/collections/c893d288-706d-43a2-bf7d-a67f0fb840c0.mp4",
-    "tags": [
-      "Pear Diamond",
-      "Cluster Halo",
-      "Platinum",
-      "Solitaire"
-    ],
-    "specs": {
-      "carat": "1.30ct Pear Diamond + 0.40ct Halo",
-      "metal": "950 Platinum",
-      "craftsmanship": "Precision Contoured Collet"
-    }
-  },
-  {
-    "id": "piece-23-emerald-marquise-diamond-floral-pendant",
-    "title": "The Zambian Emerald & Marquise Diamond Floral Pendant",
-    "category": "polki-heritage",
-    "metalPurity": "18ct White Gold",
-    "hallmarkText": "London Assay 750 Stamped",
-    "description": "Botanical high jewellery pendant featuring a central rosette of six pear-cut Zambian emeralds surrounded by radiating marquise diamond petals.",
-    "priceNote": "High Jewellery Commission",
-    "mediaType": "video",
-    "thumbnailUrl": "/images/collections/posters/d1b0cd96-fce0-4ef2-a3a6-20ecc8784006.jpg",
-    "videoUrl": "/images/collections/d1b0cd96-fce0-4ef2-a3a6-20ecc8784006.mov",
-    "tags": [
-      "Emerald Pendant",
-      "Marquise Diamonds",
-      "Floral Motif",
-      "18ct White Gold"
-    ],
-    "specs": {
-      "weight": "14.2 grams",
-      "carat": "4.80ct Emeralds + 3.20ct Diamonds",
-      "metal": "18ct White Gold",
-      "craftsmanship": "Artisan Cluster Claw Mount"
-    }
-  },
-  {
-    "id": "piece-24-scalloped-floral-diamond-cluster-band",
-    "title": "The Scalloped Floral Diamond Cluster Band",
-    "category": "22ct-gold",
-    "metalPurity": "18ct Yellow Gold (750)",
-    "hallmarkText": "London Assay 750 Stamped",
-    "description": "Delicate half-eternity band designed with continuous scalloped florets of natural brilliant cut diamonds set in 18ct yellow gold.",
-    "priceNote": "Made to Order • Exact Finger Size",
-    "mediaType": "video",
-    "thumbnailUrl": "/images/collections/posters/ddae91d6-81ca-4a58-8eff-963f065d738f.jpg",
-    "videoUrl": "/images/collections/ddae91d6-81ca-4a58-8eff-963f065d738f.mp4",
-    "tags": [
-      "Scalloped Band",
-      "Floral Diamond",
-      "18ct Gold",
-      "Eternity Ring"
-    ],
-    "specs": {
-      "carat": "1.15ct Natural Diamonds",
-      "metal": "18ct Yellow Gold",
-      "craftsmanship": "Scalloped Cluster Setting"
-    }
-  },
-  {
-    "id": "piece-25-solitaire-diamond-stud-earrings",
-    "title": "Classic 4-Prong Solitaire Diamond Stud Earrings",
-    "category": "polki-heritage",
-    "metalPurity": "18ct Yellow Gold (750)",
-    "hallmarkText": "London Assay Stamped",
-    "description": "Matched pair of round brilliant natural diamonds set in classic 4-prong 18ct yellow gold basket stud mountings with secure friction backs.",
-    "priceNote": "Direct Workshop Craft",
-    "mediaType": "video",
-    "thumbnailUrl": "/images/collections/posters/e04a48c3-2c58-4692-bf79-43609f73bf1d.jpg",
-    "videoUrl": "/images/collections/e04a48c3-2c58-4692-bf79-43609f73bf1d.mp4",
-    "tags": [
-      "Diamond Studs",
-      "18ct Yellow Gold",
-      "Solitaire",
-      "Classic"
-    ],
-    "specs": {
-      "carat": "1.50ct Total Weight (0.75ct each)",
-      "metal": "18ct Yellow Gold",
-      "craftsmanship": "Precision Matched Pair"
-    }
-  },
-  {
-    "id": "piece-26-pear-crossover-diamond-ring-variant",
-    "title": "The Pear Solitaire Crossover Diamond Ring",
-    "category": "rings",
-    "metalPurity": "18ct Yellow Gold",
-    "hallmarkText": "London Assay 750 Stamped",
-    "description": "Fluid crossover split shank in 18ct yellow gold set with micro-pavé diamonds embracing a certified pear brilliant diamond.",
-    "priceNote": "Bespoke Commission",
-    "mediaType": "video",
-    "thumbnailUrl": "/images/collections/posters/e7ea0977-ac81-4aaf-b7b7-ad43406042a8.jpg",
-    "videoUrl": "/images/collections/e7ea0977-ac81-4aaf-b7b7-ad43406042a8.mov",
-    "tags": [
-      "Pear Cut",
-      "Crossover",
-      "Pavé Band",
-      "18ct Gold"
-    ],
-    "specs": {
-      "carat": "1.45ct Pear Diamond + 0.55ct Pavé",
-      "metal": "18ct Yellow Gold",
-      "craftsmanship": "Sculptural Crossover Mount"
-    }
-  },
-  {
-    "id": "piece-27-foliate-marquise-diamond-cluster-studs",
-    "title": "The Foliate Marquise Diamond Cluster Studs",
-    "category": "polki-heritage",
-    "metalPurity": "18ct White Gold & Platinum",
-    "hallmarkText": "London Assay Certified",
-    "description": "Organic leafy foliate cluster earrings set with marquise and round brilliant cut natural diamonds in 18ct white gold.",
-    "priceNote": "Direct Workshop Craft",
-    "mediaType": "video",
-    "thumbnailUrl": "/images/collections/posters/f06dfa2e-9675-4e79-b953-e4e61bb1b393.jpg",
-    "videoUrl": "/images/collections/f06dfa2e-9675-4e79-b953-e4e61bb1b393.mp4",
-    "tags": [
-      "Diamond Studs",
-      "Foliate Cluster",
-      "18ct White Gold",
-      "Marquise"
-    ],
-    "specs": {
-      "carat": "1.80ct Total Diamond Weight",
-      "metal": "18ct White Gold",
-      "craftsmanship": "Leaf Motif Cluster Setting"
-    }
-  },
-  {
-    "id": "piece-28-syndicate-polki-emerald-collar",
-    "title": "The Syndicate Polki & Emerald Beaded Bridal Collar",
-    "category": "polki-heritage",
-    "metalPurity": "22ct Antique Gold & Syndicate Polki",
-    "hallmarkText": "London Assay 916 Certified",
-    "description": "22ct gold Jadau Polki bridal necklace with scalloped drop motifs, strung with natural green emerald bead tassels and matching ear ornament.",
-    "priceNote": "Direct Workshop Consultation • In-House Hayes Atelier",
+    "metalPurity": "Certified Loose Natural Gemstone",
+    "hallmarkText": "Untreated Natural Gemstone Report",
+    "description": "High-magnification photomicrograph revealing the natural triangular trigon growth face of this unheated Ceylon yellow sapphire, proving untreated origin.",
+    "priceNote": "Gemological Archive • Unheated Ceylon Sapphire",
     "mediaType": "image",
-    "thumbnailUrl": "/images/collections/12829417-6791-4c2c-8ff1-7b92d459aab4.jpeg",
+    "thumbnailUrl": "/images/collections/piece-50-trigon-yellow-sapphire-macro.jpeg",
     "tags": [
-      "Polki Heritage",
-      "Zambian Emerald",
-      "22ct Gold",
-      "Bridal Collar"
-    ],
-    "specs": {
-      "weight": "128.0 grams",
-      "carat": "18.50ct Polki & Emerald",
-      "metal": "22ct Gold & 24ct Kundan Foil",
-      "craftsmanship": "Artisan Jadau Handcraft"
-    }
-  },
-  {
-    "id": "piece-29-nizam-ruby-pearl-polki-choker",
-    "title": "The Nizam Ruby Cabochon & Basra Pearl Polki Choker",
-    "category": "bridal",
-    "metalPurity": "22ct Imperial Gold (916)",
-    "hallmarkText": "London Assay 916 Certified",
-    "description": "Royal 22ct gold bridal choker set with uncut syndicate Polki diamonds, deep ruby-red cabochon stones, and a dense fringe of South Sea pearls.",
-    "priceNote": "High Jewellery Atelier • Bespoke Piece",
-    "mediaType": "image",
-    "thumbnailUrl": "/images/collections/1e26b5f9-6c8a-45ce-b688-52f9dbd1d8bb.jpeg",
-    "tags": [
-      "22ct Gold",
-      "Syndicate Polki",
-      "Burmese Rubies",
-      "South Sea Pearls"
-    ],
-    "specs": {
-      "weight": "142.0 grams",
-      "carat": "16.20ct Polki & Rubies",
-      "metal": "22ct Imperial Gold",
-      "craftsmanship": "In-House Hayes Handcrafted"
-    }
-  },
-  {
-    "id": "piece-30-padmavati-jadau-polki-choker",
-    "title": "The Padmavati 22ct Jadau Polki Bridal Choker",
-    "category": "bridal",
-    "metalPurity": "22ct Gold (916 Hallmarked)",
-    "hallmarkText": "UK London Assay Office 916",
-    "description": "Flat-lay presentation of our signature 22ct gold bridal choker with ruby enamel highlights, geometric Jadau diamond plaques, and rich pearl cluster fringe.",
-    "priceNote": "Direct Workshop Pricing • In-House Hayes Bench",
-    "mediaType": "image",
-    "thumbnailUrl": "/images/collections/22ct-jadau-polki-bridal-choker.jpg",
-    "tags": [
-      "22ct Gold",
-      "Jadau Choker",
-      "Bridal Suite",
-      "Kundan Setting"
-    ],
-    "specs": {
-      "weight": "135.0 grams",
-      "carat": "14.80ct Uncut Polki",
-      "metal": "22ct Solid Gold",
-      "craftsmanship": "Pure 24ct Kundan Foil Setting"
-    }
-  },
-  {
-    "id": "piece-31-royal-mayur-peacock-tikka",
-    "title": "The Royal Mayur Peacock Motif Polki Maang Tikka",
-    "category": "bridal",
-    "metalPurity": "22ct Gold (916 Hallmarked)",
-    "hallmarkText": "UK Hallmark Certified",
-    "description": "Intricately hand-sculpted bridal hair ornament featuring open-work peacock plumage set with uncut diamonds, ruby eye accents, and pearl drop borders.",
-    "priceNote": "Bridal Jewellery Suite Addition",
-    "mediaType": "image",
-    "thumbnailUrl": "/images/collections/53301b27-9ad6-4e9c-a621-ab6b9e795fca.jpeg",
-    "tags": [
-      "Maang Tikka",
-      "Peacock Motif",
-      "Polki",
-      "Bridal Headpiece"
-    ],
-    "specs": {
-      "weight": "36.5 grams",
-      "carat": "6.50ct Polki",
-      "metal": "22ct Gold",
-      "craftsmanship": "Hand-Carved Gold Setting"
-    }
-  },
-  {
-    "id": "piece-32-russian-emerald-basra-pearl-choker",
-    "title": "The Russian Emerald & Basra Pearl Polki Choker",
-    "category": "polki-heritage",
-    "metalPurity": "22ct Gold & Russian Emeralds",
-    "hallmarkText": "UK Assay Certified 916",
-    "description": "High-jewellery collar adorned with vivid square-cut emeralds, brilliant Polki diamonds, and a seamless rim of graduated Basra pearls.",
-    "priceNote": "Viewing by Private Consultation",
-    "mediaType": "image",
-    "thumbnailUrl": "/images/collections/5ce947fd-b64d-4004-afc4-8ffe1a7847b8.jpeg",
-    "tags": [
-      "Russian Emerald",
-      "Basra Pearls",
-      "Polki Choker",
-      "22ct Gold"
-    ],
-    "specs": {
-      "weight": "135.0 grams",
-      "carat": "16.80ct Polki",
-      "metal": "22ct Gold",
-      "craftsmanship": "Handcrafted in Hayes Atelier"
-    }
-  },
-  {
-    "id": "piece-33-royal-darbar-emerald-bridal-haar",
-    "title": "The Royal Darbar Polki & Emerald Bridal Haar",
-    "category": "bridal",
-    "metalPurity": "22ct Solid Gold (916)",
-    "hallmarkText": "London Assay 916 Stamped",
-    "description": "Ornate heritage Polki necklace featuring layered emerald droplets on ceremonial red silk, handcrafted for grand South Asian weddings.",
-    "priceNote": "Bespoke Bridal Suite Commission",
-    "mediaType": "image",
-    "thumbnailUrl": "/images/collections/64043268-7e68-48e4-8b74-f58fbd5ff884.jpeg",
-    "tags": [
-      "Darbar Haar",
-      "Emerald Droplets",
-      "Polki",
-      "Ceremonial Suite"
-    ],
-    "specs": {
-      "weight": "148.0 grams",
-      "carat": "21.00ct Polki & Emeralds",
-      "metal": "22ct Solid Gold",
-      "craftsmanship": "Master Goldsmith Hand-Set"
-    }
-  },
-  {
-    "id": "piece-34-workshop-ledger-choker-jhumkis",
-    "title": "Master Goldsmith Hand-Chased 22ct Choker & Jhumkis",
-    "category": "22ct-gold",
-    "metalPurity": "Pure 22ct Bullion Gold (916)",
-    "hallmarkText": "Official London Leopard's Head 916",
-    "description": "Handcrafted at our Hayes goldsmith bench. 22ct solid gold choker with cascading micro-granulation spheres and matching hand-forged jhumki drops.",
-    "priceNote": "Direct Workshop Bullion Pricing",
-    "mediaType": "image",
-    "thumbnailUrl": "/images/workshop/goldsmith-bench-order-book-22ct.jpg",
-    "tags": [
-      "22ct Solid Gold",
-      "Hand-Chased",
-      "Workshop Ledger",
-      "Jhumkis",
-      "Heirloom"
-    ],
-    "specs": {
-      "weight": "86.4 grams",
-      "metal": "Pure 22ct Bullion Gold",
-      "craftsmanship": "Hand-Forged on Uxbridge Road"
-    }
-  },
-  {
-    "id": "piece-35-chandrika-polki-ruby-bridal-passa",
-    "title": "The Chandrika Polki & Ruby Bridal Passa & Tikka",
-    "category": "bridal",
-    "metalPurity": "22ct Gold (916 Hallmarked)",
-    "hallmarkText": "916 London Assay",
-    "description": "Traditional bridal headpiece featuring tiered Polki diamonds, pear-shaped ruby cabochons, and pearl drops for traditional bridal adornment.",
-    "priceNote": "Custom Heirloom Commission",
-    "mediaType": "image",
-    "thumbnailUrl": "/images/collections/7b225dd5-6728-41fe-b993-ac228fe3782f.jpeg",
-    "tags": [
-      "Passa",
-      "Bridal Hairpiece",
-      "Polki",
-      "Rubies"
-    ],
-    "specs": {
-      "weight": "41.2 grams",
-      "carat": "8.20ct Polki",
-      "metal": "22ct Gold",
-      "craftsmanship": "Master Goldsmith Hand-Set"
-    }
-  },
-  {
-    "id": "piece-36-workshop-velvet-tray-collection",
-    "title": "The Hayes Atelier Workshop Velvet Tray Collection",
-    "category": "22ct-gold",
-    "metalPurity": "22ct Solid Gold (916)",
-    "hallmarkText": "London Assay Office 916 Stamped",
-    "description": "Handcrafted 22ct gold bridal collars, medallions, and matching maang tikkas directly on our Hayes workshop trays awaiting hallmarking.",
-    "priceNote": "Direct Workshop Bullion Pricing",
-    "mediaType": "image",
-    "thumbnailUrl": "/images/workshop/workshop-bench-velvet-trays.jpg",
-    "tags": [
-      "Hayes Workshop",
-      "22ct Gold",
-      "Bridal Suites",
-      "Wholesale Bullion"
-    ],
-    "specs": {
-      "weight": "185.0 grams total",
-      "metal": "22ct Solid Gold",
-      "craftsmanship": "Handmade on Uxbridge Road"
-    }
-  },
-  {
-    "id": "piece-37-grand-chandbali-earrings-carved-emeralds",
-    "title": "Grand Chandbali Earrings with Leaf-Carved Emeralds",
-    "category": "polki-heritage",
-    "metalPurity": "22ct Gold (916 Hallmarked)",
-    "hallmarkText": "916 Hallmarked",
-    "description": "Heirloom crescent chandbali statement earrings set with carved Zambian emerald leaves and floating Polki diamond droplets on 22ct gold.",
-    "priceNote": "Pair Commission • Ergonomic Balance",
-    "mediaType": "image",
-    "thumbnailUrl": "/images/collections/926a7777-65a9-4968-a10c-804f36dc283a.jpeg",
-    "tags": [
-      "Chandbali",
-      "Carved Emerald",
-      "Polki Earrings",
-      "22ct Gold"
-    ],
-    "specs": {
-      "weight": "52.0 grams / pair",
-      "carat": "14.20ct Emeralds",
-      "metal": "22ct Gold",
-      "craftsmanship": "Artisan Filigree & Bezel Setting"
-    }
-  },
-  {
-    "id": "piece-38-mughal-chandbali-carved-ruby-earrings",
-    "title": "The Mughal Chandbali Earrings with Carved Ruby Drops",
-    "category": "polki-heritage",
-    "metalPurity": "22ct Gold (916 Hallmarked)",
-    "hallmarkText": "916 London Stamped",
-    "description": "Historic Mughal-inspired double crescent earrings set with uncut Polki diamonds, ruby cabochons, and clustered seed pearl bunches.",
-    "priceNote": "Handcrafted Heirloom Pair",
-    "mediaType": "image",
-    "thumbnailUrl": "/images/collections/e9b36b5b-4e22-4c94-b80d-6c530381fc7f.jpeg",
-    "tags": [
-      "Mughal Jewellery",
-      "Chandbali",
-      "Ruby Drops",
-      "Seed Pearls"
-    ],
-    "specs": {
-      "weight": "44.0 grams / pair",
-      "metal": "22ct Gold",
-      "craftsmanship": "Mughal Jadau Technique"
-    }
-  },
-  {
-    "id": "piece-39-imperial-kundan-carved-emerald-haar",
-    "title": "The Imperial Kundan Carved Emerald Long Haar",
-    "category": "polki-heritage",
-    "metalPurity": "22ct Gold & Natural Emeralds",
-    "hallmarkText": "London Assay 916 Stamped",
-    "description": "Long V-shaped royal Kundan necklace featuring a massive rectangular emerald-cut Colombian emerald pendant with emerald drops.",
-    "priceNote": "High Jewellery Commission • Private Viewing",
-    "mediaType": "image",
-    "thumbnailUrl": "/images/collections/f7a0e00d-b6e5-4e91-aeba-0d0db54e173c.jpeg",
-    "tags": [
-      "Kundan Haar",
-      "Colombian Emerald",
-      "Long Necklace",
-      "Royal Suite"
-    ],
-    "specs": {
-      "weight": "165.0 grams",
-      "carat": "38.50ct Carved Emerald",
-      "metal": "22ct Solid Gold",
-      "craftsmanship": "Pure 24ct Kundan Foil Setting"
-    }
-  },
-  {
-    "id": "piece-40-royal-darbar-scalloped-emerald-choker",
-    "title": "The Royal Darbar Polki & Scalloped Emerald Choker",
-    "category": "bridal",
-    "metalPurity": "22ct Gold (916 Hallmarked)",
-    "hallmarkText": "London Assay 916 Stamped",
-    "description": "22ct yellow gold Jadau Polki scalloped bridal choker with suspended natural pearls and emerald drops handcrafted in our Hayes workshop.",
-    "priceNote": "Direct Workshop Consultation • In-House Hayes Atelier",
-    "mediaType": "image",
-    "thumbnailUrl": "/images/collections/fc4f5f26-d64e-490e-87dc-23058ec58235.jpeg",
-    "tags": [
-      "22ct Gold",
-      "Scalloped Choker",
-      "Polki",
-      "Emeralds"
-    ],
-    "specs": {
-      "weight": "122.0 grams",
-      "carat": "14.20ct Polki",
-      "metal": "22ct Solid Gold",
-      "craftsmanship": "In-House Hayes Handcrafted"
-    }
-  },
-  {
-    "id": "piece-41-maharani-three-strand-emerald-haar",
-    "title": "The Maharani Three-Strand Emerald Tablet Haar",
-    "category": "bridal",
-    "metalPurity": "22ct Gold (916 Hallmarked)",
-    "hallmarkText": "London Assay 916 Certified",
-    "description": "Regal three-strand ceremonial bridal haar featuring carved green emerald tablets, uncut Polki diamonds, and pearl clusters.",
-    "priceNote": "Bespoke Bridal Suite Commission",
-    "mediaType": "image",
-    "thumbnailUrl": "/images/collections/fd9d0bc5-26ce-4998-92bf-50957ffc2210.jpeg",
-    "tags": [
-      "Three-Strand Haar",
-      "Emerald Tablets",
-      "Polki",
-      "Maharani Suite"
-    ],
-    "specs": {
-      "weight": "174.0 grams",
-      "carat": "32.00ct Emerald Tablets",
-      "metal": "22ct Solid Gold",
-      "craftsmanship": "Royal Jadau Stringing"
-    }
-  },
-  {
-    "id": "piece-42-bespoke-cad-marquise-solitaire-eye-pendant",
-    "title": "Bespoke 3D CAD Marquise Solitaire Eye Pendant",
-    "category": "rings",
-    "metalPurity": "18ct Yellow Gold (750)",
-    "hallmarkText": "London Assay 750 Stamped",
-    "description": "Precision 3D CAD custom commission rendering an eye-shaped 18ct gold pendant set with natural white diamonds.",
-    "priceNote": "3D CAD Prototype to Finished Gold • Custom Commission",
-    "mediaType": "image",
-    "thumbnailUrl": "/images/cad/bespoke-evil-eye-diamond-cad.jpg",
-    "tags": [
-      "3D CAD",
-      "Evil Eye",
-      "Diamond Pendant",
-      "Custom Commission"
-    ],
-    "specs": {
-      "carat": "1.45ct Round & Marquise Diamonds",
-      "metal": "18ct Yellow Gold",
-      "craftsmanship": "CAD Sculpted & Micro-Set in Hayes"
-    }
-  },
-  {
-    "id": "piece-43-bespoke-cad-sapphire-halo-medallion",
-    "title": "Bespoke 3D CAD Evil Eye Sapphire & Diamond Medallion",
-    "category": "rings",
-    "metalPurity": "18ct Warm Yellow Gold (750)",
-    "hallmarkText": "750 London Hallmarked",
-    "description": "Precision 3D CAD custom commission featuring concentric halos of vivid Ceylon sapphires, canary diamonds, and micro-claw natural white diamonds.",
-    "priceNote": "3D CAD Prototype to Finished Gold • Custom Commission",
-    "mediaType": "image",
-    "thumbnailUrl": "/images/cad/bespoke-evil-eye-sapphire-cad.jpg",
-    "tags": [
-      "3D CAD",
-      "Evil Eye",
       "Ceylon Sapphire",
-      "Custom Commission",
+      "Growth Trigon",
+      "Untreated Gemstone",
+      "Pukhraj",
+      "Gemology"
+    ],
+    "specs": {
+      "carat": "5.85ct Natural Sapphire",
+      "metal": "Gemological Specimen",
+      "craftsmanship": "Natural Untreated Crystal Growth"
+    }
+  },
+  {
+    "id": "piece-51-filigree-earrings-macro",
+    "title": "The Goldsmith Bench Macro: 22ct Gold Chandbali Detailing",
+    "category": "bridal",
+    "metalPurity": "22ct Gold (916 Hallmarked)",
+    "hallmarkText": "Official London Assay 916",
+    "description": "Extreme close-up of our master goldsmith's benchwork showing hand-twisted filigree wire, fine granulation, and bezel-set stones on 22ct chandelier earrings.",
+    "priceNote": "Hayes Goldsmith Bench Archive",
+    "mediaType": "image",
+    "thumbnailUrl": "/images/collections/piece-51-filigree-earrings-macro.jpeg",
+    "tags": [
+      "22ct Gold",
+      "Bench Macro",
+      "Filigree Wire",
+      "Chandbalis",
+      "London Assay 916"
+    ],
+    "specs": {
+      "weight": "38.2 grams (Pair)",
+      "metal": "22ct Imperial Gold",
+      "craftsmanship": "Micro-Filigree Wire Coiling"
+    }
+  },
+  {
+    "id": "piece-52-scalloped-collar-counter-view",
+    "title": "The Showcase Perspective: Scalloped Festoon Collar on Display",
+    "category": "bridal",
+    "metalPurity": "22ct Gold (916 Hallmarked)",
+    "hallmarkText": "London Assay 916 Stamped",
+    "description": "Photographed directly over our illuminated Hayes showroom counter trays: the scalloped festoon collar displaying its full dimension and luster.",
+    "priceNote": "Hayes Showroom Collection",
+    "mediaType": "video",
+    "thumbnailUrl": "/images/collections/piece-52-scalloped-collar-counter-view.jpeg",
+    "videoUrl": "/images/collections/piece-52-scalloped-collar-counter-view.mp4",
+    "tags": [
+      "22ct Gold",
+      "Showcase View",
+      "Festoon Collar",
+      "Showroom Display",
+      "London Assay"
+    ],
+    "specs": {
+      "weight": "132.0 grams",
+      "metal": "22ct Gold",
+      "craftsmanship": "Hayes Showroom Masterpiece"
+    }
+  },
+  {
+    "id": "piece-53-toi-et-moi-cad-isometric",
+    "title": "The CAD Design Journey: Toi et Moi Isometric Rendering",
+    "category": "rings",
+    "metalPurity": "18ct Gold (750 Hallmarked)",
+    "hallmarkText": "Official UK London Assay 750",
+    "description": "Isometric and lateral CAD perspectives demonstrating the open gallery prongs and balanced center stones engineered for maximum diamond brilliance.",
+    "priceNote": "Bespoke CAD Portfolio • Hayes Atelier",
+    "mediaType": "image",
+    "thumbnailUrl": "/images/collections/piece-53-toi-et-moi-cad-isometric.jpeg",
+    "tags": [
+      "CAD Journey",
+      "Toi et Moi",
+      "3D Modeling",
+      "Bespoke Ring",
       "18ct Gold"
     ],
     "specs": {
-      "carat": "2.10ct Sapphire & Diamond",
+      "carat": "3.85ct Combined Diamond Weight",
       "metal": "18ct Yellow Gold",
-      "craftsmanship": "CAD Sculpted & Micro-Set in Hayes"
+      "craftsmanship": "3D CAD Engineering & 3D Wax Printing"
     }
   },
   {
-    "id": "piece-44-syndicate-polki-collar-atelier-view",
-    "title": "The Syndicate Polki Collar (Atelier Angle View)",
-    "category": "polki-heritage",
-    "metalPurity": "22ct Antique Gold & Uncut Syndicate Polki",
-    "hallmarkText": "London Assay 916 Certified",
-    "description": "Alternative bench view of our Syndicate Polki collar with green emerald drop accents and hand-chased reverse detailing.",
-    "priceNote": "Direct Workshop Consultation • In-House Hayes Atelier",
-    "mediaType": "image",
-    "thumbnailUrl": "/images/collections/12829417-6791-4c2c-8ff1-7b92d459aab4_1.jpeg",
-    "tags": [
-      "Polki Heritage",
-      "Atelier Angle",
-      "22ct Gold",
-      "Syndicate Polki"
-    ],
-    "specs": {
-      "weight": "128.0 grams",
-      "carat": "18.50ct Polki & Emerald",
-      "metal": "22ct Gold & 24ct Kundan Foil",
-      "craftsmanship": "Artisan Jadau Setting"
-    }
-  },
-  {
-    "id": "piece-45-nizam-ruby-choker-atelier-view",
-    "title": "The Nizam Ruby Cabochon Choker (Presentation View)",
+    "id": "piece-54-grand-waterfall-collar-topdown",
+    "title": "The Grand 22ct Waterfall Bridal Collar Flat-Lay & Earring Suite",
     "category": "bridal",
-    "metalPurity": "22ct Imperial Gold (916)",
-    "hallmarkText": "London Assay 916 Certified",
-    "description": "Ceremonial presentation angle of the Nizam royal choker showcasing natural pearl fringe drape and ruby cabochon luster.",
-    "priceNote": "High Jewellery Atelier • Bespoke Piece",
-    "mediaType": "image",
-    "thumbnailUrl": "/images/collections/1e26b5f9-6c8a-45ce-b688-52f9dbd1d8bb_1.jpeg",
+    "metalPurity": "22ct Gold (916 Hallmarked)",
+    "hallmarkText": "UK London Assay Office 916 Stamped",
+    "description": "Complete top-down lay of our premier 22ct bridal suite on black leather jeweler's pad, displaying the full collar lace lattice and matching earrings.",
+    "priceNote": "Direct Workshop Consultation • Bespoke Bridal Suite",
+    "mediaType": "video",
+    "thumbnailUrl": "/images/collections/piece-54-grand-waterfall-collar-topdown.jpeg",
+    "videoUrl": "/images/collections/piece-54-grand-waterfall-collar-topdown.mp4",
     "tags": [
-      "Presentation View",
       "22ct Gold",
-      "Burmese Rubies",
-      "South Sea Pearls"
+      "Flat Lay",
+      "Bridal Lattice",
+      "Matching Chandbalis",
+      "London Assay 916"
     ],
     "specs": {
-      "weight": "142.0 grams",
-      "carat": "16.20ct Polki & Rubies",
+      "weight": "148.5 grams",
       "metal": "22ct Imperial Gold",
-      "craftsmanship": "In-House Hayes Handcrafted"
-    }
-  },
-  {
-    "id": "piece-46-nizam-ruby-choker-bench-macro",
-    "title": "The Nizam Ruby Cabochon Choker (Bench Macro Detail)",
-    "category": "bridal",
-    "metalPurity": "22ct Imperial Gold (916)",
-    "hallmarkText": "UK London Assay 916 Stamped",
-    "description": "Close-up bench inspection of the 24ct Kundan foil setting and hand-selected natural unheated Burmese rubies.",
-    "priceNote": "Direct Workshop Consultation",
-    "mediaType": "image",
-    "thumbnailUrl": "/images/collections/1e26b5f9-6c8a-45ce-b688-52f9dbd1d8bb_2.jpeg",
-    "tags": [
-      "Macro Detail",
-      "Kundan Foil",
-      "Burmese Rubies",
-      "22ct Gold"
-    ],
-    "specs": {
-      "weight": "142.0 grams",
-      "carat": "16.20ct Polki & Rubies",
-      "metal": "22ct Imperial Gold",
-      "craftsmanship": "Pure 24ct Kundan Setting"
-    }
-  },
-  {
-    "id": "piece-47-chandrika-passa-workshop-angle",
-    "title": "The Chandrika Bridal Passa (Workshop Macro Setting)",
-    "category": "bridal",
-    "metalPurity": "22ct Gold (916)",
-    "hallmarkText": "916 London Assay Stamped",
-    "description": "Bench macro photography documenting the intricate multi-tier fan structure and ruby cluster drops of the Chandrika bridal passa.",
-    "priceNote": "Custom Heirloom Commission",
-    "mediaType": "image",
-    "thumbnailUrl": "/images/collections/7b225dd5-6728-41fe-b993-ac228fe3782f_1.jpeg",
-    "tags": [
-      "Passa",
-      "Macro Setting",
-      "Polki",
-      "Rubies"
-    ],
-    "specs": {
-      "weight": "41.2 grams",
-      "carat": "8.20ct Polki",
-      "metal": "22ct Gold",
-      "craftsmanship": "Master Goldsmith Hand-Set"
-    }
-  },
-  {
-    "id": "piece-48-imperial-kundan-haar-atelier-view",
-    "title": "The Imperial Kundan Carved Emerald Haar (Atelier View)",
-    "category": "polki-heritage",
-    "metalPurity": "22ct Gold & Natural Emeralds",
-    "hallmarkText": "London Assay 916 Certified",
-    "description": "Overhead atelier perspective of the grand Colombian emerald rectangular pendant and graduating Kundan Polki links.",
-    "priceNote": "High Jewellery Commission",
-    "mediaType": "image",
-    "thumbnailUrl": "/images/collections/f7a0e00d-b6e5-4e91-aeba-0d0db54e173c_1.jpeg",
-    "tags": [
-      "Kundan Haar",
-      "Colombian Emerald",
-      "Atelier View",
-      "Royal Suite"
-    ],
-    "specs": {
-      "weight": "165.0 grams",
-      "carat": "38.50ct Carved Emerald",
-      "metal": "22ct Solid Gold",
-      "craftsmanship": "Pure 24ct Kundan Foil Setting"
-    }
-  },
-  {
-    "id": "piece-49-royal-darbar-choker-workshop-angle",
-    "title": "The Royal Darbar Scalloped Choker (Workshop Angle)",
-    "category": "bridal",
-    "metalPurity": "22ct Gold (916)",
-    "hallmarkText": "London Assay 916 Stamped",
-    "description": "Bench angle documenting the fluid articulating hinges connecting each scalloped Kundan Polki panel with natural pearl droplets.",
-    "priceNote": "Direct Workshop Consultation",
-    "mediaType": "image",
-    "thumbnailUrl": "/images/collections/fc4f5f26-d64e-490e-87dc-23058ec58235_1.jpeg",
-    "tags": [
-      "Scalloped Choker",
-      "Hinged Setting",
-      "Polki",
-      "Pearl Droplets"
-    ],
-    "specs": {
-      "weight": "122.0 grams",
-      "carat": "14.20ct Polki",
-      "metal": "22ct Solid Gold",
-      "craftsmanship": "In-House Hayes Handcrafted"
-    }
-  },
-  {
-    "id": "piece-50-calcutta-filigree-collar-bench-record",
-    "title": "The Calcutta Filigree Collar & Maang Tikka (Bench Pad Record)",
-    "category": "22ct-gold",
-    "metalPurity": "22ct Solid Bullion Gold (916)",
-    "hallmarkText": "Official London Leopard's Head 916",
-    "description": "High-resolution workshop record of the multi-tier filigree mesh collar and matching emerald cabochon forehead ornament on black velvet.",
-    "priceNote": "Direct Workshop Bullion Pricing",
-    "mediaType": "image",
-    "thumbnailUrl": "/images/collections/9e9afd6e-1890-4467-9c3c-99fbdb640e4b.jpeg",
-    "tags": [
-      "Calcutta Filigree",
-      "Maang Tikka",
-      "22ct Gold",
-      "Bench Pad"
-    ],
-    "specs": {
-      "weight": "162.0 grams",
-      "carat": "12.50ct Natural Emeralds",
-      "metal": "22ct Antique Finish Gold",
-      "craftsmanship": "Master Goldsmith Hayes Atelier"
-    }
-  },
-  {
-    "id": "piece-51-workshop-order-ledger-record",
-    "title": "The Grand Heritage 22ct Gold Choker & Floral Earrings",
-    "category": "22ct-gold",
-    "metalPurity": "22ct Solid Gold (916)",
-    "hallmarkText": "916 London Assay Stamped",
-    "description": "Finished hand-chased 22ct solid gold choker paired with floral drop earrings, hand-forged on Uxbridge Road.",
-    "priceNote": "Direct Workshop Bullion Pricing",
-    "mediaType": "image",
-    "thumbnailUrl": "/images/collections/6993a897-24d0-4f1f-b8a8-06b2c0001dcb.jpeg",
-    "tags": [
-      "Order Ledger",
-      "Archival Commission",
-      "22ct Gold",
-      "Choker"
-    ],
-    "specs": {
-      "weight": "86.4 grams",
-      "metal": "Pure 22ct Bullion Gold",
-      "craftsmanship": "Hand-Forged on Uxbridge Road"
-    }
-  },
-  {
-    "id": "piece-52-hayes-bench-velvet-trays-complete",
-    "title": "Hayes Bench Velvet Display Trays (Complete Suite)",
-    "category": "22ct-gold",
-    "metalPurity": "22ct Solid Gold (916)",
-    "hallmarkText": "London Assay Office 916 Stamped",
-    "description": "Display tray array showcasing completed 22ct gold necklaces and accessories prepared for Assay hallmarking and private client viewing.",
-    "priceNote": "Direct Workshop Bullion Pricing",
-    "mediaType": "image",
-    "thumbnailUrl": "/images/collections/8cca104b-0936-4db2-82d0-92750aa40c0d.jpeg",
-    "tags": [
-      "Display Trays",
-      "22ct Gold",
-      "Bridal Suites",
-      "Wholesale Bullion"
-    ],
-    "specs": {
-      "weight": "185.0 grams total",
-      "metal": "22ct Solid Gold",
-      "craftsmanship": "Handmade on Uxbridge Road"
-    }
-  },
-  {
-    "id": "piece-53-bespoke-3d-cad-eye-solitaire-angle",
-    "title": "Bespoke 3D CAD Eye Solitaire Render (Workshop Angle)",
-    "category": "rings",
-    "metalPurity": "18ct White Gold (750) & 950 Platinum",
-    "hallmarkText": "London Assay Office 750 / 950",
-    "description": "Perspective angle CAD model demonstrating precise prong depths and gallery undercutting prior to casting in solid gold.",
-    "priceNote": "3D CAD Prototype to Finished Gold • Custom Commission",
-    "mediaType": "image",
-    "thumbnailUrl": "/images/collections/c1093de2-6cd6-4023-be9f-a46cd4a0fbce.jpeg",
-    "tags": [
-      "3D CAD",
-      "Prototype",
-      "Evil Eye",
-      "Perspective Angle"
-    ],
-    "specs": {
-      "carat": "1.45ct Round & Marquise Diamonds",
-      "metal": "18ct Yellow Gold",
-      "craftsmanship": "CAD Sculpted & Micro-Set in Hayes"
-    }
-  },
-  {
-    "id": "piece-54-bespoke-3d-cad-sapphire-halo-cad-view",
-    "title": "Bespoke 3D CAD Sapphire Halo Medallion (CAD View)",
-    "category": "rings",
-    "metalPurity": "18ct Warm Gold (750)",
-    "hallmarkText": "750 London Hallmarked",
-    "description": "Orthographic technical CAD view showing the micro-claw pave layout for concentric sapphire and diamond halo channels.",
-    "priceNote": "3D CAD Prototype to Finished Gold • Custom Commission",
-    "mediaType": "image",
-    "thumbnailUrl": "/images/collections/380254d7-cebb-49d0-bf24-5b3fa2b2611f.jpeg",
-    "tags": [
-      "Technical CAD",
-      "Sapphire Halo",
-      "Micro-Claw",
-      "Custom Commission"
-    ],
-    "specs": {
-      "carat": "2.10ct Sapphire & Diamond",
-      "metal": "18ct Yellow Gold",
-      "craftsmanship": "CAD Sculpted & Micro-Set in Hayes"
+      "craftsmanship": "Master Goldsmith Hand-Lattice"
     }
   }
 ];

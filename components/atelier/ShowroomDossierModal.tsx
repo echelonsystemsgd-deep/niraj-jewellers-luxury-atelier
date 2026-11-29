@@ -182,6 +182,9 @@ export function ShowroomDossierModal({ isOpen, onClose, piece }: ShowroomDossier
                   {piece.specs.weight && (
                     <span>MASS: <strong className="text-[#141416]">{piece.specs.weight}</strong></span>
                   )}
+                  {piece.specs.carat && (
+                    <span>CARAT: <strong className="text-[#141416]">{piece.specs.carat}</strong></span>
+                  )}
                   <span>·</span>
                   <span>{piece.metalPurity}</span>
                 </div>
@@ -210,8 +213,9 @@ export function ShowroomDossierModal({ isOpen, onClose, piece }: ShowroomDossier
 
               {/* Specification Summary */}
               <div className="border border-[#E7E2DA] bg-[#FAF9F5] p-3 text-xs font-sans space-y-1 text-[#57534E]">
+                {piece.specs.carat && <div><span className="font-semibold text-[#141416]">GEMSTONE / CARAT:</span> {piece.specs.carat}</div>}
                 <div><span className="font-semibold text-[#141416]">CRAFTSMANSHIP:</span> {piece.specs.craftsmanship || "In-House Hayes Benchwork"}</div>
-                <div><span className="font-semibold text-[#141416]">AUTHENTICITY:</span> London Assay Leopard&apos;s Head Stamped</div>
+                <div><span className="font-semibold text-[#141416]">AUTHENTICITY:</span> {piece.hallmarkText || "London Assay Leopard's Head Stamped"}</div>
                 <div><span className="font-semibold text-[#141416]">ACCESS:</span> Walk-ins welcome · Zero appointment needed</div>
               </div>
 

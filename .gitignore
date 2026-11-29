@@ -35,3 +35,6 @@ Thumbs.db
 # Typescript
 *.tsbuildinfo
 next-env.d.ts
+
+# Temporary scratch folder
+scratch/

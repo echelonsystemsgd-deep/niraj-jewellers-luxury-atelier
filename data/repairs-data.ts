@@ -17,7 +17,7 @@ export const REPAIR_SERVICES: RepairService[] = [
     turnaround: "Same-Day (2–4 Hours)",
     priceDisplay: "From £35 / ring",
     pricingHint: "From £35 / ring • Exact quote on inspection",
-    image: "/images/collections/posters/482c070d-7614-41e2-8811-d76441020509.jpg",
+    image: "/images/collections/piece-02-emerald-solitaire-halo.jpeg",
     imageAlt: "Goldsmith bench precision ring sizing in Hayes",
     summary: "Seamless ring sizing for 22ct gold, 18ct white/yellow/rose gold, and platinum with laser welding that preserves hallmark stamps.",
     details: [
@@ -32,7 +32,7 @@ export const REPAIR_SERVICES: RepairService[] = [
     turnaround: "24–48 Hours",
     priceDisplay: "From £45 / claw",
     pricingHint: "From £45 / claw • Exact quote on inspection",
-    image: "/images/collections/posters/585f854b-a2a7-4608-83e8-29eded6d04f6.jpg",
+    image: "/images/collections/piece-10-emerald-baguette-solitaire.jpeg",
     imageAlt: "Microscope stone resetting and claw retipping bench",
     summary: "Reinforce worn claws and securely reset loose or missing diamonds, rubies, and emeralds under high magnification.",
     details: [
@@ -47,7 +47,7 @@ export const REPAIR_SERVICES: RepairService[] = [
     turnaround: "While You Wait (30 Mins)",
     priceDisplay: "From £25 / piece",
     pricingHint: "Complimentary with repair / £25 standalone",
-    image: "/images/collections/fc4f5f26-d64e-490e-87dc-23058ec58235.jpeg",
+    image: "/images/collections/piece-01-waterfall-collar.jpeg",
     imageAlt: "Ultrasonic cleaning and mirror polish restoration",
     summary: "Restore showroom mirror lustre to bridal suites, vintage heirlooms, and daily jewelry with ultrasonic steam cavitation.",
     details: [
@@ -62,7 +62,7 @@ export const REPAIR_SERVICES: RepairService[] = [
     turnaround: "15 Minutes While You Wait",
     priceDisplay: "From £15 / watch",
     pricingHint: "From £15 / watch • Completed while you wait",
-    image: "/images/collections/1e26b5f9-6c8a-45ce-b688-52f9dbd1d8bb.jpeg",
+    image: "/images/collections/piece-28-chevron-strap-bracelet.jpeg",
     imageAlt: "Watch battery replacement and link adjustments",
     summary: "Swiss silver-oxide battery replacements, water-resistance gasket testing, and bracelet link removal for luxury timepieces.",
     details: [

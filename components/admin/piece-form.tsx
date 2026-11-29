@@ -104,44 +104,44 @@ const QUICK_TAG_PRESETS = [
 // Curated high-res showroom vault photos atelier team can select in 1 click
 const SHOWROOM_PHOTO_PRESETS = [
   {
-    title: "Imperial Polki Choker Suite",
-    url: "/images/collections/09f3084c-9c0e-49e0-a1dd-3d4c512907b1.jpeg",
-    category: "Bridal Choker",
+    title: "Royal 22ct Waterfall Bridal Collar",
+    url: "/images/collections/piece-01-waterfall-collar.jpeg",
+    category: "Bridal Collar",
   },
   {
-    title: "Calcutta Filigree 22ct Bridal",
-    url: "/images/workshop/22ct-gold-filigree-bridal-suite.jpg",
-    category: "22ct Gold Suite",
+    title: "Emerald-Cut Solitaire with Halo (14LR108)",
+    url: "/images/collections/piece-02-emerald-solitaire-halo.jpeg",
+    category: "Diamond Ring",
   },
   {
-    title: "Royal Nizam Crimson Ruby & Polki",
-    url: "/images/collections/86ae6de6-b6ee-4780-948b-ccf3f849f5cf.jpeg",
-    category: "Ruby Polki",
+    title: "Atelier 22ct Heavy Cuban Curb Chains",
+    url: "/images/collections/piece-03-solid-cuban-curb-chains.jpeg",
+    category: "22ct Solid Gold",
   },
   {
-    title: "Diamond Gala Collar & Pendant",
-    url: "/images/collections/posters/0bda9709-3486-4146-b08c-9f05cc25ee4d.jpg",
+    title: "Scalloped Festoon 22ct Bridal Suite",
+    url: "/images/collections/piece-04-scalloped-festoon-collar.jpeg",
+    category: "Bridal Collar",
+  },
+  {
+    title: "Cushion-Cut Double Halo Ring (14LR111)",
+    url: "/images/collections/piece-05-cushion-double-halo-ring.jpeg",
+    category: "Diamond Ring",
+  },
+  {
+    title: "Grand Temple 22ct Long Rani Haar",
+    url: "/images/collections/piece-06-temple-rani-haar.jpeg",
+    category: "Temple Bridal",
+  },
+  {
+    title: "Devotional Lord Shiva Trishul Pendant",
+    url: "/images/collections/piece-08-lord-shiva-trishul-pendant.jpeg",
+    category: "22ct Sacred",
+  },
+  {
+    title: "Diamond Tennis Y-Necklace & Double Cascade",
+    url: "/images/collections/piece-09-diamond-tennis-y-necklace.jpeg",
     category: "Diamond Gala",
-  },
-  {
-    title: "Sovereign Shared-Prong Eternity Band",
-    url: "/images/collections/posters/259e7f7d-50a7-4cba-8a65-a2b46c1e4ea0.jpg",
-    category: "Eternity Band",
-  },
-  {
-    title: "Pavé Solitaire Engagement Ring",
-    url: "/images/collections/posters/482c070d-7614-41e2-8811-d76441020509.jpg",
-    category: "Solitaire Ring",
-  },
-  {
-    title: "Solid 22ct Lion Hand-Chased Kada",
-    url: "/images/collections/posters/83d2a7f8-b3a0-48e0-a8dc-9171b12b55f1.jpg",
-    category: "22ct Kada",
-  },
-  {
-    title: "Riviera Lariat Diamond Gala Suite",
-    url: "/images/collections/posters/550a6d34-c1f3-45b7-a527-2a4421c4920d.jpg",
-    category: "Diamond Suite",
   },
 ];
 
