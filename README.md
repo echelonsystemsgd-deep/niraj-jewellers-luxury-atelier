@@ -86,9 +86,9 @@ Structured across **35 high-authority, fully-indexed Next.js 15 routes**:
 | Route | Page Title & Scope | SEO / AEO Focus |
 | :--- | :--- | :--- |
 | **`/`** | **Flagship Atelier Home** | Hero video vitrine, curated showcase, 4-step 3D CAD journey, repairs bento, differentiators, reviews, live hours hub, hallmarking guide, and FAQs. |
-| **`/atelier`** | **Digital Flagship Atelier (Reels & 54-Piece Vault)** | Editorial video-first atelier, full 54-piece vault with synonym search, same-day bench repairs, Hayes showroom dossier modal, and direct WhatsApp VIP inquiry. |
+| **`/atelier`** | **Digital Flagship Atelier (Reels & 144-Piece Vault)** | Editorial video-first atelier, full 144-piece vault with synonym search, same-day bench repairs, Hayes showroom dossier modal, and direct WhatsApp VIP inquiry. |
 | **`/about`** | **About Us — Heritage Since 1984** | 42-year goldsmith history, generational family heritage, master craftsman biography, workshop ethics, and London Assay accreditation. |
-| **`/collections`** | **54-Piece Masterpiece Vault** | 54-piece portfolio across 22ct bridal, Polki, Kundan, solid gold kadas, and diamond rings with full-screen reel modals. |
+| **`/collections`** | **144-Piece Masterpiece Vault** | 144-piece portfolio across 22ct bridal, Polki, Kundan, solid gold kadas, and diamond rings with full-screen reel modals. |
 | **`/bespoke`** | **Bespoke 3D CAD Atelier** | Direct workshop commissions, loose GIA diamond inspection, 3D wax prototyping, and interactive turnaround/budget calculator. |
 | **`/repairs`** | **Same-Day In-House Repairs** | On-site laser gold soldering, ring resizing in 4 hours, diamond claw retipping, ultrasonic cleaning, and watch servicing on Uxbridge Road. |
 | **`/gold-rates`** | **Live LBMA Bullion Rates** | Real-time spot gold prices per gram/tola (24ct, 22ct, 18ct), investment bullion bars, and direct scrap gold trade-in valuations. |
@@ -107,7 +107,7 @@ Structured across **35 high-authority, fully-indexed Next.js 15 routes**:
 
 ### 5.1 Search Engine Optimization (SEO)
 * **Master Canonical Domain:** Strict canonicalization across all pages to `https://www.niraj-jewellers.co.uk`.
-* **Dynamic OpenGraph & Twitter Cards:** 1200×630 pixel previews with official emblem, 54-piece highlights, and direct workshop telephone lines.
+* **Dynamic OpenGraph & Twitter Cards:** 1200×630 pixel previews with official emblem, 144-piece highlights, and direct workshop telephone lines.
 * **Native Metadata Sitemaps & Robots:** Auto-generated `sitemap.xml` with priority weighting and dynamic `robots.txt` directives.
 * **301 Redirect:** Permanent redirect from legacy `/bullion` to `/gold-rates`.
 

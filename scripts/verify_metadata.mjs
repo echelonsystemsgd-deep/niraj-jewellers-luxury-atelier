@@ -50,7 +50,7 @@ console.log("\n2. AUDITING ROUTE METADATA & CANONICAL TARGETS:");
 const routesToCheck = [
   { route: "/", filePath: "app/layout.tsx", titleSnippet: "Niraj Jewellers Ltd | Bespoke Goldsmith & Bullion Hayes London" },
   { route: "/about", filePath: "app/about/page.tsx", titleSnippet: "About Us | Niraj Jewellers Ltd — Hayes, London Goldsmith Heritage Since 1984" },
-  { route: "/collections", filePath: "app/collections/page.tsx", titleSnippet: "Atelier Collections & 54-Piece Vault | Niraj Jewellers Ltd London" },
+  { route: "/collections", filePath: "app/collections/page.tsx", titleSnippet: "Certified Atelier Collections Vault | Niraj Jewellers Ltd London" },
   { route: "/bespoke", filePath: "app/bespoke/page.tsx", titleSnippet: "Bespoke Jewellery & 3D CAD Commissions | Niraj Jewellers Ltd London" },
   { route: "/repairs", filePath: "app/repairs/page.tsx", titleSnippet: "Same-Day In-House Jewellery Repairs Hayes | Niraj Jewellers Ltd" },
   { route: "/gold-rates", filePath: "app/gold-rates/page.tsx", titleSnippet: "Live Gold Rates Hayes London (24ct, 22ct, 18ct) | Niraj Jewellers Ltd" },

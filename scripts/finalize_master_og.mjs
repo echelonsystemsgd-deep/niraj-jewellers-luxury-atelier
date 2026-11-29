@@ -1,13 +1,39 @@
 import sharp from "sharp";
 import fs from "fs";
 import path from "path";
+import { spawnSync } from "child_process";
 
 async function buildMasterOg() {
-  const src = "C:/Users/Deepg/.gemini/antigravity/brain/fcf04a51-0e00-472a-80e0-a9d874da59c9/test_1300.png";
-  const p1Path = path.resolve("public/images/collections/posters/0bda9709-3486-4146-b08c-9f05cc25ee4d.jpg");
-  const p2Path = path.resolve("public/images/collections/posters/39b5ba11-da50-4ab0-bc84-3d952b8b2a8d.jpg");
-  const p3Path = path.resolve("public/images/collections/posters/259e7f7d-50a7-4cba-8a65-a2b46c1e4ea0.jpg");
+  const chromePath = "C:\\Program Files\\Google\\Chrome\\Application\\chrome.exe";
+  const tempSnap = path.resolve("public/temp_live_capture.png");
 
+  console.log("1. Capturing latest live website layout...");
+  try {
+    const args = [
+      "--headless=new",
+      "--disable-gpu",
+      "--no-sandbox",
+      "--force-device-scale-factor=1",
+      `--screenshot=${tempSnap}`,
+      "--window-size=1200,900",
+      "--hide-scrollbars",
+      "--virtual-time-budget=6000",
+      "https://www.niraj-jewellers.co.uk/"
+    ];
+    spawnSync(chromePath, args, { stdio: "inherit" });
+  } catch (e) {
+    console.log("Live capture warning, using local buffer:", e.message);
+  }
+
+  const src = fs.existsSync(tempSnap)
+    ? tempSnap
+    : "C:/Users/Deepg/.gemini/antigravity/brain/fcf04a51-0e00-472a-80e0-a9d874da59c9/test_1300.png";
+
+  const p1Path = path.resolve("public/images/collections/piece-reel-01.jpeg");
+  const p2Path = path.resolve("public/images/collections/piece-reel-04.jpeg");
+  const p3Path = path.resolve("public/images/collections/piece-reel-06.jpeg");
+
+  console.log("2. Cropping and composing master luxury card...");
   // 1. Crop Top Header & Review Pill & Headline (height 390)
   const topHeader = await sharp(src)
     .extract({ left: 0, top: 0, width: 1200, height: 390 })
@@ -39,9 +65,9 @@ async function buildMasterOg() {
   // Bottom row with cards & captions
   const labelsSvg = `
     <svg width="1200" height="235" xmlns="http://www.w3.org/2000/svg">
-      <text x="32" y="222" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="11" font-weight="600" fill="#8C6212" letter-spacing="1.5">18CT WHITE &amp; ROSE GOLD · 48.5g</text>
-      <text x="422" y="222" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="11" font-weight="600" fill="#8C6212" letter-spacing="1.5">18CT WARM YELLOW GOLD · 8.2g</text>
-      <text x="812" y="222" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="11" font-weight="600" fill="#8C6212" letter-spacing="1.5">950 SOLID PLATINUM · 24.6g</text>
+      <text x="32" y="222" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="11" font-weight="600" fill="#8C6212" letter-spacing="1.5">22CT GOLD MOUNT · NATURAL SPECIMEN</text>
+      <text x="422" y="222" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="11" font-weight="600" fill="#8C6212" letter-spacing="1.5">18CT WHITE GOLD &amp; PLATINUM TRILOGY</text>
+      <text x="812" y="222" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="11" font-weight="600" fill="#8C6212" letter-spacing="1.5">14K WHITE GOLD DIAMOND PAVÉ HALO</text>
     </svg>
   `;
   const labelsBuf = Buffer.from(labelsSvg);
@@ -98,13 +124,13 @@ async function buildMasterOg() {
     } else {
       fs.writeFileSync(t, finalPng);
     }
-    console.log(`✓ Updated ${t} (${(fs.statSync(t).size / 1024).toFixed(1)} KB)`);
+    console.log(`✓ Generated ${t} (${(fs.statSync(t).size / 1024).toFixed(1)} KB)`);
   }
 
-  // Also save preview artifact for verification
-  const previewDest = "C:/Users/Deepg/.gemini/antigravity/brain/fcf04a51-0e00-472a-80e0-a9d874da59c9/final_verified_og.png";
-  fs.writeFileSync(previewDest, finalPng);
-  console.log("Saved preview artifact to:", previewDest);
+  // Cleanup temp
+  if (fs.existsSync(tempSnap)) fs.unlinkSync(tempSnap);
+
+  console.log("Master Luxury OG generation complete!");
 }
 
 buildMasterOg().catch((e) => console.error(e));
