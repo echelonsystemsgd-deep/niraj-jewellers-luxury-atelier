@@ -66,22 +66,22 @@ The platform is designed in accordance with the **Mayfair Vault Luxury Palette**
 
 ## 3. Truthful Asset Inventory & Deduplication
 
-The repository features **54 distinct media assets** with **100% 1:1 unique piece mapping** across both frontend client views and database schemas (`scripts/schema.sql`):
+The repository features **144 distinct certified atelier pieces** with **100% 1:1 unique piece mapping** across both frontend client views and database schemas (`data/collections-data.ts` & `scripts/schema.sql`):
 
-* **49 Curated Collections Media Files** (`public/images/collections/`):
-  - 44 High-Resolution Still Photography Frames (22ct Bridal Chokers, Syndicate Polki Suites, Antique Kundan Necklaces, Solitaire Diamond Rings, Heavy Solid Gold Kadas, Temple Jewellery, Mangalsutras, and Men's Chains).
-  - 5 High-Definition 1080p Video Reels with `.jpg` poster fallbacks.
-* **3 Workshop & Repair Media Files** (`public/images/workshop/`):
+* **144 Curated Collections Master Assets** (`public/images/collections/`):
+  - 97 High-Resolution Still Photography Frames (`piece-still-01` to `piece-still-97`): 22ct Bridal Chokers, Syndicate Polki Suites, Antique Kundan Necklaces, Solitaire Diamond Rings, Heavy Solid Gold Kadas, Temple Jewellery, Mangalsutras, and Men's Chains.
+  - 47 High-Definition 1080p Video Reels & Poster Fallbacks (`piece-reel-01` to `piece-reel-47`): Master gold craftsmanship in motion with liquid luster capture.
+* **Workshop & Repair Media Files** (`public/images/workshop/`):
   - Direct bench photography of laser welding, ultrasonic steam cleaning, and trade-certified digital carat scales.
-* **2 3D CAD Design Media Files** (`public/images/cad/`):
+* **3D CAD Design Media Files** (`public/images/cad/`):
   - Digital wireframes and 3D resin wax models for custom bridal commissions.
-* **Zero Duplicates Guarantee:** Every single collection card, timeline step, and repair bento item on the homepage and `/collections` displays a unique, non-repeating photographic piece.
+* **Zero Duplicates Guarantee:** Every single collection card, timeline step, and repair bento item on the homepage and `/collections` displays a unique, non-repeating certified photographic or reel piece.
 
 ---
 
 ## 4. Multi-Page Architecture & Route Inventory
 
-Structured across **35 high-authority, fully-indexed Next.js 15 routes**:
+Structured across **38 high-authority, fully-compiled Next.js 15 routes**:
 
 | Route | Page Title & Scope | SEO / AEO Focus |
 | :--- | :--- | :--- |
@@ -162,13 +162,13 @@ npm run dev -- -p 3005
 ### Production Build
 ```bash
 npm run build
-# Compiles all 35 routes with 0 errors and 0 type warnings
+# Compiles all 38 routes with 0 errors and 0 type warnings
 ```
 
 ### Database & Schema Synchronization
 ```bash
-node scripts/sync-schema-collections.js
-# Synchronizes COLLECTIONS_DATA with scripts/schema.sql ensuring 54/54 unique asset mappings
+node scripts/generate-144-collections-data.mjs
+# Synchronizes data/collections-data.ts ensuring 144/144 unique certified atelier asset mappings
 ```
 
 ---
