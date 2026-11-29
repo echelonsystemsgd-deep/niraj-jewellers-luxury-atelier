@@ -4,14 +4,14 @@ import { AtelierClientView } from "@/components/atelier/AtelierClientView";
 export const metadata: Metadata = {
   title: "Niraj Jewellers Ltd | Master Goldsmith Atelier & 22ct Bridal Flagship Hayes London",
   description:
-    "Official digital flagship for Niraj Jewellers Ltd (Est. 1984). Explore our curated 54-piece 22ct Royal Gold vault, handcrafted bridal chokers, same-day workshop repairs, and Hayes showroom.",
+    "Official digital flagship for Niraj Jewellers Ltd (Est. 1984). Explore our curated 144-piece 22ct Royal Gold vault, handcrafted bridal chokers, same-day workshop repairs, and Hayes showroom.",
   alternates: {
     canonical: "https://www.niraj-jewellers.co.uk",
   },
   openGraph: {
     title: "Niraj Jewellers Ltd | Master Goldsmith Atelier & 22ct Bridal Flagship",
     description:
-      "Curated 54-piece 22ct Royal Gold vault, syndicate Polki bridal suites, and London Assay hallmarking at 136 Uxbridge Road, Hayes.",
+      "Curated 144-piece 22ct Royal Gold vault, syndicate Polki bridal suites, and London Assay hallmarking at 136 Uxbridge Road, Hayes.",
     url: "https://www.niraj-jewellers.co.uk",
     siteName: "Niraj Jewellers Ltd",
     locale: "en_GB",
@@ -39,7 +39,7 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     title: "Niraj Jewellers Ltd | Master Goldsmith Atelier & 22ct Bridal Flagship Hayes London",
     description:
-      "Official digital flagship for Niraj Jewellers Ltd (Est. 1984). Explore our curated 54-piece 22ct Royal Gold vault, handcrafted bridal chokers, same-day workshop repairs, and Hayes showroom.",
+      "Official digital flagship for Niraj Jewellers Ltd (Est. 1984). Explore our curated 144-piece 22ct Royal Gold vault, handcrafted bridal chokers, same-day workshop repairs, and Hayes showroom.",
     site: "@nirajjewellers",
     creator: "@nirajjewellers",
     images: [

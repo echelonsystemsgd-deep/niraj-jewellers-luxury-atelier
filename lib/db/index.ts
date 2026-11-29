@@ -96,7 +96,7 @@ export async function getGlobalSettings(): Promise<GlobalSettings> {
 }
 
 export async function getCollections(includeUnpublished = false): Promise<CollectionItem[]> {
-  // COLLECTIONS_DATA is the 100% verified single source of truth for the 54-piece vault
+  // COLLECTIONS_DATA is the 100% verified single source of truth for the 144-piece vault
   // Ensuring truthful title, category, image, and video matching without database desync
   return COLLECTIONS_DATA;
 }

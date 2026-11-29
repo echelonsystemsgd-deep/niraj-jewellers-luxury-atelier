@@ -4,11 +4,11 @@ import { AtelierClientView } from "@/components/atelier/AtelierClientView";
 export const metadata: Metadata = {
   title: "Digital Flagship Atelier | Niraj Jewellers Ltd (Est. 1984)",
   description:
-    "Explore Niraj Jewellers' digital flagship atelier. Curated 54-piece 22ct gold vault, high-definition benchwork video reels, same-day laser repairs, and Hayes showroom appointments.",
+    "Explore Niraj Jewellers' digital flagship atelier. Curated 144-piece 22ct gold vault, high-definition benchwork video reels, same-day laser repairs, and Hayes showroom appointments.",
   openGraph: {
     title: "Digital Flagship Atelier | Niraj Jewellers Ltd",
     description:
-      "Curated 54-piece 22ct Royal Gold vault, syndicate Polki bridal suites, and London Assay hallmarking at 136 Uxbridge Road, Hayes.",
+      "Curated 144-piece 22ct Royal Gold vault, syndicate Polki bridal suites, and London Assay hallmarking at 136 Uxbridge Road, Hayes.",
     url: "https://www.niraj-jewellers.co.uk/atelier",
     siteName: "Niraj Jewellers Ltd",
     locale: "en_GB",

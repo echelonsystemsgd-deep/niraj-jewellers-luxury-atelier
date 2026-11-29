@@ -11,7 +11,7 @@ export function WholesaleAdvantage() {
       title: "Direct London Assay Hallmarking",
       subtitle: "UK Hallmarking Act 1973 Compliance",
       icon: HallmarkCrownIcon,
-      image: "/images/collections/piece-01.jpeg",
+      image: "/images/collections/piece-still-01.jpeg",
       imageAlt: "Official London Assay Office Leopard's head hallmark verification",
       description:
         "Every single piece sold is legally tested and struck with the official London Leopard's Head hallmark at Goldsmiths' Hall, London. Zero unverified imports.",
@@ -21,7 +21,7 @@ export function WholesaleAdvantage() {
       title: "Live Bullion Weight Transparency",
       subtitle: "Priced by Gram & London Fix",
       icon: GoldsmithScalesIcon,
-      image: "/images/collections/piece-55.jpeg",
+      image: "/images/collections/piece-still-55.jpeg",
       imageAlt: "Live gold bullion weighing on trade certified scales",
       description:
         "We weigh every piece on trade-certified digital scales directly in front of you. Gold is priced honestly by gram weight and live London bullion fix plus an unbundled craft fee.",
@@ -31,7 +31,7 @@ export function WholesaleAdvantage() {
       title: "100% In-House Benchwork",
       subtitle: "136 Uxbridge Road, Hayes",
       icon: WorkshopBenchIcon,
-      image: "/images/collections/piece-56.jpeg",
+      image: "/images/collections/piece-still-56.jpeg",
       imageAlt: "In-house master goldsmith benches at Hayes workshop",
       description:
         "Your engagement rings and wedding heirlooms never leave our workshop. All laser soldering, stone setting, and restorative polishing are conducted on-site.",

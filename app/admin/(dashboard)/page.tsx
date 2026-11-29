@@ -60,7 +60,7 @@ export default async function AdminVaultPage({ searchParams }: AdminVaultPagePro
             Atelier Vault & Products
           </h1>
           <p className="text-[11px] sm:text-xs text-[#5A5960] mt-0.5">
-            Manage your 54 live showroom pieces, prices, weights and stock availability.
+            Manage your {allPieces.length} live showroom pieces, prices, weights and stock availability.
           </p>
         </div>
 

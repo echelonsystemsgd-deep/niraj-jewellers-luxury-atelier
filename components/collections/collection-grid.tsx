@@ -115,8 +115,8 @@ export function CollectionGrid({ items }: CollectionGridProps) {
               <Search className="w-3.5 h-3.5 absolute left-3 top-1/2 -translate-y-1/2 text-[#7A705E]" />
               <input
                 type="text"
-                placeholder="Search 54 bespoke pieces..."
-                aria-label="Search 54 bespoke pieces by title, category, or gemstone"
+                placeholder="Search 144 bespoke pieces..."
+                aria-label="Search 144 bespoke pieces by title, category, or gemstone"
                 value={searchQuery}
                 onChange={(e) => setSearchQuery(e.target.value)}
                 className="w-full pl-8 pr-3 py-2 border border-[#E7E2DA] bg-white text-xs text-[#141416] focus:outline-hidden focus:border-[#141416] placeholder:text-[#A89F91] font-sans"

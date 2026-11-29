@@ -34,7 +34,7 @@ export function CadJourney() {
     {
       num: 4,
       title: "4. London Assay Hallmarking & Collection",
-      image: "/images/collections/piece-01.jpeg",
+      image: "/images/collections/piece-still-01.jpeg",
       imageAlt: "Handcrafted 22ct gold royal heirloom ready for London Assay hallmarking",
       caption: "London Assay Stamped",
       description:

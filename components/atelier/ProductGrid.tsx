@@ -11,9 +11,9 @@ interface ProductGridProps {
 
 // Exactly 3 authentic video pieces from the Hayes atelier vault
 const CURATED_VIDEO_IDS = [
-  "piece-01",
-  "piece-02",
-  "piece-03",
+  "piece-reel-01",
+  "piece-reel-04",
+  "piece-reel-06",
 ];
 
 export function ProductGrid({ onSelectPiece }: ProductGridProps) {
@@ -120,17 +120,17 @@ export function ProductGrid({ onSelectPiece }: ProductGridProps) {
           })}
         </div>
 
-        {/* Complete 54-Piece Vault Link Button */}
+        {/* Complete 144-Piece Vault Link Button */}
         <div className="mt-12 text-center border-t border-[#E7E2DA] pt-10">
           <div className="max-w-xl mx-auto space-y-4">
             <span className="font-sans text-xs tracking-widest uppercase text-[#8C6212] font-semibold block">
-              The 54-Piece Atelier Vault
+              The 144-Piece Atelier Vault
             </span>
             <Link
               href="/collections"
               className="inline-flex items-center justify-center gap-2.5 px-8 py-4 bg-[#141416] hover:bg-[#996515] text-[#FAF9F5] font-sans text-xs tracking-widest uppercase font-semibold transition-all duration-300 shadow-sm group min-h-[46px]"
             >
-              <span>View Complete 54-Piece Showroom Vault</span>
+              <span>View Complete 144-Piece Showroom Vault</span>
               <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
             </Link>
             <p className="text-xs font-sans text-[#78716C] leading-relaxed">

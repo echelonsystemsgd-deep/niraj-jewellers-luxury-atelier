@@ -105,42 +105,42 @@ const QUICK_TAG_PRESETS = [
 const SHOWROOM_PHOTO_PRESETS = [
   {
     title: "Royal 22ct Waterfall Bridal Collar",
-    url: "/images/collections/piece-01.jpeg",
+    url: "/images/collections/piece-still-01.jpeg",
     category: "Bridal Collar",
   },
   {
     title: "Heritage Scalloped Festoon Suite",
-    url: "/images/collections/piece-02.jpeg",
+    url: "/images/collections/piece-still-02.jpeg",
     category: "Bridal Suite",
   },
   {
     title: "Empress Floral Choker & Haar",
-    url: "/images/collections/piece-03.jpeg",
+    url: "/images/collections/piece-still-03.jpeg",
     category: "Bridal Haar",
   },
   {
     title: "Regent Granulated Filigree Choker",
-    url: "/images/collections/piece-04.jpeg",
+    url: "/images/collections/piece-still-04.jpeg",
     category: "Bridal Choker",
   },
   {
     title: "Emerald-Cut Solitaire with Halo (14LR108)",
-    url: "/images/collections/piece-29.jpeg",
+    url: "/images/collections/piece-still-29.jpeg",
     category: "Diamond Ring",
   },
   {
     title: "Sovereign Cushion Double Halo (14LR111)",
-    url: "/images/collections/piece-30.jpeg",
+    url: "/images/collections/piece-still-30.jpeg",
     category: "Diamond Ring",
   },
   {
     title: "Atelier 22ct Heavy Cuban Curb Chains (39.8g - 62.8g)",
-    url: "/images/collections/piece-55.jpeg",
+    url: "/images/collections/piece-still-55.jpeg",
     category: "22ct Solid Gold",
   },
   {
     title: "Imperial Polki Jadau Choker & Chandbalis",
-    url: "/images/collections/piece-79.jpeg",
+    url: "/images/collections/piece-still-79.jpeg",
     category: "Polki Heritage",
   },
 ];
@@ -888,7 +888,7 @@ export function PieceForm({ initialData, isNew = false }: PieceFormProps) {
                   type="text"
                   value={formData.thumbnail_url}
                   onChange={(e) => handleChange("thumbnail_url", e.target.value)}
-                  placeholder="e.g. /images/collections/piece-01.jpeg or https://..."
+                  placeholder="e.g. /images/collections/piece-still-01.jpeg or https://..."
                   className="flex-1 h-11 px-4 rounded-xl border border-[#E8DEC8] bg-[#FAF8F5] text-xs text-[#141416] focus:bg-white focus:border-[#996515] focus:outline-none transition-colors"
                 />
                 {formData.thumbnail_url && (
@@ -951,7 +951,7 @@ export function PieceForm({ initialData, isNew = false }: PieceFormProps) {
                 type="text"
                 value={formData.video_url || ""}
                 onChange={(e) => handleChange("video_url", e.target.value)}
-                placeholder="e.g. /images/collections/piece-01.mp4"
+                placeholder="e.g. /images/collections/piece-reel-01.mp4"
                 className="w-full h-11 px-4 rounded-xl border border-[#E8DEC8] bg-[#FAF8F5] text-xs text-[#141416] focus:bg-white focus:border-[#996515] focus:outline-none transition-colors"
               />
             </div>

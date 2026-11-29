@@ -13,22 +13,22 @@ export function MediaManager() {
 
   const sampleLibrary = [
     {
-      url: "/images/collections/piece-01.jpeg",
+      url: "/images/collections/piece-still-01.jpeg",
       title: "Royal 22ct Waterfall Bridal Collar",
       type: "image",
       size: "378 KB (JPEG)",
     },
     {
-      url: "/images/collections/piece-29.jpeg",
+      url: "/images/collections/piece-still-29.jpeg",
       title: "Imperial Emerald-Cut Solitaire (14LR108)",
       type: "image",
       size: "122 KB (JPEG)",
     },
     {
-      url: "/images/collections/piece-01.mp4",
-      title: "Royal Waterfall Collar Video Loop",
+      url: "/images/collections/piece-reel-01.mp4",
+      title: "Natural Gemstone Carved Folio Reel",
       type: "video",
-      size: "4.7 MB (MP4)",
+      size: "4.5 MB (MP4)",
     },
   ];
 

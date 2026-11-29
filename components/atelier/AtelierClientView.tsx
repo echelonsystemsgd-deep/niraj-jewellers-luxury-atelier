@@ -53,7 +53,7 @@ export function AtelierClientView() {
           onExploreVault={handleExploreVault}
         />
 
-        {/* Complete 54-Piece Atelier Vault (Categories, Search, Real Media, Zero Pricing) */}
+        {/* Complete 144-Piece Atelier Vault (Categories, Search, Real Media, Zero Pricing) */}
         <ProductGrid onSelectPiece={handleSelectPiece} />
 
         {/* 3-Step Unboxing Architecture & Provenance */}

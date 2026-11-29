@@ -140,7 +140,7 @@ export default async function CollectionsPage() {
           </div>
         </header>
 
-        {/* Full 54-Piece Atelier Vault Grid Component */}
+        {/* Full 144-Piece Atelier Vault Grid Component */}
         <CollectionGrid items={allVaultItems} isHomepage={false} />
       </main>
 
