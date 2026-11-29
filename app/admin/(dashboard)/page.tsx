@@ -148,10 +148,10 @@ export default async function AdminVaultPage({ searchParams }: AdminVaultPagePro
       </div>
 
       {/* 3. Search & Filter Bar */}
-      <div className="bg-white border border-[#E7E2DA] rounded-xl p-2.5 sm:p-4 space-y-2.5 shadow-xs">
-        <div className="flex flex-col sm:flex-row gap-2.5">
+      <div className="bg-white border border-[#E7E2DA] rounded-xl p-3 sm:p-4 space-y-3 shadow-xs">
+        <div className="flex flex-col md:flex-row md:items-center justify-between gap-3">
           {/* Search Box */}
-          <form className="relative flex-1">
+          <form className="relative w-full md:w-80 lg:w-96 shrink-0">
             <Search className="w-4 h-4 text-[#7A705E] absolute left-3 top-1/2 -translate-y-1/2" />
             <input
               type="text"
@@ -163,7 +163,7 @@ export default async function AdminVaultPage({ searchParams }: AdminVaultPagePro
           </form>
 
           {/* Category Pills */}
-          <div className="flex items-center gap-1.5 overflow-x-auto pb-1 sm:pb-0 scrollbar-none pr-3">
+          <div className="flex items-center gap-1.5 overflow-x-auto pb-1 md:pb-0 scrollbar-none flex-wrap">
             {categories.map((c) => (
               <Link
                 key={c.id}

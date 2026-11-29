@@ -41,7 +41,7 @@ export function AdminSidebar({ userEmail, isMobileDrawer = false, onClose }: Adm
           label: "Vault Pieces",
           href: "/admin",
           icon: Gem,
-          badge: "54",
+          badge: "144",
           exact: true,
         },
         {

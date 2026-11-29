@@ -1110,50 +1110,51 @@
   },
   {
     "id": "piece-reel-46",
-    "title": "The Sovereign 22ct Gold Franco Heavy Weave Chain",
-    "category": "22ct-gold",
-    "metalPurity": "22ct Solid Gold (916 Hallmarked)",
-    "hallmarkText": "Official London Assay Office 916 Stamped",
-    "description": "Densely woven V-shaped Franco chain links in solid 22ct gold, flexible and kink-free with heavy barrel lock and twin safety arms.",
-    "priceNote": "Direct Workshop Bullion Rate • Certified Scale Weight",
+    "title": "The Imperial Brilliant Diamond Halo Ring in Presentation Box",
+    "category": "rings",
+    "metalPurity": "18ct White Gold & Platinum (London Assay Certified)",
+    "hallmarkText": "UK London Assay Office 750 Stamped",
+    "description": "Exquisite brilliant-cut diamond ring presented in our signature Niraj Jewellers red velvet display box. Handcrafted with a raised claw setting and shimmering pavé halo accents.",
+    "priceNote": "Direct Workshop Consultation • Certified Diamond Suite",
     "mediaType": "video",
     "thumbnailUrl": "/images/collections/piece-reel-46.jpeg",
     "videoUrl": "/images/collections/piece-reel-46.mp4",
     "tags": [
-      "22ct Gold",
-      "Franco Chain",
-      "Solid Weave",
-      "Barrel Lock",
-      "London Assay 916"
+      "Diamond Ring",
+      "Velvet Box",
+      "18ct White Gold",
+      "Halo Cluster",
+      "London Assay"
     ],
     "specs": {
-      "weight": "53.8g",
-      "metal": "22ct Solid Gold",
-      "craftsmanship": "V-Link Investment Casting"
+      "weight": "4.8g",
+      "carat": "1.85ct Total Diamonds",
+      "metal": "18ct White Gold & Platinum",
+      "craftsmanship": "Precision Claw Setting & Pavé"
     }
   },
   {
     "id": "piece-reel-47",
-    "title": "The Masterpiece 22ct Solid Gold Bullion Curb Chain (59.2g)",
+    "title": "The Royal 22ct Gold Handcrafted Filigree Kada Pair",
     "category": "22ct-gold",
-    "metalPurity": "22ct Solid Gold (916 Hallmarked)",
-    "hallmarkText": "UK London Assay Office 916 Stamped (Weigh-Slip 59.2g)",
-    "description": "Solid 22ct yellow gold Cuban chain individually certified at 59.2g on Hayes workshop scales. Master-beveled diamond-cut flats.",
+    "metalPurity": "22ct Gold (916 Hallmarked)",
+    "hallmarkText": "UK London Assay Office 916 Stamped",
+    "description": "Distinguished pair of 22ct yellow gold handcrafted kadas featuring elaborate openwork filigree, granulated floral crests, and reinforced barrel hinge clasps.",
     "priceNote": "Direct Workshop Bullion Rate • Certified Scale Weight",
     "mediaType": "video",
     "thumbnailUrl": "/images/collections/piece-reel-47.jpeg",
     "videoUrl": "/images/collections/piece-reel-47.mp4",
     "tags": [
       "22ct Gold",
-      "59.2g Verified",
-      "Cuban Curb",
-      "Bullion Rate",
-      "London Assay 916"
+      "Kada Pair",
+      "Filigree",
+      "London Assay 916",
+      "Solid Gold"
     ],
     "specs": {
-      "weight": "59.2g Verified",
-      "metal": "22ct Solid Gold",
-      "craftsmanship": "Master Jeweler Cuban Casting"
+      "weight": "62.4g Pair",
+      "metal": "22ct Imperial Gold",
+      "craftsmanship": "Lost-Wax Casting & Bench Filigree"
     }
   },
   {
