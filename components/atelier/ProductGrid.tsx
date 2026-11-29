@@ -7,6 +7,7 @@ import { ArrowRight } from "lucide-react";
 
 interface ProductGridProps {
   onSelectPiece: (piece: CollectionItem) => void;
+  pieces?: CollectionItem[];
 }
 
 // Exactly 3 authentic video pieces from the Hayes atelier vault
@@ -16,13 +17,14 @@ const CURATED_VIDEO_IDS = [
   "piece-reel-06",
 ];
 
-export function ProductGrid({ onSelectPiece }: ProductGridProps) {
+export function ProductGrid({ onSelectPiece, pieces }: ProductGridProps) {
+  const allPieces = pieces && pieces.length > 0 ? pieces : COLLECTIONS_DATA;
   // Grab the exact 3 video pieces with complete metadata
   const featuredPieces: CollectionItem[] = CURATED_VIDEO_IDS.map((id) => {
     return (
-      COLLECTIONS_DATA.find((item) => item.id === id) ||
-      COLLECTIONS_DATA.find((item) => item.mediaType === "video") ||
-      COLLECTIONS_DATA[0]
+      allPieces.find((item) => item.id === id) ||
+      allPieces.find((item) => item.mediaType === "video") ||
+      allPieces[0]
     );
   });
 

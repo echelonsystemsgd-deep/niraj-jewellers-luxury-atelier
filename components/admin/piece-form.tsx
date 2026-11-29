@@ -30,6 +30,8 @@ import {
   deletePieceAction,
   PiecePayload,
 } from "@/app/admin/actions";
+import { ShowroomDossierModal } from "@/components/atelier/ShowroomDossierModal";
+import { CollectionItem } from "@/data/collections-data";
 
 interface PieceFormProps {
   initialData?: PiecePayload;
@@ -150,9 +152,9 @@ export function PieceForm({ initialData, isNew = false }: PieceFormProps) {
   const [loading, setLoading] = useState(false);
   const [successMessage, setSuccessMessage] = useState("");
   const [errorMessage, setErrorMessage] = useState("");
-  const [previewMode, setPreviewMode] = useState<"desktop" | "mobile">("desktop");
   const [showPreviewModal, setShowPreviewModal] = useState(false);
   const [showPhotoPicker, setShowPhotoPicker] = useState(false);
+  const [showGalleryPicker, setShowGalleryPicker] = useState(false);
 
   // Initialize form data: for new pieces, thumbnail_url is EMPTY by default (not someone else's choker)
   const [formData, setFormData] = useState<PiecePayload>(
@@ -184,6 +186,29 @@ export function PieceForm({ initialData, isNew = false }: PieceFormProps) {
       },
       tags: ["22ct Gold", "Hayes Workshop"],
     }
+  );
+
+  // Exact Customer-Facing Dossier Modal Preview representation
+  const previewPiece: CollectionItem = useMemo(
+    () => ({
+      id: formData.id,
+      title: formData.title || "Untitled Masterpiece",
+      category: formData.category,
+      metalPurity: formData.metal_purity,
+      hallmarkText: formData.hallmark_text,
+      description: formData.description,
+      priceNote: formData.price_note,
+      mediaType: formData.media_type,
+      thumbnailUrl: formData.thumbnail_url || "/images/collections/piece-still-01.jpeg",
+      videoUrl: formData.video_url?.trim() || undefined,
+      galleryImages:
+        formData.gallery_images && formData.gallery_images.length > 0
+          ? formData.gallery_images
+          : [formData.thumbnail_url || "/images/collections/piece-still-01.jpeg"],
+      tags: formData.tags,
+      specs: formData.specs,
+    }),
+    [formData]
   );
 
   // Custom states for fields when user chooses "custom"
@@ -507,10 +532,10 @@ export function PieceForm({ initialData, isNew = false }: PieceFormProps) {
           <button
             type="button"
             onClick={() => setShowPreviewModal(true)}
-            className="px-4 py-2.5 rounded-xl border border-[#E8DEC8] bg-white text-xs font-semibold text-[#141416] hover:border-[#996515] transition-colors flex items-center gap-1.5 shadow-sm active:scale-95"
+            className="px-4 py-2.5 rounded-xl border border-[#E8DEC8] bg-white text-xs font-semibold text-[#141416] hover:border-[#996515] transition-colors flex items-center gap-1.5 shadow-sm active:scale-95 cursor-pointer"
           >
             <Eye className="w-3.5 h-3.5 text-[#8C6212]" />
-            <span>Live Visual Preview</span>
+            <span>Preview Dossier Modal</span>
           </button>
 
           <button
@@ -956,25 +981,68 @@ export function PieceForm({ initialData, isNew = false }: PieceFormProps) {
               />
             </div>
 
-            {/* Additional Gallery Photos */}
+            {/* Additional Gallery Photos & Multi-Angle Views */}
             <div className="pt-2">
-              <label className="block text-xs font-semibold uppercase tracking-wider text-[#4A4A52] mb-2">
-                Additional Gallery Photos ({formData.gallery_images?.length || 0})
-              </label>
+              <div className="flex items-center justify-between mb-2">
+                <label className="block text-xs font-semibold uppercase tracking-wider text-[#4A4A52]">
+                  Multi-Angle Views &amp; Gallery Photos ({formData.gallery_images?.length || 0})
+                </label>
+                <button
+                  type="button"
+                  onClick={() => setShowGalleryPicker(!showGalleryPicker)}
+                  className="text-[11px] font-bold text-[#8C6212] bg-[#FAF5E8] hover:bg-[#E8DEC8] px-2.5 py-1 rounded-lg border border-[#D4AF37]/50 transition-colors flex items-center gap-1 cursor-pointer"
+                >
+                  <Layers className="w-3 h-3" />
+                  <span>{showGalleryPicker ? "Hide Presets" : "+ Pick From Vault"}</span>
+                </button>
+              </div>
+
+              {showGalleryPicker && (
+                <div className="p-3 bg-[#FAF8F5] border border-[#D4AF37]/60 rounded-xl space-y-2 mb-3 animate-fadeIn">
+                  <span className="text-[11px] font-bold uppercase tracking-wider text-[#8C6212] block">
+                    Tap to Add Angle to Modal:
+                  </span>
+                  <div className="grid grid-cols-2 sm:grid-cols-4 gap-2">
+                    {SHOWROOM_PHOTO_PRESETS.map((preset, idx) => (
+                      <button
+                        key={idx}
+                        type="button"
+                        onClick={() => {
+                          if (!formData.gallery_images?.includes(preset.url)) {
+                            setFormData((prev) => ({
+                              ...prev,
+                              gallery_images: [...(prev.gallery_images || []), preset.url],
+                            }));
+                          }
+                        }}
+                        className="p-1.5 rounded-lg border border-[#E8DEC8] bg-white hover:border-[#996515] transition-all text-left flex items-center gap-2 group cursor-pointer"
+                      >
+                        <div className="relative w-8 h-8 rounded shrink-0 overflow-hidden bg-black/5">
+                          <Image src={preset.url} alt={preset.title} fill className="object-cover" />
+                        </div>
+                        <span className="text-[10px] font-medium text-[#141416] truncate group-hover:text-[#8C6212]">
+                          {preset.category}
+                        </span>
+                      </button>
+                    ))}
+                  </div>
+                </div>
+              )}
+
               <div className="flex gap-2 mb-3">
                 <input
                   type="text"
                   value={newGalleryUrl}
                   onChange={(e) => setNewGalleryUrl(e.target.value)}
-                  placeholder="Paste additional photo URL..."
+                  placeholder="Paste additional angle photo URL (e.g. /images/collections/piece-still-30.jpeg)..."
                   className="flex-1 h-10 px-3 rounded-lg border border-[#E8DEC8] bg-[#FAF8F5] text-xs"
                 />
                 <button
                   type="button"
                   onClick={handleAddGalleryImage}
-                  className="px-4 h-10 rounded-lg bg-[#996515] text-white text-xs font-semibold hover:bg-[#85560C] transition-colors"
+                  className="px-4 h-10 rounded-lg bg-[#996515] text-white text-xs font-semibold hover:bg-[#85560C] transition-colors cursor-pointer"
                 >
-                  Add
+                  Add Angle
                 </button>
               </div>
 
@@ -1204,125 +1272,13 @@ export function PieceForm({ initialData, isNew = false }: PieceFormProps) {
         </div>
       </div>
 
-      {/* 4. Live Visual Preview Modal (Desktop & Mobile Modes) */}
+      {/* 4. Live Visual Preview Modal (Exact Customer Dossier View) */}
       {showPreviewModal && (
-        <div
-          className="fixed inset-0 z-[80] bg-black/75 backdrop-blur-sm flex items-center justify-center p-2.5 sm:p-4"
-          role="dialog"
-          aria-modal="true"
-          aria-label="Live Visual Preview"
-          onClick={() => setShowPreviewModal(false)}
-        >
-          <div
-            className="bg-white rounded-2xl border border-[#E8DEC8] shadow-2xl w-full max-w-2xl max-h-[92vh] flex flex-col overflow-hidden animate-scaleIn"
-            onClick={(e) => e.stopPropagation()}
-          >
-            <div className="p-3.5 sm:p-4 border-b border-[#E8DEC8] flex items-center justify-between bg-[#FAF8F5]">
-              <div className="flex items-center gap-2">
-                <span className="font-serif text-sm font-bold text-[#141416]">
-                  Live Visual Preview
-                </span>
-                <span className="text-[10px] uppercase font-bold px-2 py-0.5 rounded-full bg-gold-100 text-[#8C6212]">
-                  Draft Preview
-                </span>
-              </div>
-
-              <div className="flex items-center gap-1.5 sm:gap-2">
-                <button
-                  type="button"
-                  aria-label="Desktop preview mode"
-                  onClick={() => setPreviewMode("desktop")}
-                  className={`p-1.5 rounded-lg border transition-colors ${
-                    previewMode === "desktop"
-                      ? "bg-[#996515] text-white border-[#996515]"
-                      : "bg-white text-[#7A705E] border-[#E8DEC8]"
-                  }`}
-                >
-                  <Monitor className="w-3.5 h-3.5" />
-                </button>
-                <button
-                  type="button"
-                  aria-label="Mobile preview mode"
-                  onClick={() => setPreviewMode("mobile")}
-                  className={`p-1.5 rounded-lg border transition-colors ${
-                    previewMode === "mobile"
-                      ? "bg-[#996515] text-white border-[#996515]"
-                      : "bg-white text-[#7A705E] border-[#E8DEC8]"
-                  }`}
-                >
-                  <Smartphone className="w-3.5 h-3.5" />
-                </button>
-                <button
-                  type="button"
-                  aria-label="Close modal"
-                  onClick={() => setShowPreviewModal(false)}
-                  className="text-xs text-[#7A705E] hover:text-black ml-1.5 font-bold px-2 py-1 rounded-md"
-                >
-                  ✕ Close
-                </button>
-              </div>
-            </div>
-
-            {/* Preview Body */}
-            <div className="p-3 sm:p-6 overflow-y-auto flex justify-center bg-[#FAF8F5]/50 custom-scrollbar">
-              <div
-                className={`bg-white border border-[#E8DEC8] rounded-2xl overflow-hidden shadow-luxury-md transition-all ${
-                  previewMode === "mobile" ? "max-w-[340px] w-full" : "w-full"
-                }`}
-              >
-                {/* Media Area: If image exists, render image; IF NO IMAGE UPLOADED, RENDER ARTISAN LUXURY PLACEHOLDER */}
-                {formData.thumbnail_url ? (
-                  <div className="relative aspect-[4/3] bg-[#FAF8F5]">
-                    <Image
-                      src={formData.thumbnail_url}
-                      alt={formData.title || "Jewellery piece"}
-                      fill
-                      className="object-cover"
-                    />
-                    <span className="absolute top-3 left-3 px-2.5 py-1 rounded-full bg-white/95 text-[10px] font-bold tracking-wider uppercase text-[#8C6212] border border-[#E8DEC8] shadow-sm">
-                      {displayCategoryLabel}
-                    </span>
-                  </div>
-                ) : (
-                  <div className="relative aspect-[4/3] bg-gradient-to-br from-[#1C1A17] via-[#2A2620] to-[#141416] flex flex-col items-center justify-center text-center p-6 border-b border-[#E8DEC8]/30">
-                    <div className="w-14 h-14 rounded-2xl bg-white/5 border border-[#D4AF37]/50 flex items-center justify-center mb-3 text-[#D4AF37] shadow-inner">
-                      <Gem className="w-7 h-7 text-[#D4AF37] animate-pulse" />
-                    </div>
-                    <span className="font-serif text-sm font-bold tracking-wider text-white uppercase block">
-                      Atelier Photography Pending
-                    </span>
-                    <p className="text-[11px] text-[#DFBF7A] mt-1 max-w-xs leading-relaxed">
-                      Upload or select a photo in the form above to preview customer display.
-                    </p>
-                    <span className="mt-3 px-3 py-1 rounded-full bg-[#D4AF37]/20 border border-[#D4AF37]/50 text-[10px] font-bold text-[#FAF8F5] uppercase tracking-wider">
-                      {displayCategoryLabel}
-                    </span>
-                  </div>
-                )}
-
-                <div className="p-5 space-y-3">
-                  <h3 className="font-serif text-lg font-bold text-[#141416]">
-                    {formData.title || "Untitled Masterpiece"}
-                  </h3>
-                  <p className="text-xs font-semibold text-[#8C6212]">
-                    {formData.metal_purity} • {formData.hallmark_text}
-                  </p>
-                  <p className="text-xs text-[#5A5960] leading-relaxed">
-                    {formData.description || "No description provided yet."}
-                  </p>
-                  <div className="pt-3 border-t border-[#E8DEC8] flex items-center justify-between">
-                    <span className="text-xs font-bold text-[#8C6212]">
-                      {formData.price_note}
-                    </span>
-                    <span className="text-[11px] text-[#7A705E]">
-                      Weight: {formData.specs.weight || "Workshop Weighed"}
-                    </span>
-                  </div>
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
+        <ShowroomDossierModal
+          isOpen={showPreviewModal}
+          onClose={() => setShowPreviewModal(false)}
+          piece={previewPiece}
+        />
       )}
     </div>
   );

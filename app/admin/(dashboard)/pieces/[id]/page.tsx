@@ -29,13 +29,16 @@ export default async function AdminPieceDetailPage({ params }: PiecePageProps) {
     media_type: piece.mediaType,
     thumbnail_url: piece.thumbnailUrl,
     video_url: piece.videoUrl || "",
-    gallery_images: [piece.thumbnailUrl],
+    gallery_images:
+      piece.galleryImages && piece.galleryImages.length > 0
+        ? piece.galleryImages
+        : [piece.thumbnailUrl],
     stock_quantity: 1,
-    stock_status: "available",
+    stock_status: (piece.stockStatus as PiecePayload["stock_status"]) || "available",
     is_featured: false,
     is_masterpiece_slider: false,
     is_ribbon_piece: false,
-    is_published: true,
+    is_published: piece.isPublished !== false,
     specs: piece.specs,
     tags: piece.tags,
   };

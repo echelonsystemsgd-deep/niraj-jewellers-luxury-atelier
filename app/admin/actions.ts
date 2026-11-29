@@ -4,6 +4,7 @@ import { createClient } from "@/lib/supabase/server";
 import { revalidatePath } from "next/cache";
 import { redirect } from "next/navigation";
 import { cookies } from "next/headers";
+import { saveStorePiece, deleteStorePiece } from "@/lib/db/vault-store";
 
 /**
  * Server-side security check.
@@ -157,9 +158,115 @@ function formatDbError(message: string): string {
 export async function updatePieceAction(payload: PiecePayload) {
   const { supabase, user } = await requireAdminUser();
 
+  // 1. Immediately persist to high-performance local vault store
+  const storeRes = saveStorePiece(payload);
+  if (!storeRes.success) {
+    return { error: storeRes.error || "Failed to save piece to vault store." };
+  }
+
+  // 2. Best-effort sync to Supabase database (non-blocking)
+  try {
+    await supabase
+      .from("collections")
+      .upsert({
+        id: payload.id,
+        slug: payload.title
+          .toLowerCase()
+          .replace(/[^a-z0-9]+/g, "-")
+          .replace(/(^-|-$)+/g, ""),
+        title: payload.title,
+        category: payload.category,
+        metal_purity: payload.metal_purity,
+        hallmark_text: payload.hallmark_text,
+        description: payload.description,
+        price_note: payload.price_note,
+        price_on_request: payload.price_on_request,
+        price_amount: payload.price_amount,
+        media_type: payload.media_type,
+        thumbnail_url: payload.thumbnail_url,
+        video_url: payload.video_url || null,
+        gallery_images: payload.gallery_images || [],
+        stock_quantity: payload.stock_quantity,
+        stock_status: payload.stock_status,
+        is_featured: payload.is_featured,
+        is_masterpiece_slider: payload.is_masterpiece_slider,
+        is_ribbon_piece: payload.is_ribbon_piece,
+        is_published: payload.is_published,
+        specs: payload.specs,
+        tags: payload.tags,
+        updated_at: new Date().toISOString(),
+      });
+  } catch {
+    // Non-fatal if Supabase table or RLS is restricted
+  }
+
+  // Create revision entry for 1-click rollback
+  try {
+    await supabase.from("revisions").insert({
+      entity_type: "collection",
+      entity_id: payload.id,
+      snapshot_payload: payload,
+      change_summary: `Updated by ${user.email}`,
+      status: "published",
+      created_by: user.email,
+      published_at: new Date().toISOString(),
+    });
+  } catch {
+    // Non-fatal if revisions table not ready
+  }
+
+  // Purge cache on-demand: changes go live in < 500ms without redeploy
+  revalidatePath("/");
+  revalidatePath("/atelier");
+  revalidatePath("/collections");
+  revalidatePath("/admin");
+  revalidatePath(`/admin/pieces/${payload.id}`);
+
+  return { success: true };
+}
+
+export async function quickUpdateStockAction(id: string, stock_status: string) {
+  const { supabase } = await requireAdminUser();
+
   const { error } = await supabase
     .from("collections")
-    .update({
+    .update({ stock_status, updated_at: new Date().toISOString() })
+    .eq("id", id);
+
+  if (error) {
+    return { error: formatDbError(error.message) };
+  }
+
+  revalidatePath("/");
+  revalidatePath("/atelier");
+  revalidatePath("/collections");
+  revalidatePath("/admin");
+
+  return { success: true };
+}
+
+export async function createPieceAction(payload: PiecePayload) {
+  const { supabase, user } = await requireAdminUser();
+
+  const slug = payload.title
+    .toLowerCase()
+    .replace(/[^a-z0-9]+/g, "-")
+    .replace(/(^-|-$)+/g, "");
+
+  const id = payload.id || `piece-${Date.now()}`;
+  const fullPayload = { ...payload, id };
+
+  // 1. Persist to vault store
+  const storeRes = saveStorePiece(fullPayload);
+  if (!storeRes.success) {
+    return { error: storeRes.error || "Failed to create piece in vault store." };
+  }
+
+  // 2. Best-effort Supabase sync
+  try {
+    await supabase.from("collections").insert({
+      id,
+      slug,
       title: payload.title,
       category: payload.category,
       metal_purity: payload.metal_purity,
@@ -180,93 +287,9 @@ export async function updatePieceAction(payload: PiecePayload) {
       is_published: payload.is_published,
       specs: payload.specs,
       tags: payload.tags,
-      updated_at: new Date().toISOString(),
-    })
-    .eq("id", payload.id);
-
-  if (error) {
-    return { error: formatDbError(error.message) };
-  }
-
-  // Create revision entry for 1-click rollback
-  try {
-    await supabase.from("revisions").insert({
-      entity_type: "collection",
-      entity_id: payload.id,
-      snapshot_payload: payload,
-      change_summary: `Updated by ${user.email}`,
-      status: "published",
-      created_by: user.email,
-      published_at: new Date().toISOString(),
     });
   } catch {
-    // Non-fatal if revisions table not ready
-  }
-
-  // Purge cache on-demand: changes go live in < 500ms without redeploy
-  revalidatePath("/");
-  revalidatePath("/collections");
-  revalidatePath("/admin");
-
-  return { success: true };
-}
-
-export async function quickUpdateStockAction(id: string, stock_status: string) {
-  const { supabase } = await requireAdminUser();
-
-  const { error } = await supabase
-    .from("collections")
-    .update({ stock_status, updated_at: new Date().toISOString() })
-    .eq("id", id);
-
-  if (error) {
-    return { error: formatDbError(error.message) };
-  }
-
-  revalidatePath("/");
-  revalidatePath("/collections");
-  revalidatePath("/admin");
-
-  return { success: true };
-}
-
-export async function createPieceAction(payload: PiecePayload) {
-  const { supabase, user } = await requireAdminUser();
-
-  const slug = payload.title
-    .toLowerCase()
-    .replace(/[^a-z0-9]+/g, "-")
-    .replace(/(^-|-$)+/g, "");
-
-  const id = payload.id || `piece-${Date.now()}`;
-
-  const { error } = await supabase.from("collections").insert({
-    id,
-    slug,
-    title: payload.title,
-    category: payload.category,
-    metal_purity: payload.metal_purity,
-    hallmark_text: payload.hallmark_text,
-    description: payload.description,
-    price_note: payload.price_note,
-    price_on_request: payload.price_on_request,
-    price_amount: payload.price_amount,
-    media_type: payload.media_type,
-    thumbnail_url: payload.thumbnail_url,
-    video_url: payload.video_url || null,
-    gallery_images: payload.gallery_images || [],
-    stock_quantity: payload.stock_quantity,
-    stock_status: payload.stock_status,
-    is_featured: payload.is_featured,
-    is_masterpiece_slider: payload.is_masterpiece_slider,
-    is_ribbon_piece: payload.is_ribbon_piece,
-    is_published: payload.is_published,
-    specs: payload.specs,
-    tags: payload.tags,
-  });
-
-  if (error) {
-    return { error: formatDbError(error.message) };
+    // Non-fatal
   }
 
   // Log creation
@@ -283,6 +306,7 @@ export async function createPieceAction(payload: PiecePayload) {
   }
 
   revalidatePath("/");
+  revalidatePath("/atelier");
   revalidatePath("/collections");
   revalidatePath("/admin");
 
@@ -292,29 +316,21 @@ export async function createPieceAction(payload: PiecePayload) {
 export async function deletePieceAction(id: string) {
   const { supabase, user } = await requireAdminUser();
 
-  // Soft archive so pieces are never irreversibly wiped
-  const { error } = await supabase
-    .from("collections")
-    .update({ is_archived: true, is_published: false, updated_at: new Date().toISOString() })
-    .eq("id", id);
+  // 1. Delete or archive from local vault store
+  deleteStorePiece(id);
 
-  if (error) {
-    return { error: formatDbError(error.message) };
-  }
-
+  // 2. Soft archive in Supabase so pieces are never irreversibly wiped
   try {
-    await supabase.from("audit_logs").insert({
-      user_email: user.email || "staff",
-      action: "DELETE",
-      entity_type: "collection",
-      entity_id: id,
-      diff_json: { archived: true },
-    });
+    await supabase
+      .from("collections")
+      .update({ is_archived: true, is_published: false, updated_at: new Date().toISOString() })
+      .eq("id", id);
   } catch {
     // Non-fatal
   }
 
   revalidatePath("/");
+  revalidatePath("/atelier");
   revalidatePath("/collections");
   revalidatePath("/admin");
 

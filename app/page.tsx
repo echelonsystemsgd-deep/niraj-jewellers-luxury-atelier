@@ -1,5 +1,6 @@
 import { Metadata } from "next";
 import { AtelierClientView } from "@/components/atelier/AtelierClientView";
+import { getCollections } from "@/lib/db";
 
 export const metadata: Metadata = {
   title: "Niraj Jewellers Ltd | Master Goldsmith Atelier & 22ct Bridal Flagship Hayes London",
@@ -51,6 +52,7 @@ export const metadata: Metadata = {
   },
 };
 
-export default function Home() {
-  return <AtelierClientView />;
+export default async function Home() {
+  const pieces = await getCollections();
+  return <AtelierClientView initialPieces={pieces} />;
 }

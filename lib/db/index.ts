@@ -1,4 +1,5 @@
 import { COLLECTIONS_DATA, CollectionItem } from "@/data/collections-data";
+import { getStoreCollections } from "@/lib/db/vault-store";
 import { ARTICLES_DATA, ArticleItem } from "@/data/articles-data";
 import { REVIEWS_DATA, ReviewItem } from "@/data/reviews-data";
 import { REPAIR_SERVICES, RepairService } from "@/data/repairs-data";
@@ -96,9 +97,17 @@ export async function getGlobalSettings(): Promise<GlobalSettings> {
 }
 
 export async function getCollections(includeUnpublished = false): Promise<CollectionItem[]> {
-  // COLLECTIONS_DATA is the 100% verified single source of truth for the 144-piece vault
-  // Ensuring truthful title, category, image, and video matching without database desync
-  return COLLECTIONS_DATA;
+  try {
+    const pieces = getStoreCollections(includeUnpublished);
+    if (pieces && pieces.length > 0) {
+      return pieces;
+    }
+  } catch (err) {
+    console.error("Vault store read error:", err);
+  }
+  return includeUnpublished
+    ? COLLECTIONS_DATA
+    : COLLECTIONS_DATA.filter((p) => p.isPublished !== false);
 }
 
 export async function getReviews(): Promise<ReviewItem[]> {

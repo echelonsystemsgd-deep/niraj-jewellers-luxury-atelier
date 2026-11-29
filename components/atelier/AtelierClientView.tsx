@@ -15,15 +15,20 @@ import { Footer } from "@/components/footer/footer";
 import { CollectionItem, COLLECTIONS_DATA } from "@/data/collections-data";
 import Link from "next/link";
 
-export function AtelierClientView() {
+interface AtelierClientViewProps {
+  initialPieces?: CollectionItem[];
+}
+
+export function AtelierClientView({ initialPieces }: AtelierClientViewProps = {}) {
+  const pieces = initialPieces && initialPieces.length > 0 ? initialPieces : COLLECTIONS_DATA;
   const [selectedPiece, setSelectedPiece] = useState<CollectionItem | null>(null);
   const [isModalOpen, setIsModalOpen] = useState(false);
 
   const handleInspectPiece = (pieceId: string) => {
     const found =
-      COLLECTIONS_DATA.find(
+      pieces.find(
         (p) => p.id === pieceId || p.title.toLowerCase().includes(pieceId.toLowerCase())
-      ) || COLLECTIONS_DATA[0];
+      ) || pieces[0];
     setSelectedPiece(found);
     setIsModalOpen(true);
   };
@@ -54,7 +59,7 @@ export function AtelierClientView() {
         />
 
         {/* Complete 144-Piece Atelier Vault (Categories, Search, Real Media, Zero Pricing) */}
-        <ProductGrid onSelectPiece={handleSelectPiece} />
+        <ProductGrid pieces={pieces} onSelectPiece={handleSelectPiece} />
 
         {/* 3-Step Unboxing Architecture & Provenance */}
         <ProvenanceSection onOpenBooking={() => {}} />

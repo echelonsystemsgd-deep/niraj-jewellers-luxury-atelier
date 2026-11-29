@@ -14,6 +14,9 @@ export interface CollectionItem {
   mediaType: "video" | "image";
   thumbnailUrl: string;
   videoUrl?: string;
+  galleryImages?: string[];
+  stockStatus?: string;
+  isPublished?: boolean;
   tags: string[];
   specs: {
     weight?: string;

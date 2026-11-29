@@ -1,5 +1,6 @@
 import { Metadata } from "next";
 import { AtelierClientView } from "@/components/atelier/AtelierClientView";
+import { getCollections } from "@/lib/db";
 
 export const metadata: Metadata = {
   title: "Digital Flagship Atelier | Niraj Jewellers Ltd (Est. 1984)",
@@ -19,7 +20,8 @@ export const metadata: Metadata = {
   },
 };
 
-export default function AtelierPage() {
+export default async function AtelierPage() {
+  const pieces = await getCollections();
   const jsonLd = {
     "@context": "https://schema.org",
     "@type": "JewelryStore",
@@ -58,7 +60,7 @@ export default function AtelierPage() {
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
       />
-      <AtelierClientView />
+      <AtelierClientView initialPieces={pieces} />
     </>
   );
 }

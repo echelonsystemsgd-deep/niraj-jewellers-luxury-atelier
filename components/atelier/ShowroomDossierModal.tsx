@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useState, useEffect } from "react";
+import React, { useState, useEffect, useMemo } from "react";
 import Image from "next/image";
 import { CollectionItem } from "@/data/collections-data";
 import {
@@ -12,6 +12,7 @@ import {
   Navigation,
   Film,
   Camera,
+  Layers,
 } from "lucide-react";
 
 interface ShowroomDossierModalProps {
@@ -22,11 +23,28 @@ interface ShowroomDossierModalProps {
 
 export function ShowroomDossierModal({ isOpen, onClose, piece }: ShowroomDossierModalProps) {
   const [mediaTab, setMediaTab] = useState<"video" | "image">("video");
+  const [activeImageIndex, setActiveImageIndex] = useState<number>(0);
 
-  // Sync media tab whenever the active piece changes
+  // Collect all unique still photos/angles for this piece
+  const allImages = useMemo(() => {
+    if (!piece) return [];
+    const list: string[] = [];
+    if (piece.thumbnailUrl) list.push(piece.thumbnailUrl);
+    if (piece.galleryImages && Array.isArray(piece.galleryImages)) {
+      piece.galleryImages.forEach((img) => {
+        if (img && !list.includes(img)) list.push(img);
+      });
+    }
+    return list.length > 0 ? list : [piece.thumbnailUrl || "/images/collections/piece-still-01.jpeg"];
+  }, [piece]);
+
+  const currentImage = allImages[activeImageIndex] || allImages[0] || piece?.thumbnailUrl || "";
+
+  // Sync media tab & active angle whenever the active piece changes
   useEffect(() => {
     if (piece) {
       setMediaTab(piece.videoUrl ? "video" : "image");
+      setActiveImageIndex(0);
     }
   }, [piece]);
 
@@ -147,15 +165,46 @@ export function ShowroomDossierModal({ isOpen, onClose, piece }: ShowroomDossier
               ) : (
                 <div className="relative w-full h-full p-4 sm:p-6 flex items-center justify-center">
                   <Image
-                    src={piece.thumbnailUrl}
+                    src={currentImage}
                     alt={piece.title}
                     fill
-                    className="object-contain p-2"
+                    className="object-contain p-2 transition-all duration-300"
                     priority
                   />
                 </div>
               )}
             </div>
+
+            {/* Multi-Angle Gallery Strip (if piece has multiple angles/photos) */}
+            {allImages.length > 1 && (
+              <div className="px-3 py-2 bg-[#1A1816] border-t border-[#2C2825] flex items-center gap-2 overflow-x-auto shrink-0">
+                <span className="text-[10px] font-sans uppercase font-bold text-[#C6A75E] tracking-wider shrink-0 flex items-center gap-1">
+                  <Layers className="w-3 h-3" />
+                  <span>ANGLES ({allImages.length}):</span>
+                </span>
+                <div className="flex items-center gap-1.5">
+                  {allImages.map((img, idx) => (
+                    <button
+                      key={idx}
+                      type="button"
+                      onClick={() => {
+                        setActiveImageIndex(idx);
+                        setMediaTab("image");
+                      }}
+                      className={`relative w-9 h-9 border transition-all overflow-hidden shrink-0 cursor-pointer ${
+                        mediaTab === "image" && activeImageIndex === idx
+                          ? "border-[#C6A75E] ring-1 ring-[#C6A75E] scale-105"
+                          : "border-white/20 opacity-60 hover:opacity-100"
+                      }`}
+                      aria-label={`View angle ${idx + 1}`}
+                      title={`View angle ${idx + 1}`}
+                    >
+                      <Image src={img} alt={`Angle ${idx + 1}`} fill className="object-cover" />
+                    </button>
+                  ))}
+                </div>
+              </div>
+            )}
 
             {/* Media Bottom Status */}
             <div className="p-2.5 sm:p-3 bg-[#141416] border-t border-[#2C2825] flex items-center justify-between font-sans text-[10px] text-[#A89F91] tracking-wider uppercase shrink-0">
