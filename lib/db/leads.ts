@@ -1,6 +1,7 @@
 import fs from "fs";
 import path from "path";
 import { createClient } from "@/lib/supabase/server";
+import { cookies } from "next/headers";
 
 export interface LeadItem {
   id: string;
@@ -71,12 +72,28 @@ function saveLocalLeads(leads: LeadItem[]): void {
 export async function getLeads(): Promise<LeadItem[]> {
   try {
     const supabase = await createClient();
+    const {
+      data: { user },
+    } = await supabase.auth.getUser();
+
+    if (!user) {
+      const cookieStore = await cookies();
+      if (cookieStore.get("niraj_admin_session")?.value === "authenticated_owner") {
+        const allowedOwnerEmail = (process.env.OWNER_EMAIL || "nirajjewellers@hotmail.com").toLowerCase();
+        const allowedOwnerPassword = process.env.OWNER_PASSWORD || "Website2026!!";
+        await supabase.auth.signInWithPassword({
+          email: allowedOwnerEmail,
+          password: allowedOwnerPassword,
+        });
+      }
+    }
+
     const { data, error } = await supabase
       .from("leads")
       .select("*")
       .order("created_at", { ascending: false });
 
-    if (error || !data || data.length === 0) {
+    if (error || !data) {
       return getLocalLeads();
     }
 

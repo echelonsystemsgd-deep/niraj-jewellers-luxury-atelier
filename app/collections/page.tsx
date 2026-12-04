@@ -6,6 +6,8 @@ import { ShieldCheck, Sparkles, Scale } from "lucide-react";
 import { COLLECTIONS_DATA } from "@/data/collections-data";
 import { getCollections } from "@/lib/db";
 
+export const revalidate = 60;
+
 export const metadata: Metadata = {
   title: "Certified Atelier Collections Vault | Niraj Jewellers Ltd London",
   description:

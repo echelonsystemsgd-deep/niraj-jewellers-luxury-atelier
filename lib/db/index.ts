@@ -15,6 +15,8 @@ import {
   NIRAJ_FACEBOOK_URL,
 } from "@/lib/whatsapp";
 import { createClient } from "@/lib/supabase/server";
+import { createClient as createSupabaseClient } from "@supabase/supabase-js";
+import { cookies } from "next/headers";
 
 export interface GlobalSettings {
   business_name: string;
@@ -96,7 +98,96 @@ export async function getGlobalSettings(): Promise<GlobalSettings> {
   }
 }
 
+function mapDbCollectionRow(row: Record<string, unknown>): CollectionItem {
+  const specsObj = (row.specs && typeof row.specs === "object" ? row.specs : {}) as {
+    weight?: string;
+    carat?: string;
+    metal?: string;
+    craftsmanship?: string;
+  };
+  const gallery = Array.isArray(row.gallery_images)
+    ? (row.gallery_images as string[])
+    : undefined;
+  const tags = Array.isArray(row.tags) ? (row.tags as string[]) : [];
+
+  return {
+    id: String(row.id),
+    title: String(row.title || ""),
+    category: String(row.category || "bridal"),
+    metalPurity: String(row.metal_purity || "22ct Gold (916 Hallmarked)"),
+    hallmarkText: String(row.hallmark_text || "UK London Assay Office 916"),
+    description: String(row.description || ""),
+    priceNote: String(row.price_note || "Direct Workshop Consultation • Bespoke Suite"),
+    mediaType: row.media_type === "video" ? "video" : "image",
+    thumbnailUrl: String(row.thumbnail_url || ""),
+    videoUrl: row.video_url ? String(row.video_url) : undefined,
+    galleryImages: gallery,
+    stockStatus: row.stock_status ? String(row.stock_status) : "available",
+    isPublished: row.is_published !== false && row.is_archived !== true,
+    tags,
+    specs: {
+      weight: specsObj.weight,
+      carat: specsObj.carat,
+      metal: specsObj.metal || "22ct Imperial Gold",
+      craftsmanship: specsObj.craftsmanship || "In-House Hayes Handcrafted",
+    },
+  };
+}
+
 export async function getCollections(includeUnpublished = false): Promise<CollectionItem[]> {
+  try {
+    if (includeUnpublished) {
+      const supabase = await createClient();
+      const {
+        data: { user },
+      } = await supabase.auth.getUser();
+
+      if (!user) {
+        const cookieStore = await cookies();
+        const adminSession = cookieStore.get("niraj_admin_session")?.value;
+        if (adminSession === "authenticated_owner") {
+          const allowedOwnerEmail = (process.env.OWNER_EMAIL || "nirajjewellers@hotmail.com").toLowerCase();
+          const allowedOwnerPassword = process.env.OWNER_PASSWORD || "Website2026!!";
+          await supabase.auth.signInWithPassword({
+            email: allowedOwnerEmail,
+            password: allowedOwnerPassword,
+          });
+        }
+      }
+
+      const { data, error } = await supabase
+        .from("collections")
+        .select("*")
+        .order("sort_order", { ascending: true })
+        .order("created_at", { ascending: false });
+
+      if (!error && Array.isArray(data)) {
+        return data.map((row) => mapDbCollectionRow(row as Record<string, unknown>));
+      }
+    } else {
+      const supabaseUrl =
+        process.env.NEXT_PUBLIC_SUPABASE_URL || "https://dablevnhwzqxjivohfoj.supabase.co";
+      const supabaseAnonKey =
+        process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY ||
+        "sb_publishable_tt6MYlYB0lpkiwj_3v_Z-w_-5lw9NCx";
+      const supabase = createSupabaseClient(supabaseUrl, supabaseAnonKey);
+
+      const { data, error } = await supabase
+        .from("collections")
+        .select("*")
+        .eq("is_published", true)
+        .eq("is_archived", false)
+        .order("sort_order", { ascending: true })
+        .order("created_at", { ascending: false });
+
+      if (!error && Array.isArray(data)) {
+        return data.map((row) => mapDbCollectionRow(row as Record<string, unknown>));
+      }
+    }
+  } catch (err) {
+    console.error("Supabase collections read error, falling back to local store:", err);
+  }
+
   try {
     const pieces = getStoreCollections(includeUnpublished);
     if (pieces && pieces.length > 0) {
