@@ -9,7 +9,7 @@ import { getCollections } from "@/lib/db";
 export const metadata: Metadata = {
   title: "Certified Atelier Collections Vault | Niraj Jewellers Ltd London",
   description:
-    "Explore our complete vault of handcrafted 22ct bridal suites, certified solitaire diamond engagement rings, heavy solid gold kadas, and antique Polki heirlooms by Niraj Jewellers Ltd.",
+    "Explore our complete vault of handcrafted 22ct bridal suites, certified solitaire diamond engagement rings, natural gemstones, heavy solid gold kadas, and antique Polki heirlooms by Niraj Jewellers Ltd.",
   alternates: {
     canonical: "https://www.niraj-jewellers.co.uk/collections",
   },

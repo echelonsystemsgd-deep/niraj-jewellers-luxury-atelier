@@ -30,6 +30,7 @@ export function CollectionGrid({ items }: CollectionGridProps) {
       { id: "22ct-gold", label: "SOLID GOLD & KADAS" },
       { id: "polki-heritage", label: "POLKI & KUNDAN" },
       { id: "rings", label: "RINGS & SOLITAIRES" },
+      { id: "gemstones", label: "GEMSTONES" },
     ];
   }, [allItems.length]);
 
@@ -61,6 +62,9 @@ export function CollectionGrid({ items }: CollectionGridProps) {
         emerald: ["emerald", "zambian", "melon"],
         ruby: ["ruby", "rubies", "crimson"],
         polki: ["polki", "kundan", "jadau"],
+        gemstone: ["gemstone", "gemstones", "opal", "labradorite", "mineral", "specimen", "uncut", "emerald", "ruby", "sapphire"],
+        gemstones: ["gemstone", "gemstones", "opal", "labradorite", "mineral", "specimen", "uncut", "emerald", "ruby", "sapphire"],
+        opal: ["opal", "gemstone", "crystal"],
       };
 
       const searchTerms = [q, ...(synonyms[q] || [])];

@@ -6,7 +6,7 @@
 export interface CollectionItem {
   id: string;
   title: string;
-  category: "bridal" | "rings" | "22ct-gold" | "polki-heritage" | "featured" | string;
+  category: "bridal" | "rings" | "22ct-gold" | "polki-heritage" | "gemstones" | "featured" | string;
   metalPurity: string;
   hallmarkText: string;
   description: string;
@@ -30,7 +30,7 @@ export const COLLECTIONS_DATA: CollectionItem[] = [
   {
     "id": "piece-reel-01",
     "title": "The Natural Gemstone Carved Folio & Imperial Mineral Sculpture",
-    "category": "polki-heritage",
+    "category": "gemstones",
     "metalPurity": "Natural Mineral Specimen & 22ct Gold Mount",
     "hallmarkText": "Atelier Curated Natural Gemstone Specimen",
     "description": "Extraordinary master-carved natural iridescent labradorite folio sculpture showcasing captivating blue, gold, and green schiller luminescence.",
@@ -55,7 +55,7 @@ export const COLLECTIONS_DATA: CollectionItem[] = [
   {
     "id": "piece-reel-02",
     "title": "The Rough Uncut Fire Diamond Specimen",
-    "category": "polki-heritage",
+    "category": "gemstones",
     "metalPurity": "Natural Uncut Diamond Crystal",
     "hallmarkText": "Conflict-Free Natural Diamond Certification",
     "description": "Substantial rough uncut natural diamond crystal displaying natural octahedral growth faces, supreme transparency, and brilliant adamantine lustre.",
@@ -79,7 +79,7 @@ export const COLLECTIONS_DATA: CollectionItem[] = [
   {
     "id": "piece-reel-03",
     "title": "The Imperial 706-Carat Rough Uncut Opal Specimen",
-    "category": "polki-heritage",
+    "category": "gemstones",
     "metalPurity": "Natural Uncut Australian Fire Opal",
     "hallmarkText": "Natural Certified Gemological Specimen (706 Carats)",
     "description": "Monumental 706-carat uncut natural crystal opal exhibiting rolling broadsheet play-of-color flashes in electric neon green, gold, and deep azure.",

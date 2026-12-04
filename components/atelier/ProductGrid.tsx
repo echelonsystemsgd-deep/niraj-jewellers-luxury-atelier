@@ -136,7 +136,7 @@ export function ProductGrid({ onSelectPiece, pieces }: ProductGridProps) {
               <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
             </Link>
             <p className="text-xs font-sans text-[#78716C] leading-relaxed">
-              Explore our full collection of 22ct bridal suites, Polki Kundan chokers, solid gold kadas, and certified diamond rings.
+              Explore our full collection of 22ct bridal suites, Polki Kundan chokers, natural gemstones, solid gold kadas, and certified diamond rings.
             </p>
           </div>
         </div>

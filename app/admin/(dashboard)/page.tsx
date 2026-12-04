@@ -33,6 +33,7 @@ export default async function AdminVaultPage({ searchParams }: AdminVaultPagePro
     { id: "22ct-gold", label: "22ct Gold" },
     { id: "rings", label: "Diamond Rings" },
     { id: "polki-heritage", label: "Polki Heirlooms" },
+    { id: "gemstones", label: "Gemstones" },
     { id: "featured", label: "Featured" },
   ];
 
@@ -90,7 +91,7 @@ export default async function AdminVaultPage({ searchParams }: AdminVaultPagePro
             Live
           </span>
           <span className="font-serif text-base font-bold text-emerald-700 block mt-0.5">
-            {allPieces.length}
+            {allPieces.filter((p) => p.isPublished !== false).length}
           </span>
         </div>
         <div className="border-l border-[#E7E2DA] px-1">
@@ -126,7 +127,7 @@ export default async function AdminVaultPage({ searchParams }: AdminVaultPagePro
             Live in Showroom
           </span>
           <span className="font-serif text-2xl font-bold text-emerald-800 mt-0.5 block">
-            {allPieces.length}
+            {allPieces.filter((p) => p.isPublished !== false).length}
           </span>
         </div>
         <div className="p-3.5 bg-white border border-[#E7E2DA] rounded-xl shadow-xs">
@@ -221,9 +222,15 @@ export default async function AdminVaultPage({ searchParams }: AdminVaultPagePro
               </div>
 
               <div className="absolute top-2.5 right-2.5">
-                <span className="px-2 py-0.5 rounded-full bg-emerald-50 text-emerald-800 border border-emerald-200 text-[10px] font-bold shadow-sm">
-                  ✓ Live
-                </span>
+                {piece.isPublished === false ? (
+                  <span className="px-2 py-0.5 rounded-full bg-amber-50 text-amber-800 border border-amber-200 text-[10px] font-bold shadow-sm">
+                    Archived
+                  </span>
+                ) : (
+                  <span className="px-2 py-0.5 rounded-full bg-emerald-50 text-emerald-800 border border-emerald-200 text-[10px] font-bold shadow-sm">
+                    ✓ Live
+                  </span>
+                )}
               </div>
             </div>
 

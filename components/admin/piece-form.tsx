@@ -8,6 +8,7 @@ import {
   ArrowLeft,
   Save,
   Check,
+  Archive,
   Trash2,
   Sparkles,
   Upload,
@@ -28,6 +29,7 @@ import {
   updatePieceAction,
   createPieceAction,
   deletePieceAction,
+  permanentlyDeletePieceAction,
   PiecePayload,
 } from "@/app/admin/actions";
 import { ShowroomDossierModal } from "@/components/atelier/ShowroomDossierModal";
@@ -47,6 +49,7 @@ const PRESET_CATEGORIES = [
   { value: "22ct-gold", label: "22ct Gold & Kadas" },
   { value: "rings", label: "Diamond Rings & CAD" },
   { value: "polki-heritage", label: "Polki & Antique Heirlooms" },
+  { value: "gemstones", label: "Gemstones & Loose Stones" },
   { value: "bangles-kadas", label: "Bangles & Kadas" },
   { value: "mangalsutra", label: "Sacred Mangalsutras" },
   { value: "necklaces", label: "Necklaces & Chokers" },
@@ -62,6 +65,7 @@ const PRESET_METALS = [
   "24ct Pure Bullion Gold (999.9)",
   "18ct Yellow Gold (750)",
   "14ct White & Rose Gold (585)",
+  "Natural Gemstone Specimen",
   "custom",
 ];
 
@@ -95,6 +99,7 @@ const QUICK_TAG_PRESETS = [
   "London Assay",
   "In-House Hayes",
   "Bespoke Atelier",
+  "Natural Gemstone",
   "Uncut Polki",
   "Zambian Emeralds",
   "Basra Pearls",
@@ -477,7 +482,7 @@ export function PieceForm({ initialData, isNew = false }: PieceFormProps) {
   const handleDelete = async () => {
     if (
       !confirm(
-        `Are you sure you want to remove "${formData.title}" from the showroom? (It will be archived safely and can be restored anytime).`
+        `Are you sure you want to archive "${formData.title}"? It will be hidden from the public website, but kept safely in the admin dashboard.`
       )
     ) {
       return;
@@ -485,10 +490,42 @@ export function PieceForm({ initialData, isNew = false }: PieceFormProps) {
 
     setLoading(true);
     try {
-      await deletePieceAction(formData.id);
+      const res = await deletePieceAction(formData.id);
+      if (res && "error" in res && res.error) {
+        setErrorMessage(res.error);
+        setLoading(false);
+        return;
+      }
       router.push("/admin");
+      router.refresh();
     } catch (err: unknown) {
-      const msg = err instanceof Error ? err.message : "Failed to delete.";
+      const msg = err instanceof Error ? err.message : "Failed to archive piece.";
+      setErrorMessage(msg);
+      setLoading(false);
+    }
+  };
+
+  const handlePermanentDelete = async () => {
+    if (
+      !confirm(
+        `PERMANENTLY DELETE "${formData.title}"?\n\nThis will completely remove the piece from BOTH the live website and the admin dashboard. This action cannot be undone.`
+      )
+    ) {
+      return;
+    }
+
+    setLoading(true);
+    try {
+      const res = await permanentlyDeletePieceAction(formData.id);
+      if (res && "error" in res && res.error) {
+        setErrorMessage(res.error);
+        setLoading(false);
+        return;
+      }
+      router.push("/admin");
+      router.refresh();
+    } catch (err: unknown) {
+      const msg = err instanceof Error ? err.message : "Failed to permanently delete piece.";
       setErrorMessage(msg);
       setLoading(false);
     }
@@ -1250,23 +1287,44 @@ export function PieceForm({ initialData, isNew = false }: PieceFormProps) {
             </label>
           </div>
 
-          {/* Delete Danger Zone */}
+          {/* Archive & Permanent Delete Danger Zone */}
           {!isNew && (
-            <div className="p-5 bg-red-50/50 border border-red-200 rounded-2xl space-y-3">
-              <h3 className="text-xs font-bold uppercase tracking-wider text-red-800">
-                Archive Piece
-              </h3>
-              <p className="text-[11px] text-red-700 leading-relaxed">
-                Removes this piece from public view. The item is safely preserved in the database archive.
-              </p>
-              <button
-                type="button"
-                onClick={handleDelete}
-                className="w-full py-2.5 rounded-xl border border-red-300 bg-white text-red-600 hover:bg-red-50 text-xs font-semibold transition-colors flex items-center justify-center gap-1.5"
-              >
-                <Trash2 className="w-3.5 h-3.5" />
-                <span>Archive Piece</span>
-              </button>
+            <div className="p-5 bg-red-50/50 border border-red-200 rounded-2xl space-y-4">
+              <div className="space-y-2.5">
+                <h3 className="text-xs font-bold uppercase tracking-wider text-amber-900">
+                  Archive Piece
+                </h3>
+                <p className="text-[11px] text-[#5A5960] leading-relaxed">
+                  Hides this piece from public view while keeping it preserved in the admin dashboard archive.
+                </p>
+                <button
+                  type="button"
+                  disabled={loading}
+                  onClick={handleDelete}
+                  className="w-full py-2.5 rounded-xl border border-amber-300 bg-white text-amber-800 hover:bg-amber-50 disabled:opacity-50 text-xs font-semibold transition-colors flex items-center justify-center gap-1.5 cursor-pointer"
+                >
+                  <Archive className="w-3.5 h-3.5" />
+                  <span>Archive Piece</span>
+                </button>
+              </div>
+
+              <div className="pt-4 border-t border-red-200/80 space-y-2.5">
+                <h3 className="text-xs font-bold uppercase tracking-wider text-red-800">
+                  Delete Piece Permanently
+                </h3>
+                <p className="text-[11px] text-red-700 leading-relaxed">
+                  Permanently removes this piece from both the live website and the admin dashboard. This cannot be undone.
+                </p>
+                <button
+                  type="button"
+                  disabled={loading}
+                  onClick={handlePermanentDelete}
+                  className="w-full py-2.5 rounded-xl bg-red-600 hover:bg-red-700 disabled:opacity-50 text-white text-xs font-semibold transition-colors flex items-center justify-center gap-1.5 shadow-xs cursor-pointer"
+                >
+                  <Trash2 className="w-3.5 h-3.5" />
+                  <span>Delete Piece</span>
+                </button>
+              </div>
             </div>
           )}
         </div>

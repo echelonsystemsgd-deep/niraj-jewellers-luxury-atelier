@@ -98,7 +98,19 @@ export function deleteStorePiece(id: string): { success: boolean; error?: string
     }
     return { success: true };
   } catch (err) {
-    const msg = err instanceof Error ? err.message : "Failed to delete piece from store";
+    const msg = err instanceof Error ? err.message : "Failed to archive piece in store";
+    return { success: false, error: msg };
+  }
+}
+
+export function permanentlyDeleteStorePiece(id: string): { success: boolean; error?: string } {
+  try {
+    const pieces = getStoreCollections(true);
+    const remaining = pieces.filter((p) => p.id !== id);
+    fs.writeFileSync(STORE_PATH, JSON.stringify(remaining, null, 2), "utf8");
+    return { success: true };
+  } catch (err) {
+    const msg = err instanceof Error ? err.message : "Failed to permanently delete piece from store";
     return { success: false, error: msg };
   }
 }

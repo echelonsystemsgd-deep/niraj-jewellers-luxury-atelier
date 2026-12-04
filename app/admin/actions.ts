@@ -4,7 +4,7 @@ import { createClient } from "@/lib/supabase/server";
 import { revalidatePath } from "next/cache";
 import { redirect } from "next/navigation";
 import { cookies } from "next/headers";
-import { saveStorePiece, deleteStorePiece } from "@/lib/db/vault-store";
+import { saveStorePiece, deleteStorePiece, permanentlyDeleteStorePiece } from "@/lib/db/vault-store";
 
 /**
  * Server-side security check.
@@ -314,17 +314,57 @@ export async function createPieceAction(payload: PiecePayload) {
 }
 
 export async function deletePieceAction(id: string) {
-  const { supabase, user } = await requireAdminUser();
+  const { supabase } = await requireAdminUser();
 
-  // 1. Delete or archive from local vault store
-  deleteStorePiece(id);
+  // 1. Soft archive from local vault store (hides from public site, keeps in admin)
+  const storeRes = deleteStorePiece(id);
+  if (!storeRes.success) {
+    return { error: storeRes.error || "Failed to archive piece." };
+  }
 
-  // 2. Soft archive in Supabase so pieces are never irreversibly wiped
+  // 2. Soft archive in Supabase so pieces are safely preserved
   try {
     await supabase
       .from("collections")
       .update({ is_archived: true, is_published: false, updated_at: new Date().toISOString() })
       .eq("id", id);
+  } catch {
+    // Non-fatal
+  }
+
+  revalidatePath("/");
+  revalidatePath("/atelier");
+  revalidatePath("/collections");
+  revalidatePath("/admin");
+
+  return { success: true };
+}
+
+export async function permanentlyDeletePieceAction(id: string) {
+  const { supabase, user } = await requireAdminUser();
+
+  // 1. Permanently remove from local vault store (removes from site AND admin dashboard)
+  const storeRes = permanentlyDeleteStorePiece(id);
+  if (!storeRes.success) {
+    return { error: storeRes.error || "Failed to permanently delete piece." };
+  }
+
+  // 2. Permanently remove from Supabase
+  try {
+    await supabase.from("collections").delete().eq("id", id);
+  } catch {
+    // Non-fatal if Supabase is offline or unseeded
+  }
+
+  // 3. Best-effort audit log
+  try {
+    await supabase.from("audit_logs").insert({
+      user_email: user.email || "staff",
+      action: "DELETE",
+      entity_type: "collection",
+      entity_id: id,
+      diff_json: { permanent_delete: true },
+    });
   } catch {
     // Non-fatal
   }
