@@ -13,26 +13,19 @@ const STORE_PATH = path.join(process.cwd(), "data", "collections-store.json");
 export function getStoreCollections(includeUnpublished = false): CollectionItem[] {
   try {
     if (!fs.existsSync(STORE_PATH)) {
-      fs.writeFileSync(STORE_PATH, JSON.stringify(COLLECTIONS_DATA, null, 2), "utf8");
-      return includeUnpublished
-        ? COLLECTIONS_DATA
-        : COLLECTIONS_DATA.filter((p) => p.isPublished !== false);
+      return [];
     }
     const raw = fs.readFileSync(STORE_PATH, "utf8");
     const items = JSON.parse(raw) as CollectionItem[];
-    if (!Array.isArray(items) || items.length === 0) {
-      return includeUnpublished
-        ? COLLECTIONS_DATA
-        : COLLECTIONS_DATA.filter((p) => p.isPublished !== false);
+    if (!Array.isArray(items)) {
+      return [];
     }
     return includeUnpublished
       ? items
       : items.filter((p) => p.isPublished !== false);
   } catch (err) {
-    console.error("Failed to read collections store, falling back to static collections data:", err);
-    return includeUnpublished
-      ? COLLECTIONS_DATA
-      : COLLECTIONS_DATA.filter((p) => p.isPublished !== false);
+    console.error("Failed to read collections store:", err);
+    return [];
   }
 }
 

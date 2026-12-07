@@ -20,7 +20,7 @@ interface AtelierClientViewProps {
 }
 
 export function AtelierClientView({ initialPieces }: AtelierClientViewProps = {}) {
-  const pieces = initialPieces && initialPieces.length > 0 ? initialPieces : COLLECTIONS_DATA;
+  const pieces = initialPieces || [];
   const [selectedPiece, setSelectedPiece] = useState<CollectionItem | null>(null);
   const [isModalOpen, setIsModalOpen] = useState(false);
 
@@ -29,6 +29,7 @@ export function AtelierClientView({ initialPieces }: AtelierClientViewProps = {}
       pieces.find(
         (p) => p.id === pieceId || p.title.toLowerCase().includes(pieceId.toLowerCase())
       ) || pieces[0];
+    if (!found) return;
     setSelectedPiece(found);
     setIsModalOpen(true);
   };

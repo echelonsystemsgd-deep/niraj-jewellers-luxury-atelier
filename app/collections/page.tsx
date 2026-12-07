@@ -40,7 +40,7 @@ export const metadata: Metadata = {
 
 export default async function CollectionsPage() {
   const collections = await getCollections();
-  const allVaultItems = collections && collections.length > 0 ? collections : COLLECTIONS_DATA;
+  const allVaultItems = collections || [];
 
   const collectionsJsonLd = {
     "@context": "https://schema.org",

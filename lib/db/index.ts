@@ -189,16 +189,11 @@ export async function getCollections(includeUnpublished = false): Promise<Collec
   }
 
   try {
-    const pieces = getStoreCollections(includeUnpublished);
-    if (pieces && pieces.length > 0) {
-      return pieces;
-    }
+    return getStoreCollections(includeUnpublished);
   } catch (err) {
     console.error("Vault store read error:", err);
   }
-  return includeUnpublished
-    ? COLLECTIONS_DATA
-    : COLLECTIONS_DATA.filter((p) => p.isPublished !== false);
+  return [];
 }
 
 export async function getReviews(): Promise<ReviewItem[]> {

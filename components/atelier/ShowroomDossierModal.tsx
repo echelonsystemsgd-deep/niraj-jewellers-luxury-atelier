@@ -35,7 +35,7 @@ export function ShowroomDossierModal({ isOpen, onClose, piece }: ShowroomDossier
         if (img && !list.includes(img)) list.push(img);
       });
     }
-    return list.length > 0 ? list : [piece.thumbnailUrl || "/images/collections/piece-still-01.jpeg"];
+    return list;
   }, [piece]);
 
   const currentImage = allImages[activeImageIndex] || allImages[0] || piece?.thumbnailUrl || "";
@@ -162,15 +162,21 @@ export function ShowroomDossierModal({ isOpen, onClose, piece }: ShowroomDossier
                   controls
                   className="w-full h-full object-contain"
                 />
-              ) : (
+              ) : currentImage ? (
                 <div className="relative w-full h-full p-4 sm:p-6 flex items-center justify-center">
                   <Image
                     src={currentImage}
                     alt={piece.title}
                     fill
+                    unoptimized
                     className="object-contain p-2 transition-all duration-300"
                     priority
                   />
+                </div>
+              ) : (
+                <div className="flex flex-col items-center justify-center text-[#A89F91] p-6 text-center">
+                  <Camera className="w-8 h-8 mb-2 text-[#C6A75E]" />
+                  <span className="text-xs font-sans uppercase tracking-wider">Photo Pending</span>
                 </div>
               )}
             </div>
@@ -199,7 +205,7 @@ export function ShowroomDossierModal({ isOpen, onClose, piece }: ShowroomDossier
                       aria-label={`View angle ${idx + 1}`}
                       title={`View angle ${idx + 1}`}
                     >
-                      <Image src={img} alt={`Angle ${idx + 1}`} fill className="object-cover" />
+                      <Image src={img} alt={`Angle ${idx + 1}`} fill unoptimized className="object-cover" />
                     </button>
                   ))}
                 </div>
@@ -229,12 +235,17 @@ export function ShowroomDossierModal({ isOpen, onClose, piece }: ShowroomDossier
                 </h2>
                 <div className="font-sans text-xs text-[#7A705E] mt-1.5 tracking-wider flex flex-wrap items-center gap-2">
                   {piece.specs.weight && (
-                    <span>MASS: <strong className="text-[#141416]">{piece.specs.weight}</strong></span>
+                    <>
+                      <span>MASS: <strong className="text-[#141416]">{piece.specs.weight}</strong></span>
+                      <span>·</span>
+                    </>
                   )}
                   {piece.specs.carat && (
-                    <span>CARAT: <strong className="text-[#141416]">{piece.specs.carat}</strong></span>
+                    <>
+                      <span>CARAT: <strong className="text-[#141416]">{piece.specs.carat}</strong></span>
+                      <span>·</span>
+                    </>
                   )}
-                  <span>·</span>
                   <span>{piece.metalPurity}</span>
                 </div>
               </div>
