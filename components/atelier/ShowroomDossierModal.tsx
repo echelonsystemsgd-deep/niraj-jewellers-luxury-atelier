@@ -13,6 +13,10 @@ import {
   Film,
   Camera,
   Layers,
+  ChevronLeft,
+  ChevronRight,
+  ZoomIn,
+  ZoomOut,
 } from "lucide-react";
 
 interface ShowroomDossierModalProps {
@@ -24,6 +28,7 @@ interface ShowroomDossierModalProps {
 export function ShowroomDossierModal({ isOpen, onClose, piece }: ShowroomDossierModalProps) {
   const [mediaTab, setMediaTab] = useState<"video" | "image">("video");
   const [activeImageIndex, setActiveImageIndex] = useState<number>(0);
+  const [isZoomed, setIsZoomed] = useState<boolean>(false);
 
   // Collect all unique still photos/angles for this piece
   const allImages = useMemo(() => {
@@ -45,6 +50,7 @@ export function ShowroomDossierModal({ isOpen, onClose, piece }: ShowroomDossier
     if (piece) {
       setMediaTab(piece.videoUrl ? "video" : "image");
       setActiveImageIndex(0);
+      setIsZoomed(false);
     }
   }, [piece]);
 
@@ -60,6 +66,14 @@ export function ShowroomDossierModal({ isOpen, onClose, piece }: ShowroomDossier
 
       const handleKeyDown = (e: KeyboardEvent) => {
         if (e.key === "Escape") onClose();
+        if (e.key === "ArrowRight" && allImages.length > 1) {
+          setActiveImageIndex((prev) => (prev + 1) % allImages.length);
+          setMediaTab("image");
+        }
+        if (e.key === "ArrowLeft" && allImages.length > 1) {
+          setActiveImageIndex((prev) => (prev - 1 + allImages.length) % allImages.length);
+          setMediaTab("image");
+        }
       };
       window.addEventListener("keydown", handleKeyDown);
 
@@ -73,7 +87,7 @@ export function ShowroomDossierModal({ isOpen, onClose, piece }: ShowroomDossier
         window.scrollTo(0, scrollY);
       };
     }
-  }, [isOpen, onClose]);
+  }, [isOpen, onClose, allImages.length]);
 
   if (!isOpen || !piece) return null;
 
@@ -148,31 +162,95 @@ export function ShowroomDossierModal({ isOpen, onClose, piece }: ShowroomDossier
               </div>
             )}
 
-            {/* Visual Media Canvas (Proper Aspect Ratio, No Overflow) */}
-            <div className="w-full h-[260px] sm:h-[320px] lg:h-[480px] flex items-center justify-center relative bg-[#0E0D0C] overflow-hidden">
+            {/* Visual Media Canvas (Adaptive Luxury Framing for Portrait, Square & Landscape Photos) */}
+            <div className="w-full h-[320px] sm:h-[400px] lg:h-[520px] flex items-center justify-center relative bg-[#12100E] overflow-hidden select-none">
               {mediaTab === "video" && piece.videoUrl ? (
                 <video
                   key={piece.videoUrl}
                   src={piece.videoUrl}
-                  poster={piece.thumbnailUrl}
+                  poster={piece.thumbnailUrl || undefined}
                   autoPlay
                   loop
                   muted
                   playsInline
                   controls
-                  className="w-full h-full object-contain"
+                  className="w-full h-full object-contain bg-[#0E0D0C]"
                 />
               ) : currentImage ? (
-                <div className="relative w-full h-full p-4 sm:p-6 flex items-center justify-center">
-                  <Image
+                <>
+                  {/* Soft ambient blurred fill so portrait & landscape photos never sit in harsh black bars */}
+                  <img
                     src={currentImage}
-                    alt={piece.title}
-                    fill
-                    unoptimized
-                    className="object-contain p-2 transition-all duration-300"
-                    priority
+                    alt=""
+                    aria-hidden="true"
+                    className="absolute inset-0 w-full h-full object-cover scale-110 blur-2xl opacity-30 pointer-events-none"
                   />
-                </div>
+                  <div className="absolute inset-0 bg-gradient-to-b from-black/25 via-transparent to-black/35 pointer-events-none" />
+
+                  {/* Crisp Full-Resolution Product Image (Zero Cropping, Optional 1-Click Zoom) */}
+                  <div
+                    onClick={() => setIsZoomed((z) => !z)}
+                    className={`relative z-[1] w-full h-full flex items-center justify-center p-2 sm:p-3 transition-transform duration-300 ${
+                      isZoomed ? "cursor-zoom-out" : "cursor-zoom-in"
+                    }`}
+                  >
+                    <img
+                      src={currentImage}
+                      alt={piece.title}
+                      className={`max-w-full max-h-full rounded-sm shadow-2xl transition-transform duration-300 ${
+                        isZoomed ? "scale-150 object-contain" : "w-full h-full object-contain"
+                      }`}
+                    />
+                  </div>
+
+                  {/* Top-Right Zoom Toggle */}
+                  <button
+                    type="button"
+                    onClick={() => setIsZoomed((z) => !z)}
+                    className="absolute top-3 right-3 z-10 px-2.5 py-1.5 bg-black/70 hover:bg-black/90 text-white border border-white/20 text-[10px] font-sans uppercase tracking-wider font-semibold flex items-center gap-1.5 backdrop-blur-sm transition-colors cursor-pointer"
+                    aria-label={isZoomed ? "Zoom out" : "Zoom in to inspect detail"}
+                  >
+                    {isZoomed ? (
+                      <>
+                        <ZoomOut className="w-3.5 h-3.5 text-[#C6A75E]" />
+                        <span>FIT</span>
+                      </>
+                    ) : (
+                      <>
+                        <ZoomIn className="w-3.5 h-3.5 text-[#C6A75E]" />
+                        <span>ZOOM</span>
+                      </>
+                    )}
+                  </button>
+
+                  {/* Left/Right Angle Navigation Arrows (When piece has multiple photos) */}
+                  {allImages.length > 1 && (
+                    <>
+                      <button
+                        type="button"
+                        onClick={() => {
+                          setActiveImageIndex((prev) => (prev - 1 + allImages.length) % allImages.length);
+                          setIsZoomed(false);
+                        }}
+                        className="absolute left-3 top-1/2 -translate-y-1/2 z-10 w-9 h-9 rounded-full bg-black/70 hover:bg-[#C6A75E] text-white hover:text-[#141416] border border-white/25 flex items-center justify-center backdrop-blur-sm transition-colors cursor-pointer"
+                        aria-label="Previous angle"
+                      >
+                        <ChevronLeft className="w-5 h-5" />
+                      </button>
+                      <button
+                        type="button"
+                        onClick={() => {
+                          setActiveImageIndex((prev) => (prev + 1) % allImages.length);
+                          setIsZoomed(false);
+                        }}
+                        className="absolute right-3 top-1/2 -translate-y-1/2 z-10 w-9 h-9 rounded-full bg-black/70 hover:bg-[#C6A75E] text-white hover:text-[#141416] border border-white/25 flex items-center justify-center backdrop-blur-sm transition-colors cursor-pointer"
+                        aria-label="Next angle"
+                      >
+                        <ChevronRight className="w-5 h-5" />
+                      </button>
+                    </>
+                  )}
+                </>
               ) : (
                 <div className="flex flex-col items-center justify-center text-[#A89F91] p-6 text-center">
                   <Camera className="w-8 h-8 mb-2 text-[#C6A75E]" />
@@ -183,12 +261,12 @@ export function ShowroomDossierModal({ isOpen, onClose, piece }: ShowroomDossier
 
             {/* Multi-Angle Gallery Strip (if piece has multiple angles/photos) */}
             {allImages.length > 1 && (
-              <div className="px-3 py-2 bg-[#1A1816] border-t border-[#2C2825] flex items-center gap-2 overflow-x-auto shrink-0">
+              <div className="px-3.5 py-2.5 bg-[#1A1816] border-t border-[#2C2825] flex items-center gap-2.5 overflow-x-auto shrink-0">
                 <span className="text-[10px] font-sans uppercase font-bold text-[#C6A75E] tracking-wider shrink-0 flex items-center gap-1">
                   <Layers className="w-3 h-3" />
                   <span>ANGLES ({allImages.length}):</span>
                 </span>
-                <div className="flex items-center gap-1.5">
+                <div className="flex items-center gap-2">
                   {allImages.map((img, idx) => (
                     <button
                       key={idx}
@@ -196,11 +274,12 @@ export function ShowroomDossierModal({ isOpen, onClose, piece }: ShowroomDossier
                       onClick={() => {
                         setActiveImageIndex(idx);
                         setMediaTab("image");
+                        setIsZoomed(false);
                       }}
-                      className={`relative w-9 h-9 border transition-all overflow-hidden shrink-0 cursor-pointer ${
+                      className={`relative w-12 h-12 sm:w-14 sm:h-14 border-2 transition-all overflow-hidden shrink-0 cursor-pointer bg-[#0E0D0C] ${
                         mediaTab === "image" && activeImageIndex === idx
                           ? "border-[#C6A75E] ring-1 ring-[#C6A75E] scale-105"
-                          : "border-white/20 opacity-60 hover:opacity-100"
+                          : "border-white/20 opacity-65 hover:opacity-100"
                       }`}
                       aria-label={`View angle ${idx + 1}`}
                       title={`View angle ${idx + 1}`}

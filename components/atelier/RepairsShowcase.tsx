@@ -14,7 +14,7 @@ export function RepairsShowcase() {
       description:
         "Micro-pulse laser welding joins 22ct gold, 18ct white gold, and dense platinum without heating gemstones. Exact sizing bore calibrated under microscope magnification.",
       badge: "Same-Day Speed",
-      image: "/images/collections/piece-still-29.jpeg",
+      image: "/Products/Ball%20screw%20fitted%20Kangan%20-%20design%201.jpeg",
     },
     {
       title: "Diamond Claw Retipping & Setting",
@@ -23,7 +23,7 @@ export function RepairsShowcase() {
       description:
         "Strengthening worn prongs and loose diamond claws on vintage bridal suites and solitaire rings. Precision metal buildup prevents precious stone loss.",
       badge: "Lifetime Security",
-      image: "/images/collections/piece-still-30.jpeg",
+      image: "/Products/Heavy%20weight%206%20bangles%202%20Kara%20handmade%20Indian%20filigree%20blow%20torch%20finish.jpeg",
     },
     {
       title: "Ultrasonic Steam Cleaning & Carat Testing",

@@ -200,6 +200,16 @@ export default async function AdminVaultPage({ searchParams }: AdminVaultPagePro
                   sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
                   className="object-cover group-hover:scale-105 transition-transform duration-500"
                 />
+              ) : piece.videoUrl ? (
+                <video
+                  src={piece.videoUrl}
+                  autoPlay
+                  loop
+                  muted
+                  playsInline
+                  preload="metadata"
+                  className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+                />
               ) : (
                 <div className="absolute inset-0 bg-gradient-to-br from-[#1C1A17] via-[#2A2620] to-[#141416] flex flex-col items-center justify-center p-4 text-center">
                   <div className="w-10 h-10 rounded-xl bg-white/5 border border-[#D4AF37]/40 flex items-center justify-center mb-1 text-[#D4AF37]">

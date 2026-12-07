@@ -26,11 +26,17 @@ import { logoutAction } from "@/app/admin/actions";
 
 interface AdminSidebarProps {
   userEmail: string;
+  vaultCount?: number;
   isMobileDrawer?: boolean;
   onClose?: () => void;
 }
 
-export function AdminSidebar({ userEmail, isMobileDrawer = false, onClose }: AdminSidebarProps) {
+export function AdminSidebar({
+  userEmail,
+  vaultCount = 0,
+  isMobileDrawer = false,
+  onClose,
+}: AdminSidebarProps) {
   const pathname = usePathname();
 
   const navGroups = [
@@ -41,7 +47,7 @@ export function AdminSidebar({ userEmail, isMobileDrawer = false, onClose }: Adm
           label: "Vault Pieces",
           href: "/admin",
           icon: Gem,
-          badge: "144",
+          badge: String(vaultCount),
           exact: true,
         },
         {

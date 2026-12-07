@@ -9,10 +9,11 @@ import { AdminMobileDock } from "@/components/admin/admin-mobile-dock";
 
 interface AdminShellProps {
   userEmail: string;
+  vaultCount: number;
   children: React.ReactNode;
 }
 
-export function AdminShell({ userEmail, children }: AdminShellProps) {
+export function AdminShell({ userEmail, vaultCount, children }: AdminShellProps) {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
 
   // Background body scroll lock: Ensures the background site CANNOT move or scroll when the sidebar drawer is open
@@ -36,7 +37,7 @@ export function AdminShell({ userEmail, children }: AdminShellProps) {
   return (
     <div className="min-h-screen w-full max-w-full overflow-x-hidden bg-[#FAF8F5] text-[#141416] flex flex-col md:flex-row md:items-start selection:bg-gold-200">
       {/* 1. DESKTOP PERMANENT SIDEBAR (md: >= 768px, pinned sticky viewport) */}
-      <AdminSidebar userEmail={userEmail} />
+      <AdminSidebar userEmail={userEmail} vaultCount={vaultCount} />
 
       {/* 2. MOBILE SLIDE-OUT DRAWER SIDEBAR (< 768px, z-[70] covers dock, background frozen) */}
       {mobileMenuOpen && (
@@ -52,6 +53,7 @@ export function AdminShell({ userEmail, children }: AdminShellProps) {
           <div className="relative z-[70] h-full flex animate-in slide-in-from-left duration-200">
             <AdminSidebar
               userEmail={userEmail}
+              vaultCount={vaultCount}
               isMobileDrawer={true}
               onClose={() => setMobileMenuOpen(false)}
             />

@@ -3,6 +3,7 @@ import { redirect } from "next/navigation";
 import { cookies } from "next/headers";
 import { createClient } from "@/lib/supabase/server";
 import { AdminShell } from "@/components/admin/admin-shell";
+import { getCollections } from "@/lib/db";
 
 export const metadata: Metadata = {
   title: "Atelier Dashboard | Niraj Jewellers Ltd",
@@ -31,6 +32,11 @@ export default async function AdminDashboardLayout({
   }
 
   const activeEmail = user?.email || "nirajjewellers@hotmail.com";
+  const allPieces = await getCollections(true);
 
-  return <AdminShell userEmail={activeEmail}>{children}</AdminShell>;
+  return (
+    <AdminShell userEmail={activeEmail} vaultCount={allPieces.length}>
+      {children}
+    </AdminShell>
+  );
 }
