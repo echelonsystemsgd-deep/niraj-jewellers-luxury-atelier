@@ -206,7 +206,7 @@ export default function AboutPage() {
                   href="/collections"
                   className="px-6 py-3.5 bg-[#141416] hover:bg-[#C6A75E] text-[#FAF9F5] hover:text-[#141416] font-sans text-xs tracking-wider uppercase font-semibold flex items-center justify-center gap-2 transition-all shadow-xs min-h-[44px] group"
                 >
-                  <span>EXPLORE 144-PIECE VAULT</span>
+                  <span>EXPLORE SHOWROOM VAULT</span>
                   <ArrowRight className="w-3.5 h-3.5 group-hover:translate-x-1 transition-transform" />
                 </Link>
               </div>

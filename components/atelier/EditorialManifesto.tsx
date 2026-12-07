@@ -84,7 +84,7 @@ export function EditorialManifesto() {
               </div>
               <div>
                 <p className="font-serif text-2xl text-[#141416]">100% Solid</p>
-                <p className="text-xs text-[#7A705E] font-sans">Zero Hollow Stamping</p>
+                <p className="text-xs text-[#7A705E] font-sans">In-House Craftsmanship</p>
               </div>
               <div>
                 <p className="font-serif text-2xl text-[#141416]">London Assay</p>

@@ -35,7 +35,7 @@ export function ProductGrid({ onSelectPiece, pieces }: ProductGridProps) {
             </h2>
           </div>
           <p className="font-sans text-xs sm:text-sm text-[#57534E] max-w-md leading-relaxed">
-            Recorded directly from our Hayes goldsmith bench. Three signature solid-cast creations engineered with zero hollow stamping, fully hallmarked by the UK London Assay Office.
+            Photographed directly from our Hayes showroom vault. Three signature 22ct gold creations, officially hallmarked by the UK London Assay Office.
           </p>
         </div>
 
@@ -43,7 +43,7 @@ export function ProductGrid({ onSelectPiece, pieces }: ProductGridProps) {
         {featuredPieces.length > 0 ? (
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 border-t border-l border-[#E7E2DA]">
             {featuredPieces.map((item, index) => {
-              const massText = item.specs.weight || "Solid Cast";
+              const massText = item.specs.weight || "22ct Hallmarked";
               return (
                 <article
                   key={item.id}
@@ -147,7 +147,7 @@ export function ProductGrid({ onSelectPiece, pieces }: ProductGridProps) {
               <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
             </Link>
             <p className="text-xs font-sans text-[#78716C] leading-relaxed">
-              Explore our full collection of 22ct bridal suites, Polki Kundan chokers, natural gemstones, solid gold kadas, and certified diamond rings.
+              Explore our full collection of 22ct gold karas, kangans, bangles, bridal necklace sets, earrings, and bespoke commissions.
             </p>
           </div>
         </div>

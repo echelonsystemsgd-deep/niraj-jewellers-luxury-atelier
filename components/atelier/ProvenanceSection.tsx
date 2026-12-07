@@ -23,7 +23,7 @@ export function ProvenanceSection({ onOpenBooking }: ProvenanceSectionProps) {
       eyebrow: "SOLID PURITY",
       title: "Authentic 22ct Gold & London Hallmarks",
       description:
-        "We pour solid, weighted gold with zero hollow shortcuts. Every piece carries the official London Assay Leopard's Head stamp guaranteeing 91.6% virgin purity.",
+        "Every piece is crafted to exacting weight and balance, carrying the official London Assay Leopard's Head stamp guaranteeing 91.6% virgin purity.",
       highlight: "London Assay Stamped",
     },
     {

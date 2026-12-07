@@ -297,7 +297,7 @@ export function ShowroomDossierModal({ isOpen, onClose, piece }: ShowroomDossier
                 <ShieldCheck className="w-3.5 h-3.5 shrink-0" />
                 <span className="truncate">{piece.hallmarkText || "London Assay Leopard's Head Stamped"}</span>
               </span>
-              <span className="hidden sm:inline shrink-0 font-medium">100% SOLID GOLD</span>
+              <span className="hidden sm:inline shrink-0 font-medium">UK ASSAY HALLMARKED</span>
             </div>
           </div>
 

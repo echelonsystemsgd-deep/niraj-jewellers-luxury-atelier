@@ -42,7 +42,7 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     title: "Niraj Jewellers Ltd | Master Goldsmith Atelier & 22ct Bridal Flagship Hayes London",
     description:
-      "Official digital flagship for Niraj Jewellers Ltd (Est. 1984). Explore our curated 144-piece 22ct Royal Gold vault, handcrafted bridal chokers, same-day workshop repairs, and Hayes showroom.",
+      "Official digital flagship for Niraj Jewellers Ltd (Est. 1984). Explore our curated 22ct Royal Gold showroom vault, handcrafted bridal jewellery, same-day workshop repairs, and Hayes showroom.",
     site: "@nirajjewellers",
     creator: "@nirajjewellers",
     images: [

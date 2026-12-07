@@ -120,7 +120,7 @@ export default async function CollectionsPage() {
               </h1>
 
               <p className="font-sans text-xs sm:text-sm md:text-base text-[#57534E] leading-relaxed max-w-2xl mx-auto">
-                Every piece is visually documented from our Hayes workshop. 100% solid-cast non-hollow mass hallmarked by the UK London Assay Office.
+                Every piece is photographed directly from our Hayes showroom vault and officially hallmarked by the UK London Assay Office.
               </p>
 
               {/* Trust Badges */}
@@ -142,7 +142,7 @@ export default async function CollectionsPage() {
           </div>
         </header>
 
-        {/* Full 144-Piece Atelier Vault Grid Component */}
+        {/* Full Atelier Vault Grid Component */}
         <CollectionGrid items={allVaultItems} isHomepage={false} />
       </main>
 
