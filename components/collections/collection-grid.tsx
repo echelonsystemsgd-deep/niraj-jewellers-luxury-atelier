@@ -21,28 +21,60 @@ export function CollectionGrid({ items }: CollectionGridProps) {
   const allItems = useMemo(() => items || [], [items]);
 
   const categories = useMemo(() => {
+    const labelMap: Record<string, string> = {
+      karas: "KARAS",
+      kangans: "KANGANS",
+      bangles: "BANGLES & SETS",
+      earrings: "EARRINGS",
+      bridal: "22CT BRIDAL",
+      "22ct-gold": "22CT GOLD",
+      "polki-heritage": "POLKI & KUNDAN",
+      rings: "RINGS & SOLITAIRES",
+      gemstones: "GEMSTONES",
+    };
+
+    const preferredOrder = [
+      "karas",
+      "kangans",
+      "bangles",
+      "earrings",
+      "bridal",
+      "rings",
+      "polki-heritage",
+      "gemstones",
+      "22ct-gold",
+    ];
+
+    const counts = new Map<string, number>();
+    allItems.forEach((item) => {
+      const key = (item.category || "").toLowerCase().trim();
+      if (key) counts.set(key, (counts.get(key) || 0) + 1);
+    });
+
+    const activeKeys = Array.from(counts.keys()).sort((a, b) => {
+      const ia = preferredOrder.indexOf(a);
+      const ib = preferredOrder.indexOf(b);
+      if (ia !== -1 && ib !== -1) return ia - ib;
+      if (ia !== -1) return -1;
+      if (ib !== -1) return 1;
+      return a.localeCompare(b);
+    });
+
     return [
       { id: "all", label: `ALL PIECES (${allItems.length})` },
-      { id: "bridal", label: "22CT BRIDAL" },
-      { id: "22ct-gold", label: "SOLID GOLD & KADAS" },
-      { id: "polki-heritage", label: "POLKI & KUNDAN" },
-      { id: "rings", label: "RINGS & SOLITAIRES" },
-      { id: "gemstones", label: "GEMSTONES" },
+      ...activeKeys.map((key) => ({
+        id: key,
+        label: `${labelMap[key] || key.replace(/[-_]+/g, " ").toUpperCase()} (${counts.get(key) || 0})`,
+      })),
     ];
-  }, [allItems.length]);
+  }, [allItems]);
 
   const filteredItems = useMemo(() => {
     return allItems.filter((item) => {
-      // Category match with intelligent cross-category matching
+      // Exact category match (prevents e.g. "ring" falsely matching "earrings")
       const matchesCategory =
         selectedCategory === "all" ||
-        (selectedCategory === "rings"
-          ? item.category.toLowerCase().includes("ring") ||
-            item.title.toLowerCase().includes("ring") ||
-            item.title.toLowerCase().includes("solitaire") ||
-            item.title.toLowerCase().includes("band") ||
-            item.tags.some((t) => t.toLowerCase().includes("ring") || t.toLowerCase().includes("solitaire"))
-          : item.category.toLowerCase().includes(selectedCategory.toLowerCase()));
+        item.category.toLowerCase().trim() === selectedCategory.toLowerCase().trim();
 
       // Media filter match
       const matchesMedia = mediaFilter === "all" || item.mediaType === mediaFilter;

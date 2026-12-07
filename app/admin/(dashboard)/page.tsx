@@ -29,12 +29,14 @@ export default async function AdminVaultPage({ searchParams }: AdminVaultPagePro
 
   const standardCats = [
     { id: "all", label: "All Pieces" },
+    { id: "karas", label: "Karas" },
+    { id: "kangans", label: "Kangans" },
+    { id: "bangles", label: "Bangles & Sets" },
+    { id: "earrings", label: "Earrings" },
     { id: "bridal", label: "Bridal Suites" },
-    { id: "22ct-gold", label: "22ct Gold" },
     { id: "rings", label: "Diamond Rings" },
-    { id: "polki-heritage", label: "Polki Heirlooms" },
+    { id: "polki-heritage", label: "Polki & Kundan" },
     { id: "gemstones", label: "Gemstones" },
-    { id: "featured", label: "Featured" },
   ];
 
   const uniqueCustomCats = Array.from(
@@ -96,18 +98,18 @@ export default async function AdminVaultPage({ searchParams }: AdminVaultPagePro
         </div>
         <div className="border-l border-[#E7E2DA] px-1">
           <span className="text-[8px] font-bold uppercase tracking-wider text-[#8C6212] block truncate">
-            Bridal
+            Kangans
           </span>
           <span className="font-serif text-base font-bold text-[#8C6212] block mt-0.5">
-            {allPieces.filter((p) => p.category === "bridal").length}
+            {allPieces.filter((p) => p.category === "kangans").length}
           </span>
         </div>
         <div className="border-l border-[#E7E2DA] px-1">
           <span className="text-[8px] font-bold uppercase tracking-wider text-[#4A4A52] block truncate">
-            22ct Gold
+            Karas &amp; Bangles
           </span>
           <span className="font-serif text-base font-bold text-[#141416] block mt-0.5">
-            {allPieces.filter((p) => p.category === "22ct-gold").length}
+            {allPieces.filter((p) => p.category === "karas" || p.category === "bangles").length}
           </span>
         </div>
       </div>
@@ -132,18 +134,18 @@ export default async function AdminVaultPage({ searchParams }: AdminVaultPagePro
         </div>
         <div className="p-3.5 bg-white border border-[#E7E2DA] rounded-xl shadow-xs">
           <span className="font-mono text-[9.5px] font-bold uppercase tracking-[0.16em] text-[#8C6212] block">
-            Bridal Suites
+            Kangans
           </span>
           <span className="font-serif text-2xl font-bold text-[#8C6212] mt-0.5 block">
-            {allPieces.filter((p) => p.category === "bridal").length}
+            {allPieces.filter((p) => p.category === "kangans").length}
           </span>
         </div>
         <div className="p-3.5 bg-white border border-[#E7E2DA] rounded-xl shadow-xs">
           <span className="font-mono text-[9.5px] font-bold uppercase tracking-[0.16em] text-[#4A4A52] block">
-            22ct Gold Kadas
+            Karas &amp; Bangles
           </span>
           <span className="font-serif text-2xl font-bold text-[#141416] mt-0.5 block">
-            {allPieces.filter((p) => p.category === "22ct-gold").length}
+            {allPieces.filter((p) => p.category === "karas" || p.category === "bangles").length}
           </span>
         </div>
       </div>

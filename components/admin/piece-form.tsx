@@ -42,7 +42,10 @@ interface PieceFormProps {
 }
 
 const PRIMARY_CATEGORIES = [
-  { value: "22ct-gold", label: "22ct Gold & Kadas" },
+  { value: "karas", label: "Karas" },
+  { value: "kangans", label: "Kangans" },
+  { value: "bangles", label: "Bangles & Sets" },
+  { value: "earrings", label: "Earrings" },
   { value: "bridal", label: "Bridal Suites" },
   { value: "rings", label: "Diamond Rings" },
   { value: "polki-heritage", label: "Polki & Kundan" },
@@ -54,11 +57,29 @@ const CATEGORY_DEFAULTS: Record<
   string,
   { metal_purity: string; hallmark_text: string; metal: string; tags: string[] }
 > = {
-  "22ct-gold": {
+  karas: {
     metal_purity: "22ct Gold (916 Hallmarked)",
     hallmark_text: "UK London Assay Office 916",
-    metal: "22ct Imperial Gold",
-    tags: ["22ct Gold", "London Assay", "Hayes Workshop"],
+    metal: "22ct Gold",
+    tags: ["22ct Gold", "Kara", "London Assay"],
+  },
+  kangans: {
+    metal_purity: "22ct Gold (916 Hallmarked)",
+    hallmark_text: "UK London Assay Office 916",
+    metal: "22ct Gold",
+    tags: ["22ct Gold", "Kangan", "London Assay"],
+  },
+  bangles: {
+    metal_purity: "22ct Gold (916 Hallmarked)",
+    hallmark_text: "UK London Assay Office 916",
+    metal: "22ct Gold",
+    tags: ["22ct Gold", "Bangles", "London Assay"],
+  },
+  earrings: {
+    metal_purity: "22ct Gold (916 Hallmarked)",
+    hallmark_text: "UK London Assay Office 916",
+    metal: "22ct Gold",
+    tags: ["22ct Gold", "Earrings", "London Assay"],
   },
   bridal: {
     metal_purity: "22ct Gold (916 Hallmarked)",
@@ -188,8 +209,8 @@ async function compressImageForUpload(file: File): Promise<File> {
   });
 }
 
-function createFreshPiece(category = "22ct-gold"): PiecePayload {
-  const defaults = CATEGORY_DEFAULTS[category] || CATEGORY_DEFAULTS["22ct-gold"];
+function createFreshPiece(category = "karas"): PiecePayload {
+  const defaults = CATEGORY_DEFAULTS[category] || CATEGORY_DEFAULTS.karas;
   return {
     id: `piece-${Date.now()}`,
     title: "",
@@ -235,7 +256,7 @@ export function PieceForm({ initialData, isNew = false }: PieceFormProps) {
   const [showOptionalDetails, setShowOptionalDetails] = useState(!isNew);
 
   const [formData, setFormData] = useState<PiecePayload>(
-    initialData || createFreshPiece("22ct-gold")
+    initialData || createFreshPiece("karas")
   );
 
   const isPresetCategory = PRIMARY_CATEGORIES.some(
