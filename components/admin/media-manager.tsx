@@ -2,49 +2,61 @@
 
 import { useState } from "react";
 import Image from "next/image";
-import { Upload, Image as ImageIcon, Video, Check, Copy, AlertTriangle, ShieldCheck, Sparkles } from "lucide-react";
+import {
+  Upload,
+  Check,
+  Copy,
+  AlertCircle,
+  Sparkles,
+  Loader2,
+  Video,
+  CheckCircle2,
+} from "lucide-react";
+import { uploadMediaFile } from "@/lib/admin-upload";
+
+interface UploadedEntry {
+  url: string;
+  name: string;
+  mediaType: "image" | "video";
+  sizeLabel: string;
+}
+
+function formatBytes(bytes: number): string {
+  if (bytes < 1024) return `${bytes} B`;
+  if (bytes < 1024 * 1024) return `${Math.round(bytes / 1024)} KB`;
+  return `${(bytes / (1024 * 1024)).toFixed(2)} MB`;
+}
 
 export function MediaManager() {
-  const [selectedFile, setSelectedFile] = useState<File | null>(null);
-  const [previewUrl, setPreviewUrl] = useState<string | null>(null);
-  const [compressedSize, setCompressedSize] = useState<number | null>(null);
-  const [altText, setAltText] = useState("");
+  const [uploading, setUploading] = useState(false);
+  const [error, setError] = useState("");
+  const [uploadedItems, setUploadedItems] = useState<UploadedEntry[]>([]);
   const [copiedUrl, setCopiedUrl] = useState<string | null>(null);
 
-  const sampleLibrary = [
-    {
-      url: "/images/collections/piece-still-01.jpeg",
-      title: "Royal 22ct Waterfall Bridal Collar",
-      type: "image",
-      size: "378 KB (JPEG)",
-    },
-    {
-      url: "/images/collections/piece-still-29.jpeg",
-      title: "Imperial Emerald-Cut Solitaire (14LR108)",
-      type: "image",
-      size: "122 KB (JPEG)",
-    },
-    {
-      url: "/images/collections/piece-reel-01.mp4",
-      title: "Natural Gemstone Carved Folio Reel",
-      type: "video",
-      size: "4.5 MB (MP4)",
-    },
-  ];
+  const handleFileSelect = async (e: React.ChangeEvent<HTMLInputElement>) => {
+    const files = e.target.files;
+    if (!files || files.length === 0) return;
 
-  const handleFileSelect = (e: React.ChangeEvent<HTMLInputElement>) => {
-    const file = e.target.files?.[0];
-    if (!file) return;
+    setUploading(true);
+    setError("");
 
-    setSelectedFile(file);
-    setPreviewUrl(URL.createObjectURL(file));
-
-    // Simulate client-side canvas WebP compression
-    if (file.type.startsWith("image/")) {
-      // Typically achieves 75%-85% reduction
-      setCompressedSize(Math.round(file.size * 0.22));
-    } else {
-      setCompressedSize(file.size);
+    try {
+      const nextEntries: UploadedEntry[] = [];
+      for (const file of Array.from(files)) {
+        const res = await uploadMediaFile(file);
+        nextEntries.push({
+          url: res.url,
+          name: file.name,
+          mediaType: res.mediaType,
+          sizeLabel: `${formatBytes(res.uploadedSize)} (${res.mediaType.toUpperCase()})`,
+        });
+      }
+      setUploadedItems((prev) => [...nextEntries, ...prev]);
+    } catch (err) {
+      setError(err instanceof Error ? err.message : "Upload failed.");
+    } finally {
+      setUploading(false);
+      e.target.value = "";
     }
   };
 
@@ -56,30 +68,39 @@ export function MediaManager() {
 
   return (
     <div className="space-y-6">
-      {/* 1. Bandwidth & Storage Advisory */}
-      <div className="p-4 bg-gold-50/60 border border-gold-200 rounded-2xl flex items-start gap-3">
+      {/* 1. Direct Cloud Storage Info */}
+      <div className="p-4 bg-[#FAF5E8] border border-[#D4AF37]/40 rounded-2xl flex items-start gap-3">
         <Sparkles className="w-5 h-5 text-[#8C6212] shrink-0 mt-0.5" />
         <div className="text-xs text-[#8C6212] leading-relaxed">
-          <p className="font-bold">Zero-Cost Bandwidth Protection Protocol</p>
+          <p className="font-bold">Direct Cloud Media Uploader (All Formats · Up to 50MB)</p>
           <p className="mt-0.5 text-[#5A5960]">
-            Photos taken on your phone are automatically compressed to high-definition WebP (under 200KB) before saving. Videos are strictly capped at 15MB with global CDN caching to keep website hosting 100% free forever.
+            Photos from iPhone, Android, or WhatsApp are auto-optimised and uploaded straight to your Supabase Cloud Storage CDN. Supports JPG, PNG, WebP, HEIC, AVIF, MP4, MOV, and WebM.
           </p>
         </div>
       </div>
 
-      {/* 2. Direct Phone Upload Zone */}
-      <div className="p-6 bg-white border border-[#E8DEC8] rounded-2xl shadow-luxury-sm space-y-4">
+      {error && (
+        <div className="p-3.5 rounded-xl bg-red-50 border border-red-200 text-red-700 text-xs font-semibold flex items-center gap-2">
+          <AlertCircle className="w-4 h-4 shrink-0" />
+          <span>{error}</span>
+        </div>
+      )}
+
+      {/* 2. Direct Phone / Desktop Upload Zone */}
+      <div className="p-6 bg-white border border-[#E8DEC8] rounded-2xl shadow-xs space-y-4">
         <h2 className="font-serif text-base font-bold text-[#141416] border-b border-[#E8DEC8]/60 pb-3 flex items-center gap-2">
           <Upload className="w-4 h-4 text-[#8C6212]" />
           <span>Upload Phone Photo or Workshop Video</span>
         </h2>
 
-        <div className="border-2 border-dashed border-[#E8DEC8] hover:border-[#996515] rounded-xl p-8 text-center bg-[#FAF8F5]/50 transition-colors">
+        <div className="border-2 border-dashed border-[#D4AF37]/60 hover:border-[#996515] rounded-xl p-8 text-center bg-[#FAF9F5] transition-colors">
           <input
             type="file"
             id="media-file-input"
-            accept="image/*,video/mp4"
+            multiple
+            accept="image/*,video/*,.heic,.heif,.avif,.webp,.jpg,.jpeg,.png,.mp4,.mov,.m4v,.webm"
             onChange={handleFileSelect}
+            disabled={uploading}
             className="hidden"
           />
           <label
@@ -87,105 +108,75 @@ export function MediaManager() {
             className="cursor-pointer flex flex-col items-center justify-center space-y-2"
           >
             <div className="w-12 h-12 rounded-full bg-white border border-[#E8DEC8] flex items-center justify-center text-[#8C6212] shadow-sm">
-              <Upload className="w-5 h-5" />
+              {uploading ? (
+                <Loader2 className="w-5 h-5 animate-spin" />
+              ) : (
+                <Upload className="w-5 h-5" />
+              )}
             </div>
             <span className="text-xs font-bold text-[#141416]">
-              Tap to choose photo from iPhone / Gallery
+              {uploading
+                ? "Uploading directly to cloud storage..."
+                : "Tap to choose photo(s) or video from Phone / Gallery"}
             </span>
             <span className="text-[11px] text-[#7A705E]">
-              Supports JPEG, PNG, HEIC, and MP4 (max 15MB)
+              JPG, PNG, WebP, HEIC, AVIF, MP4, MOV, WebM (max 50MB)
             </span>
           </label>
         </div>
 
-        {selectedFile && (
-          <div className="p-4 rounded-xl bg-[#FAF8F5] border border-[#E8DEC8] space-y-3 animate-fadeIn">
-            <div className="flex items-center justify-between text-xs">
-              <span className="font-semibold text-[#141416] truncate max-w-xs">
-                {selectedFile.name}
-              </span>
-              <span className="text-emerald-700 font-bold">
-                Auto-compressed: {Math.round((compressedSize || selectedFile.size) / 1024)} KB
-              </span>
+        {/* Uploaded Files List with 1-Click Copy URL */}
+        {uploadedItems.length > 0 && (
+          <div className="space-y-2.5 pt-2">
+            <h3 className="text-xs font-bold uppercase tracking-wider text-emerald-700 flex items-center gap-1.5">
+              <CheckCircle2 className="w-4 h-4" />
+              <span>Uploaded to Cloud ({uploadedItems.length})</span>
+            </h3>
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              {uploadedItems.map((item, idx) => (
+                <div
+                  key={`${item.url}-${idx}`}
+                  className="p-3 rounded-xl border border-[#E8DEC8] bg-[#FAF9F5] flex items-center gap-3"
+                >
+                  <div className="relative w-14 h-14 rounded-lg overflow-hidden bg-[#141416] shrink-0 flex items-center justify-center">
+                    {item.mediaType === "video" ? (
+                      <Video className="w-6 h-6 text-[#C6A75E]" />
+                    ) : (
+                      <Image
+                        src={item.url}
+                        alt={item.name}
+                        fill
+                        unoptimized
+                        className="object-cover"
+                      />
+                    )}
+                  </div>
+                  <div className="min-w-0 flex-1">
+                    <p className="text-xs font-bold text-[#141416] truncate">{item.name}</p>
+                    <p className="text-[10px] text-[#7A705E]">{item.sizeLabel}</p>
+                    <button
+                      type="button"
+                      onClick={() => handleCopy(item.url)}
+                      className="mt-1.5 inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-white border border-[#E8DEC8] hover:border-[#996515] text-[10px] font-semibold text-[#141416] cursor-pointer"
+                    >
+                      {copiedUrl === item.url ? (
+                        <>
+                          <Check className="w-3 h-3 text-emerald-600" />
+                          <span className="text-emerald-700">Copied URL!</span>
+                        </>
+                      ) : (
+                        <>
+                          <Copy className="w-3 h-3 text-[#8C6212]" />
+                          <span>Copy Cloud URL</span>
+                        </>
+                      )}
+                    </button>
+                  </div>
+                </div>
+              ))}
             </div>
-
-            <div>
-              <label className="block text-xs font-semibold uppercase tracking-wider text-[#4A4A52] mb-1">
-                Required Alt Text (for Google Image SEO)
-              </label>
-              <input
-                type="text"
-                value={altText}
-                onChange={(e) => setAltText(e.target.value)}
-                placeholder="e.g. 22ct gold polki bridal necklace handcrafted in Hayes"
-                className="w-full h-10 px-3 rounded-lg border border-[#E8DEC8] bg-white text-xs"
-              />
-            </div>
-
-            <button
-              type="button"
-              onClick={() => {
-                alert("✓ Photo optimized and ready to link to any piece!");
-                setSelectedFile(null);
-              }}
-              className="w-full py-2.5 rounded-xl bg-[#996515] text-white text-xs font-semibold hover:opacity-95 transition-opacity"
-            >
-              Upload to Atelier Library
-            </button>
           </div>
         )}
-      </div>
-
-      {/* 3. Existing Media Vault */}
-      <div className="p-6 bg-white border border-[#E8DEC8] rounded-2xl shadow-luxury-sm space-y-4">
-        <h2 className="font-serif text-base font-bold text-[#141416] border-b border-[#E8DEC8]/60 pb-3 flex items-center gap-2">
-          <ImageIcon className="w-4 h-4 text-[#8C6212]" />
-          <span>Atelier Showcase Assets</span>
-        </h2>
-
-        <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
-          {sampleLibrary.map((item, idx) => (
-            <div
-              key={idx}
-              className="border border-[#E8DEC8] rounded-xl overflow-hidden bg-[#FAF8F5] flex flex-col justify-between"
-            >
-              <div className="relative aspect-video bg-black/5">
-                {item.type === "video" ? (
-                  <div className="w-full h-full flex items-center justify-center bg-[#141416] text-white">
-                    <Video className="w-8 h-8 opacity-80" />
-                  </div>
-                ) : (
-                  <Image src={item.url} alt={item.title} fill className="object-cover" />
-                )}
-              </div>
-              <div className="p-3 space-y-2">
-                <div>
-                  <h4 className="text-xs font-bold text-[#141416] truncate">
-                    {item.title}
-                  </h4>
-                  <span className="text-[10px] text-[#7A705E]">{item.size}</span>
-                </div>
-                <button
-                  type="button"
-                  onClick={() => handleCopy(item.url)}
-                  className="w-full py-1.5 rounded-lg border border-[#E8DEC8] bg-white text-[11px] font-semibold text-[#8C6212] hover:border-[#996515] transition-colors flex items-center justify-center gap-1.5"
-                >
-                  {copiedUrl === item.url ? (
-                    <>
-                      <Check className="w-3 h-3 text-emerald-600" />
-                      <span>Copied!</span>
-                    </>
-                  ) : (
-                    <>
-                      <Copy className="w-3 h-3" />
-                      <span>Copy Link</span>
-                    </>
-                  )}
-                </button>
-              </div>
-            </div>
-          ))}
-        </div>
       </div>
     </div>
   );

@@ -35,6 +35,7 @@ import {
 } from "@/app/admin/actions";
 import { ShowroomDossierModal } from "@/components/atelier/ShowroomDossierModal";
 import { CollectionItem } from "@/data/collections-data";
+import { uploadMediaFile, detectMediaKind } from "@/lib/admin-upload";
 
 interface PieceFormProps {
   initialData?: PiecePayload;
@@ -248,6 +249,7 @@ export function PieceForm({ initialData, isNew = false }: PieceFormProps) {
 
   const [loading, setLoading] = useState(false);
   const [uploadingPhoto, setUploadingPhoto] = useState(false);
+  const [uploadProgressText, setUploadProgressText] = useState("");
   const [uploadingVideo, setUploadingVideo] = useState(false);
   const [isDragging, setIsDragging] = useState(false);
   const [successMessage, setSuccessMessage] = useState("");
@@ -373,11 +375,13 @@ export function PieceForm({ initialData, isNew = false }: PieceFormProps) {
     }
   };
 
-  // UPLOAD PHOTO(S) DIRECTLY TO SUPABASE STORAGE
+  // UPLOAD PHOTO(S) OR VIDEO(S) DIRECTLY TO SUPABASE STORAGE (UP TO 50MB, ANY FORMAT)
   const uploadFiles = async (files: FileList | File[]) => {
-    const fileArray = Array.from(files).filter((f) => f.type.startsWith("image/"));
+    const fileArray = Array.from(files).filter((f) => detectMediaKind(f) !== "unknown");
     if (fileArray.length === 0) {
-      setErrorMessage("Please choose an image file (JPG, PNG, or WebP).");
+      setErrorMessage(
+        "Please choose a photo (JPG, PNG, WebP, HEIC, AVIF) or video (MP4, MOV, WebM)."
+      );
       return;
     }
 
@@ -385,63 +389,58 @@ export function PieceForm({ initialData, isNew = false }: PieceFormProps) {
     setErrorMessage("");
 
     try {
-      const uploadedUrls: string[] = [];
+      const uploadedImages: string[] = [];
+      let uploadedVideoUrl: string | null = null;
 
-      for (const rawFile of fileArray) {
-        const compressed = await compressImageForUpload(rawFile);
-        const body = new FormData();
-        body.append("file", compressed);
-
-        const res = await fetch("/api/admin/upload", {
-          method: "POST",
-          body,
-        });
-        const data = await res.json();
-
-        if (!res.ok || !data.url) {
-          throw new Error(data.error || "Photo upload failed.");
+      for (let i = 0; i < fileArray.length; i++) {
+        setUploadProgressText(
+          fileArray.length > 1
+            ? `Uploading ${i + 1} of ${fileArray.length} to cloud storage...`
+            : "Uploading to cloud storage..."
+        );
+        const result = await uploadMediaFile(fileArray[i]);
+        if (result.mediaType === "video") {
+          uploadedVideoUrl = result.url;
+        } else {
+          uploadedImages.push(result.url);
         }
-        uploadedUrls.push(data.url);
       }
 
       setFormData((prev) => {
         const existingGallery = prev.gallery_images || [];
-        const primary = prev.thumbnail_url || uploadedUrls[0];
+        const primary = prev.thumbnail_url || uploadedImages[0] || "";
         const mergedGallery = Array.from(
-          new Set([primary, ...existingGallery, ...uploadedUrls].filter(Boolean))
+          new Set([primary, ...existingGallery, ...uploadedImages].filter(Boolean))
         );
+        const finalVideo = uploadedVideoUrl || prev.video_url || "";
         return {
           ...prev,
           thumbnail_url: primary,
           gallery_images: mergedGallery,
-          media_type: prev.video_url?.trim() ? "video" : "image",
+          video_url: finalVideo,
+          media_type: finalVideo ? "video" : "image",
         };
       });
     } catch (err) {
-      const msg = err instanceof Error ? err.message : "Failed to upload photo.";
+      const msg = err instanceof Error ? err.message : "Failed to upload file.";
       setErrorMessage(msg);
     } finally {
       setUploadingPhoto(false);
+      setUploadProgressText("");
       if (photoInputRef.current) photoInputRef.current.value = "";
     }
   };
 
-  // UPLOAD OPTIONAL VIDEO REEL
+  // UPLOAD OPTIONAL VIDEO REEL (DIRECT TO SUPABASE STORAGE, UP TO 50MB)
   const handleVideoUpload = async (file: File | undefined) => {
     if (!file) return;
     setUploadingVideo(true);
     setErrorMessage("");
     try {
-      const body = new FormData();
-      body.append("file", file);
-      const res = await fetch("/api/admin/upload", { method: "POST", body });
-      const data = await res.json();
-      if (!res.ok || !data.url) {
-        throw new Error(data.error || "Video upload failed.");
-      }
+      const result = await uploadMediaFile(file);
       setFormData((prev) => ({
         ...prev,
-        video_url: data.url,
+        video_url: result.url,
         media_type: "video",
       }));
     } catch (err) {
@@ -497,8 +496,8 @@ export function PieceForm({ initialData, isNew = false }: PieceFormProps) {
       setErrorMessage("Please enter a Piece Name (e.g. Men's Diamond Cut Kara).");
       return;
     }
-    if (!formData.thumbnail_url.trim()) {
-      setErrorMessage("Please upload at least one photo of this piece first.");
+    if (!formData.thumbnail_url.trim() && !formData.video_url?.trim()) {
+      setErrorMessage("Please upload at least one photo or video of this piece first.");
       return;
     }
 
@@ -707,7 +706,7 @@ export function PieceForm({ initialData, isNew = false }: PieceFormProps) {
         <input
           ref={photoInputRef}
           type="file"
-          accept="image/*"
+          accept="image/*,video/*,.heic,.heif,.avif,.webp,.jpg,.jpeg,.png,.mp4,.mov,.m4v,.webm"
           multiple
           onChange={(e) => {
             if (e.target.files && e.target.files.length > 0) {
@@ -719,7 +718,7 @@ export function PieceForm({ initialData, isNew = false }: PieceFormProps) {
         <input
           ref={videoInputRef}
           type="file"
-          accept="video/mp4,video/quicktime"
+          accept="video/*,.mp4,.mov,.m4v,.webm,.3gp"
           onChange={(e) => handleVideoUpload(e.target.files?.[0])}
           className="hidden"
         />
@@ -749,7 +748,7 @@ export function PieceForm({ initialData, isNew = false }: PieceFormProps) {
             <div className="flex flex-col items-center justify-center gap-2 py-2">
               <Loader2 className="w-7 h-7 text-[#8C6212] animate-spin" />
               <span className="text-xs font-bold text-[#141416]">
-                Optimising &amp; uploading photo to showroom cloud...
+                {uploadProgressText || "Uploading to showroom cloud..."}
               </span>
             </div>
           ) : (
@@ -759,11 +758,11 @@ export function PieceForm({ initialData, isNew = false }: PieceFormProps) {
               </div>
               <span className="text-sm font-bold text-[#141416]">
                 {allPhotos.length > 0
-                  ? "Tap or drop to add more angles"
-                  : "Tap to choose photo(s) — or drag & drop here"}
+                  ? "Tap or drop to add more photos or video"
+                  : "Tap to choose photo(s) or video — or drag & drop here"}
               </span>
               <span className="text-[11px] text-[#7A705E]">
-                Auto-compressed for fast loading · JPG, PNG, WebP
+                All formats supported (JPG, PNG, WebP, HEIC, AVIF, MP4, MOV · up to 50MB)
               </span>
             </div>
           )}
