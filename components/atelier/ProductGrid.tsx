@@ -10,16 +10,27 @@ interface ProductGridProps {
   pieces?: CollectionItem[];
 }
 
-// Exactly 3 authentic video pieces from the Hayes atelier vault
-const CURATED_VIDEO_IDS = [
-  "piece-reel-01",
-  "piece-reel-04",
-  "piece-reel-06",
+// Permanent 3 flagship pieces displayed on the landing page (Bridal Set, Screw-Fitted Kangans, Men's Kara)
+const PERMANENT_LANDING_IDS = [
+  "nj-42-handmade-indian-filigree-cz-heavy-necklace-set",
+  "nj-02-ball-screw-fitted-kangan-design-1",
+  "nj-01-mens-diamond-cut-kara",
 ];
 
 export function ProductGrid({ onSelectPiece, pieces }: ProductGridProps) {
   const allPieces = pieces || [];
-  const featuredPieces: CollectionItem[] = allPieces.slice(0, 3);
+  const pinnedPieces = PERMANENT_LANDING_IDS.map((id) =>
+    allPieces.find((item) => item.id === id)
+  ).filter((item): item is CollectionItem => Boolean(item));
+
+  // If all 3 permanent pieces exist, lock them in order; otherwise fill remaining slots from vault
+  const featuredPieces: CollectionItem[] =
+    pinnedPieces.length === 3
+      ? pinnedPieces
+      : [
+          ...pinnedPieces,
+          ...allPieces.filter((p) => !pinnedPieces.some((x) => x.id === p.id)),
+        ].slice(0, 3);
 
   return (
     <section id="vault" className="w-full bg-[#FAF9F5] border-b border-[#E7E2DA] py-16 sm:py-24">
@@ -28,14 +39,14 @@ export function ProductGrid({ onSelectPiece, pieces }: ProductGridProps) {
         <div className="flex flex-col md:flex-row md:items-end justify-between border-b border-[#E7E2DA] pb-8 mb-12 gap-6">
           <div>
             <p className="text-xs font-sans uppercase tracking-[0.25em] text-[#8C6212] font-semibold mb-2">
-              Curated Bench Masterpieces
+              Hayes Showroom Signatures
             </p>
             <h2 className="font-serif text-3xl sm:text-4xl text-[#141416] tracking-tight">
-              Curated Masterpieces &amp; Bridal Suites
+              Signature 22ct Gold &amp; Bridal Creations
             </h2>
           </div>
           <p className="font-sans text-xs sm:text-sm text-[#57534E] max-w-md leading-relaxed">
-            Photographed directly from our Hayes showroom vault. Three signature 22ct gold creations, officially hallmarked by the UK London Assay Office.
+            Three hallmark pieces representing our Hayes showroom — from bridal filigree necklace sets and screw-fitted kangans to diamond-cut karas, each stamped by the UK London Assay Office.
           </p>
         </div>
 
