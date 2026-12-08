@@ -8,10 +8,10 @@ const securityHeaders = [
       "script-src 'self' 'unsafe-eval' 'unsafe-inline' https://va.vercel-scripts.com",
       "style-src 'self' 'unsafe-inline' https://fonts.googleapis.com",
       "font-src 'self' https://fonts.gstatic.com data:",
-      "img-src 'self' data: blob: https://images.unsplash.com https://*.cdninstagram.com https://maps.googleapis.com",
-      "media-src 'self' blob: https://*",
+      "img-src 'self' data: blob: https://*.supabase.co https://images.unsplash.com https://*.cdninstagram.com https://maps.googleapis.com",
+      "media-src 'self' blob: https://*.supabase.co https://*",
       "frame-src 'self' https://maps.google.com https://www.google.com https://www.openstreetmap.org https://*.openstreetmap.org",
-      "connect-src 'self' https://www.goldapi.io https://open.er-api.com https://va.vercel-scripts.com",
+      "connect-src 'self' https://*.supabase.co https://www.goldapi.io https://open.er-api.com https://va.vercel-scripts.com",
       "frame-ancestors 'none'",
     ].join("; "),
   },
@@ -41,6 +41,10 @@ const nextConfig: NextConfig = {
   images: {
     unoptimized: true,
     remotePatterns: [
+      {
+        protocol: "https",
+        hostname: "**.supabase.co",
+      },
       {
         protocol: "https",
         hostname: "images.unsplash.com",
