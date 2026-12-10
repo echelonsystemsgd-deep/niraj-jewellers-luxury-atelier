@@ -59,7 +59,7 @@ export function AtelierClientView({ initialPieces }: AtelierClientViewProps = {}
           onExploreVault={handleExploreVault}
         />
 
-        {/* Complete 144-Piece Atelier Vault (Categories, Search, Real Media, Zero Pricing) */}
+        {/* Signature 22ct Gold & Bridal Creations (Pinned Showcase & Live Showroom Vault) */}
         <ProductGrid pieces={pieces} onSelectPiece={handleSelectPiece} />
 
         {/* 3-Step Unboxing Architecture & Provenance */}
