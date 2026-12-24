@@ -10,11 +10,11 @@ interface ProductGridProps {
   pieces?: CollectionItem[];
 }
 
-// Permanent 3 flagship pieces displayed on the landing page (Bridal Set, Screw-Fitted Kangans, Men's Kara)
+// Permanent 3 flagship pieces displayed on the landing page (5ct Diamond Halo Ring, Bridal Set, Screw-Fitted Kangans)
 const PERMANENT_LANDING_IDS = [
+  "nj-100-5ct-round-brilliant-diamond-halo-ring",
   "nj-42-handmade-indian-filigree-cz-heavy-necklace-set",
   "nj-02-ball-screw-fitted-kangan-design-1",
-  "nj-01-mens-diamond-cut-kara",
 ];
 
 export function ProductGrid({ onSelectPiece, pieces }: ProductGridProps) {
@@ -42,11 +42,11 @@ export function ProductGrid({ onSelectPiece, pieces }: ProductGridProps) {
               Hayes Showroom Signatures
             </p>
             <h2 className="font-serif text-3xl sm:text-4xl text-[#141416] tracking-tight">
-              Signature 22ct Gold &amp; Bridal Creations
+              Signature Gold, Diamond &amp; Bridal Creations
             </h2>
           </div>
           <p className="font-sans text-xs sm:text-sm text-[#57534E] max-w-md leading-relaxed">
-            Three hallmark pieces representing our Hayes showroom — from bridal filigree necklace sets and screw-fitted kangans to diamond-cut karas, each stamped by the UK London Assay Office.
+            Three hallmark pieces representing our Hayes showroom — from bespoke 5-carat diamond rings and bridal filigree necklace sets to screw-fitted 22ct kangans, each stamped by the UK London Assay Office.
           </p>
         </div>
 
@@ -54,7 +54,8 @@ export function ProductGrid({ onSelectPiece, pieces }: ProductGridProps) {
         {featuredPieces.length > 0 ? (
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 border-t border-l border-[#E7E2DA]">
             {featuredPieces.map((item, index) => {
-              const massText = item.specs.weight || "22ct Hallmarked";
+              const massText = item.specs.weight || item.specs.carat || "London Assay Hallmarked";
+              const preferStillHero = Boolean(item.thumbnailUrl && item.galleryImages && item.galleryImages.length > 1);
               return (
                 <article
                   key={item.id}
@@ -70,9 +71,9 @@ export function ProductGrid({ onSelectPiece, pieces }: ProductGridProps) {
                       <span className="text-[#A89F91] text-[11px]">Piece 0{index + 1}</span>
                     </div>
 
-                    {/* Looping Video Showcase (Autoplay, Loop, Muted, PlaysInline) */}
+                    {/* Looping Video Showcase or Studio Still Hero */}
                     <div className="relative aspect-square w-full mb-5 overflow-hidden bg-[#0E0D0C] border border-[#E7E2DA]/60">
-                      {item.videoUrl ? (
+                      {item.videoUrl && !preferStillHero ? (
                         <video
                           src={item.videoUrl}
                           poster={item.thumbnailUrl}
