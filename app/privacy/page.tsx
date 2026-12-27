@@ -106,7 +106,7 @@ export default function PrivacyPolicyPage() {
         </div>
 
         <div className="mt-12 pt-6 border-t border-[#E8DEC8] flex flex-col sm:flex-row justify-between items-center text-xs text-[#7A7880] gap-3">
-          <span>&copy; {new Date().getFullYear()} Niraj Jewellers Ltd. All rights reserved.</span>
+          <span>&copy; {Math.max(2027, new Date().getFullYear())} Niraj Jewellers Ltd. All rights reserved.</span>
           <Link href="/terms" className="text-[#8C6212] hover:underline font-semibold">
             Atelier Terms &amp; Hallmarking Guarantee &rarr;
           </Link>
