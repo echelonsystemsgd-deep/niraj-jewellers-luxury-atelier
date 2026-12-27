@@ -297,7 +297,7 @@ export function Footer() {
           {/* Bottom Bar: Copyright & Compliance */}
           <div className="pt-6 flex flex-col md:flex-row items-center justify-between gap-4 text-[11px] text-[#7A7880]">
             <div className="flex flex-wrap items-center gap-3 text-center md:text-left">
-              <span>© {new Date().getFullYear()} Niraj Jewellers Ltd.</span>
+              <span>© {Math.max(2027, new Date().getFullYear())} Niraj Jewellers Ltd.</span>
               <span className="hidden sm:inline">•</span>
               <span>{NIRAJ_COMPANY_REG}</span>
               <span className="hidden sm:inline">•</span>
